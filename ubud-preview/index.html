@@ -4,146 +4,616 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#faf6ef">
-<title>우붓 4박 · 코마네카 앳 몽키 포레스트 미리보기</title>
+<title>우붓 3박 숙소 비교 · 카자네 무아 vs 비스마 에이트</title>
+<link rel="stylesheet" href="assets/leaflet-1.9.4.css">
 <style>
-:root{--sand:#faf6ef;--card:#fff;--ink:#1d231f;--muted:#6b736c;--line:#e8e0d3;--green:#1f5f4a;--green-soft:#e9f2ec;--coral:#c8573d;--gold:#a9822a;--blue:#2f6f9e}
-*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}body{margin:0;background:var(--sand);color:var(--ink);line-height:1.62;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Apple SD Gothic Neo","Noto Sans KR","맑은 고딕",sans-serif;word-break:keep-all;-webkit-font-smoothing:antialiased}
-img{max-width:100%;display:block}a{color:inherit}.wrap{max-width:760px;margin:0 auto;padding:0 16px 44px}
-.hero{position:relative;overflow:hidden;background:#20261f}.hero img{width:100%;height:62vw;max-height:410px;min-height:260px;object-fit:cover;opacity:.94}.veil{position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,16,12,.78),rgba(10,16,12,.2) 65%,transparent)}.txt{position:absolute;inset:0 auto auto 0;padding:18px;color:#fff;text-shadow:0 1px 10px #0008}.eyebrow{font-size:11px;letter-spacing:.13em;font-weight:700}.hero h1{font-size:clamp(23px,6vw,32px);line-height:1.25;margin:8px 0}.hero h1 em{font-style:normal;color:#f6d29b}.hero p{font-size:13px;margin:0;max-width:600px}
-.chips{display:flex;gap:7px;flex-wrap:wrap;padding:16px 0}.chip{background:#fff;border:1px solid var(--line);border-radius:99px;padding:6px 11px;font-size:12px;color:var(--muted)}.chip.on{background:var(--green-soft);color:var(--green);font-weight:700;border-color:#d5e6da}
-section{margin:22px 0 28px}h2{font-size:19px;line-height:1.4;margin:0 0 8px;letter-spacing:-.02em}.bar{display:inline-block;width:5px;height:19px;background:var(--green);border-radius:4px;margin-right:8px;vertical-align:-3px}.sec-sub{font-size:12px;color:var(--muted);margin:0 0 13px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:17px;padding:16px;margin:12px 0;box-shadow:0 4px 18px rgba(48,40,25,.035)}.top{display:flex;justify-content:space-between;gap:12px;align-items:flex-start}.when{font-size:12px;color:var(--muted)}h3{font-size:18px;margin:3px 0}.sub{font-size:12px;color:var(--muted)}.amount{text-align:right;white-space:nowrap}.amount b{font-size:22px;color:var(--green)}.amount span{display:block;font-size:11px;color:var(--muted)}
-.flags{display:flex;gap:6px;flex-wrap:wrap;margin:13px 0}.flag{font-size:11px;border-radius:99px;padding:5px 9px;background:#f1f0eb;color:#59605a}.flag.green{background:var(--green-soft);color:var(--green)}.flag.amber{background:#fbf3dd;color:#80601b}.flag.red{background:#fdeee9;color:#a43e2a}
-.delta{background:#f7f4ed;border-radius:12px;padding:12px;font-size:13px;margin-top:12px}.note{font-size:12px;color:var(--muted)}.gallery{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:14px 0}.gallery figure{margin:0;background:#fff;border-radius:14px;overflow:hidden;border:1px solid var(--line)}.gallery img{width:100%;height:150px;object-fit:cover}.gallery figure:first-child{grid-column:1/-1}.gallery figure:first-child img{height:230px}.gallery figcaption{font-size:11px;padding:7px 9px;color:var(--muted)}
-.points{display:grid;gap:9px}.point{display:flex;gap:10px;background:#fff;border:1px solid var(--line);border-radius:13px;padding:12px}.emoji{font-size:20px}.point h4{font-size:14px;margin:0 0 3px}.point p{font-size:12px;color:#555f58;margin:0}
-.compare{width:100%;border-collapse:collapse;background:#fff;border-radius:14px;overflow:hidden;font-size:12px}.compare th,.compare td{padding:10px 9px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}.compare th{background:#f3f0e8;color:#505950}.compare tr:last-child td{border-bottom:0}
-.mapframe{width:100%;height:340px;border:0;border-radius:15px;background:#e8e5dc}.maplinks{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}.maplink{display:block;background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px;font-size:12px;text-decoration:none}.maplink b{display:block;color:var(--green);font-size:13px}.maplink span{color:var(--muted)}
-.days{display:grid;gap:12px}.dayhead{display:flex;align-items:center;gap:10px;margin-bottom:8px}.dnum{font-size:10px;font-weight:800;color:#fff;background:var(--green);padding:5px 8px;border-radius:7px}.dayhead h3{font-size:15px;margin:0}.timeline{list-style:none;padding:0;margin:0}.timeline li{display:grid;grid-template-columns:52px 1fr;gap:9px;padding:8px 0;border-top:1px solid #f0ece4;font-size:12px}.timeline time{color:var(--green);font-weight:800}.timeline b{display:block;font-size:13px}.timeline span{color:var(--muted)}
-.tag{display:inline-block;font-size:10px;border-radius:5px;padding:2px 5px;background:#f2eee5;color:#70654d;margin-left:4px}
-.footer{border-top:1px solid var(--line);padding-top:14px;color:var(--muted);font-size:11px}.cta{display:inline-block;background:var(--green);color:#fff!important;padding:11px 14px;border-radius:11px;font-weight:700;text-decoration:none;font-size:13px}
-@media(max-width:480px){.top{display:block}.amount{text-align:left;margin-top:8px}.gallery img{height:120px}.gallery figure:first-child img{height:205px}.maplinks{grid-template-columns:1fr}}
+  :root{
+    --sand:#faf6ef; --card:#fff; --ink:#1d231f; --muted:#6b736c; --line:#e8e0d3;
+    --green:#1f5f4a; --green-soft:#e9f2ec; --coral:#c8573d; --coral-soft:#fdeee9;
+    --gold:#a9822a; --gold-soft:#fbf3dd; --blue:#2f6f9e; --blue-soft:#eaf3f9; --violet:#6f51a0;
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{margin:0;background:var(--sand);color:var(--ink);line-height:1.62;
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Apple SD Gothic Neo","Noto Sans KR","맑은 고딕",sans-serif;
+    word-break:keep-all;-webkit-font-smoothing:antialiased}
+  img{max-width:100%;display:block}
+  a{color:inherit;text-decoration:none}
+  .wrap{max-width:760px;margin:0 auto;padding:0 16px 40px}
+
+  /* hero */
+  .hero{position:relative;overflow:hidden;background:#20261f}
+  .hero img{width:100%;height:62vw;max-height:400px;min-height:250px;object-fit:cover;opacity:.95}
+  .hero .veil{position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,16,12,.80) 0%,rgba(10,16,12,.55) 30%,rgba(10,16,12,.12) 62%,rgba(10,16,12,0) 88%)}
+  .hero .txt{position:absolute;left:0;right:0;top:0;padding:14px 18px 20px;color:#fff;text-shadow:0 1px 10px rgba(0,0,0,.45)}
+  .eyebrow{font-size:11px;letter-spacing:.13em;text-transform:uppercase;opacity:.9;margin-bottom:7px;font-weight:600}
+  .hero h1{margin:0;font-size:clamp(21px,6vw,30px);line-height:1.3;letter-spacing:-.02em;font-weight:800}
+  .hero h1 em{font-style:normal;color:#f6d29b}
+  .hero p{margin:9px 0 0;font-size:13px;opacity:.93;line-height:1.55}
+  .hero .realtag{position:absolute;bottom:10px;right:10px;z-index:3;background:rgba(12,18,14,.62);color:#fff;font-size:10px;font-weight:800;line-height:1.4;letter-spacing:.01em;padding:5px 9px;border-radius:9px;text-align:right}
+  .hero .realtag span{display:block;font-size:9px;font-weight:600;opacity:.85}
+
+  .backlink{display:flex;gap:6px;margin:14px 0 0;font-size:11.5px;font-weight:700;color:#4a534b}
+  .backlink a{display:inline-flex;align-items:center;gap:5px;padding:6px 11px;border-radius:999px;background:#fff;border:1px solid var(--line)}
+  .backlink a b{color:var(--green);font-weight:800}
+
+  .chips{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0 2px}
+  .chip{font-size:11.5px;font-weight:700;padding:6px 11px;border-radius:999px;background:#fff;border:1px solid var(--line);color:#414a43}
+  .chip.on{background:var(--green);border-color:var(--green);color:#fff}
+
+  h2{font-size:18.5px;margin:0 0 3px;letter-spacing:-.01em;display:flex;align-items:center;gap:8px;font-weight:800}
+  h2 .bar{width:4px;height:17px;border-radius:2px;background:var(--green);display:inline-block;flex:none;align-self:flex-start;margin-top:4px}
+  .sec-sub{font-size:12.5px;color:var(--muted);margin:0 0 13px}
+  section{margin-top:30px}
+
+  .card{background:var(--card);border:1px solid var(--line);border-radius:18px;box-shadow:0 6px 18px rgba(30,36,32,.055)}
+
+  /* price card */
+  .price{padding:16px 16px 15px;border:1.5px solid #dcd2c1;position:relative;overflow:hidden}
+  .price:before{content:"";position:absolute;inset:0 auto 0 0;width:4px;background:linear-gradient(180deg,var(--green),#4b8f74)}
+  .price .top{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+  .price .when{font-size:11.5px;color:var(--muted);font-weight:700;letter-spacing:.01em}
+  .price h3{margin:3px 0 2px;font-size:19px;letter-spacing:-.02em}
+  .price .sub{font-size:12px;color:var(--muted)}
+  .price .amount{text-align:right;flex:none}
+  .price .amount b{display:block;font-size:25px;line-height:1.16;letter-spacing:-.03em;font-weight:800;color:var(--green)}
+  .price .amount span{font-size:11px;color:var(--muted);font-weight:600}
+  .flags{display:flex;flex-wrap:wrap;gap:5px;margin:12px 0 0}
+  .flag{font-size:11px;font-weight:800;padding:5px 9px;border-radius:7px;letter-spacing:.01em}
+  .f-red{background:var(--coral-soft);color:#a8412c;border:1px solid #f3cfc4}
+  .f-amber{background:var(--gold-soft);color:#8a6516;border:1px solid #ecd9a3}
+  .f-green{background:var(--green-soft);color:#17513d;border:1px solid #cfe4d8}
+  .f-gray{background:#f4f1ea;color:#5a625a;border:1px solid #e3ddd1}
+
+  .delta{margin-top:13px;padding:11px 12px;border-radius:12px;background:#f7f4ec;border:1px dashed #ddd2bd;font-size:12.5px;line-height:1.6}
+  .delta b{color:var(--green)}
+  .delta .strike{color:#8a8f87;text-decoration:line-through}
+
+  .decide{margin-top:10px;padding:12px 13px;border-radius:12px;background:#fff8ef;border:1px solid #f0dcbb;font-size:12.5px;line-height:1.65}
+  .decide b{color:#9a5b12}
+  .decide .t{font-weight:800;color:#8a4d06;display:block;margin-bottom:3px;font-size:12.5px}
+
+  /* photos */
+  .shoot{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
+  .shoot figure{margin:0;position:relative;border-radius:14px;overflow:hidden;background:#e6e2d8}
+  .shoot figure.wide{grid-column:1 / -1}
+  .shoot img{width:100%;height:100%;object-fit:cover}
+  .shoot .wide img{height:44vw;max-height:230px}
+  .shoot .sq img{height:30vw;max-height:160px;min-height:104px}
+  .shoot figcaption{position:absolute;left:0;right:0;bottom:0;padding:16px 10px 7px;font-size:10.5px;font-weight:600;color:#fff;
+    background:linear-gradient(180deg,rgba(0,0,0,0),rgba(0,0,0,.62))}
+
+  /* points */
+  .pts{display:grid;gap:9px;margin-top:12px}
+  .pt{display:flex;gap:11px;padding:12px 13px;background:#fff;border:1px solid var(--line);border-radius:14px}
+  .pt .ic{flex:none;width:30px;height:30px;border-radius:9px;display:grid;place-items:center;font-size:15px;background:var(--green-soft)}
+  .pt h5{margin:0 0 2px;font-size:13.5px;font-weight:800}
+  .pt p{margin:0;font-size:12.5px;color:#4c544d;line-height:1.55}
+
+  /* day cards */
+  .day{padding:14px 15px 13px;margin-bottom:10px}
+  .day .hd{display:flex;align-items:baseline;gap:8px;margin-bottom:10px}
+  .day .dnum{font-size:11px;font-weight:800;color:#fff;background:var(--green);border-radius:6px;padding:3px 7px;letter-spacing:.03em}
+  .day h3{margin:0;font-size:15.5px;letter-spacing:-.01em}
+  .day .dsub{margin-left:auto;font-size:11px;color:var(--muted);font-weight:600}
+  .tl{list-style:none;margin:0;padding:0;position:relative}
+  .tl li{display:flex;gap:10px;padding:0 0 11px;position:relative}
+  .tl li:last-child{padding-bottom:0}
+  .tl .tm{flex:none;width:52px;font-size:11.5px;font-weight:800;color:var(--green);padding-top:1px;letter-spacing:-.01em}
+  .tl .bd{position:relative;padding-left:13px;border-left:1.5px solid #e2dccd}
+  .tl li:last-child .bd{border-left-color:transparent}
+  .tl .bd:before{content:"";position:absolute;left:-4.25px;top:7px;width:7px;height:7px;border-radius:50%;background:#cbbfa8;border:1.5px solid #fff}
+  .tl .bd b{font-size:13px;font-weight:800;display:block;line-height:1.45}
+  .tl .bd span{font-size:12px;color:#5a625b;line-height:1.5;display:block}
+  .tl .hl .bd:before{background:var(--coral)}
+  .tl .hl b{color:#a8412c}
+
+  /* map */
+  .maphead{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px;flex-wrap:wrap}
+  .legend{display:flex;flex-wrap:wrap;gap:10px;font-size:11px;color:#4d554e;font-weight:600}
+  .legend i{display:inline-block;width:16px;height:0;border-top-width:3px;border-top-style:solid;margin-right:4px;vertical-align:middle;border-radius:2px}
+  .legend .lw{border-top-color:#1f5f4a;border-top-style:dashed}
+  .legend .cd{width:9px;height:9px;border:2px solid #fff;box-shadow:0 0 0 1px #d8d1c3;border-radius:50%;display:inline-block;margin-right:5px;vertical-align:middle}
+  .filters{display:flex;gap:6px;overflow-x:auto;padding:2px 0 8px;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+  .filters::-webkit-scrollbar{display:none}
+  .filters button{flex:none;font:inherit;font-size:11.5px;font-weight:700;padding:6px 11px;border-radius:999px;border:1px solid var(--line);background:#fff;color:#4d554e}
+  .filters button.act{background:var(--ink);border-color:var(--ink);color:#fff}
+  #map{height:min(96vw,430px);min-height:360px;border-radius:16px;overflow:hidden;border:1px solid var(--line);background:#eef0e8;z-index:0}
+  .pin{display:grid;place-items:center;border-radius:50%;color:#fff;font-size:9.5px;font-weight:800;box-shadow:0 2px 6px rgba(0,0,0,.28);border:2px solid #fff;margin:auto}
+  .pinwrap{display:grid;place-items:center}
+  .pin.s{width:24px;height:24px;font-size:10.5px;background:#1b1f1c}
+  .pin.key{width:18px;height:18px;font-size:9px}
+  .pin.dot{width:10px;height:10px;border-width:1.5px}
+  .pin.stay{background:#1b1f1c}.pin.food{background:#c8573d}.pin.cafe{background:#a9822a}
+  .pin.shop{background:#6f51a0}.pin.sight{background:#2f6f9e}
+  .leaflet-tile-pane{filter:saturate(.72) contrast(.96) brightness(1.04)}
+  .leaflet-popup-content{margin:11px 13px;font-size:12.5px;line-height:1.55;font-family:inherit}
+  .pp h6{margin:0 0 3px;font-size:13.5px;font-weight:800}
+  .pp .meta{font-size:11.5px;color:var(--muted);font-weight:700;margin-bottom:4px}
+  .pp p{margin:0 0 7px;font-size:12px;color:#4c544d}
+  .pp a{font-size:11.5px;font-weight:800;color:#1f5f4a;text-decoration:underline}
+  .mapnote{font-size:11px;color:var(--muted);margin:8px 0 0;line-height:1.5}
+
+  table.rt{width:100%;border-collapse:collapse;margin-top:12px;font-size:12px;background:#fff;border-radius:14px;overflow:hidden}
+  table.rt th,table.rt td{padding:9px 10px;text-align:left;border-bottom:1px solid #f0ebe0}
+  table.rt th{font-size:10.5px;color:var(--muted);font-weight:800;background:#f8f4ea;letter-spacing:.03em}
+  table.rt td.n{white-space:nowrap;font-weight:800;color:var(--green)}
+  table.rt tr:last-child td{border-bottom:none}
+  table.rt td .sm{color:var(--muted);font-weight:600}
+
+  /* appendix */
+  details{margin-top:30px;background:#fff;border:1px solid var(--line);border-radius:16px;overflow:hidden}
+  details summary{cursor:pointer;list-style:none;padding:15px 16px;font-size:14.5px;font-weight:800;display:flex;align-items:center;gap:9px;background:#f8f4ea}
+  details summary::-webkit-details-marker{display:none}
+  details summary .arw{margin-left:auto;font-size:11px;color:var(--muted);font-weight:700;transition:transform .2s}
+  details[open] summary .arw{transform:rotate(180deg)}
+  details .inner{padding:4px 16px 18px}
+  .cat-h{display:flex;align-items:center;gap:7px;font-size:12px;font-weight:800;color:#3e463f;margin:16px 0 7px;letter-spacing:.02em}
+  .dot{width:9px;height:9px;border-radius:50%;display:inline-block}
+  .dot.stay{background:#1b1f1c}.dot.food{background:#c8573d}.dot.cafe{background:#a9822a}.dot.shop{background:#6f51a0}.dot.sight{background:#2f6f9e}
+  .poi{display:flex;gap:10px;justify-content:space-between;align-items:flex-start;padding:10px 0;border-bottom:1px solid #f2ede3}
+  .poi:last-of-type{border-bottom:none}
+  .poi-main{min-width:0}
+  .poi-name{font-size:13px;font-weight:800;display:block;line-height:1.4}
+  .poi-note{font-size:11.5px;color:#5e665f;display:block;line-height:1.5;margin-top:1px}
+  .poi-time{flex:none;text-align:right;font-size:11px;color:var(--muted);white-space:nowrap;min-width:52px}
+  .poi-time b{display:block;font-size:12.5px;color:var(--green);font-weight:800}
+  .poi-time span{display:block;font-size:10.5px;color:#8b918a}
+  table.cost{width:100%;border-collapse:collapse;font-size:12px;margin-top:10px}
+  table.cost th,table.cost td{padding:8px 7px;border-bottom:1px solid #f0ebe0;text-align:left;vertical-align:top}
+  table.cost th{font-size:10.5px;color:var(--muted);font-weight:800;background:#f8f4ea}
+  table.cost{font-size:11.5px}
+  table.cost td:nth-child(2){white-space:nowrap;font-size:11px;color:#5c645d}
+  table.cost td b{color:#1d231f}
+  table.cost td.r{text-align:right;white-space:nowrap}
+  .note{font-size:11.5px;color:#5c645d;line-height:1.65;margin:9px 0 0}
+  .card.nxt{padding:14px 15px}
+  .card.nxt>p{margin:0;font-size:12.5px;line-height:1.72;color:#3f4a42}
+  .card.nxt .flags{margin:11px 0 0}
+  .card.nxt .delta{margin-top:12px}
+  .warn{margin-top:12px;padding:12px 13px;border-radius:12px;background:#fdf3ee;border:1px solid #f2d9cf;font-size:12.5px;line-height:1.7}
+  .warn b{color:#a8412c}
+  .warn ul{margin:6px 0 0;padding-left:17px}
+  .warn li{margin-bottom:4px}
+  .gobtn{display:flex;align-items:center;justify-content:center;gap:6px;margin-top:12px;padding:11px 14px;border-radius:12px;
+    background:var(--green);color:#fff;font-size:12.5px;font-weight:800;letter-spacing:.01em}
+  /* KajaNe vs Bisma comparison — same visual system as Seminyak */
+  .compare-grid{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:12px 0}
+  .compare-card{background:#fff;border:1px solid var(--line);border-radius:15px;overflow:hidden;min-width:0}
+  .compare-card img{width:100%;height:132px;object-fit:cover}
+  .compare-card .inside{padding:11px}
+  .compare-card h3{font-size:14px;margin:0 0 3px;line-height:1.35}
+  .compare-card .price-big{font-size:19px;font-weight:850;color:var(--green);letter-spacing:-.03em}
+  .compare-card .meta{font-size:10.5px;color:var(--muted);line-height:1.5}
+  .compare-card ul{margin:8px 0 0;padding-left:15px;font-size:11.5px;line-height:1.55}
+  .compare-card li{margin:3px 0}
+  .compare-card .maplink{display:inline-block;margin-top:8px;color:var(--green);font-size:11px;font-weight:800;text-decoration:underline}
+  .compare-table{width:100%;border-collapse:collapse;background:#fff;border-radius:14px;overflow:hidden;font-size:11.5px;margin-top:10px}
+  .compare-table th,.compare-table td{padding:9px 8px;border-bottom:1px solid #f0ebe0;text-align:left;vertical-align:top}
+  .compare-table th{background:#f8f4ea;color:var(--muted);font-size:10.5px}
+  .compare-table tr:last-child td{border-bottom:0}
+  .verdict{margin-top:11px;padding:13px;border:1px solid #dcd2c1;border-radius:14px;background:#f8f5ed;font-size:12.5px;line-height:1.7}
+  .verdict b{color:var(--green)}
+  @media(max-width:390px){.compare-card img{height:105px}.compare-card .inside{padding:9px}.compare-card .price-big{font-size:17px}}
+  footer{margin:26px 0 0;text-align:center;font-size:10.5px;color:#9a9e97;line-height:1.7}
+  footer a{color:#6b736c;text-decoration:underline;font-weight:700}
+  @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
 <body>
+
 <header class="hero">
-<img src="https://komaneka.com/wp-content/uploads/2023/08/Plunge-Pool-_-Wooden-Sunning-Deck.jpg" alt="코마네카 앳 몽키 포레스트 풀빌라의 전용 플런지 풀과 우드 데크">
-<div class="veil"></div><div class="txt">
-<div class="eyebrow">UBUD · 4 NIGHTS</div>
-<h1>코마네카 앳 몽키 포레스트<br><em>우붓 중심에서 걷는 4박</em></h1>
-<p>셔틀 시간에 맞춰 서두르지 않고, 몽키 포레스트 로드의 상점과 카페를 천천히 걷는 연말 우붓 베이스.</p>
-</div></header>
+  <img src="assets/hero-jungle-pool.jpg" alt="비스마 에이트 우붓 — 정글뷰 인피니티풀">
+  <div class="veil"></div>
+  <div class="realtag">정글뷰 인피니티풀<span>4m × 18m · 수심 1.4m · 08:00–19:00</span></div>
+  <div class="txt">
+    <div class="eyebrow">2026.12.27 – 12.30 · 우붓 3박</div>
+    <h1>우붓 3박 숙소 비교<br><em>카자네 무아 vs 비스마 에이트</em></h1>
+    <p>시내 한복판의 편리함과 정글뷰 인피니티풀 사이. 같은 3박 일정·예약 금액으로 비교합니다.</p>
+  </div>
+</header>
+
 <div class="wrap">
-<div class="chips"><span class="chip on">4박 일정</span><span class="chip">가족 여행</span><span class="chip">우붓 중심 상권 도보권</span><span class="chip">Suite / Pool Villa</span></div>
-<section>
-<h2><span class="bar"></span>한눈에 보기 — 이번 우붓 숙박의 핵심</h2>
-<p class="sec-sub">숙소 선택의 기준은 업그레이드가 아니라 기본 예약 객실 자체의 만족도</p>
-<div class="card">
-<div class="top"><div><div class="when">4박 일정</div><h3>Komaneka at Monkey Forest</h3><div class="sub">Jl. Monkey Forest · 우붓 중심 상점가에 접한 부티크 리조트</div></div><div class="amount"><b>예약 시점 요금 확인~</b><span>Suite · 4박 기준</span></div></div>
-<div class="flags"><span class="flag green">중심 상권 도보권</span><span class="flag">69㎡ Suite</span><span class="flag">218㎡ Pool Villa</span><span class="flag">메인 풀 · 스파 · 레스토랑</span></div>
-<div class="delta"><b>이번 선택의 이유</b><br>몽키 포레스트 로드의 상점과 카페를 천천히 둘러보고, 숙소로 편하게 돌아올 수 있는 중심 입지를 우선합니다.</div>
+  <div class="backlink">
+    <a href="https://sukwon-suh.github.io/share/">← 스미냑 2박 요약으로</a>
+  </div>
+
+  <div class="chips">
+    <span class="chip on">12/27–30 · 3박</span>
+    <span class="chip">카자네 40.4만 원</span>
+    <span class="chip">비스마 85.7만 원</span>
+    <span class="chip">차액 45.3만 원</span>
+  </div>
+
+  <section>
+    <h2><span class="bar"></span>한눈에 비교 — 무엇에 돈을 더 쓰는가?</h2>
+    <p class="sec-sub">동일한 3박 일정 기준 · 예약 화면에서 확인된 금액을 사용 · 미확인 조건은 별도 표시</p>
+    <div class="compare-grid">
+      <article class="compare-card">
+        <img src="https://media.pangeatravel.nl/groot/groot/Indonesie-Bali-Ubud-Kajane-Mua-Hotel-zwembad.jpg" alt="카자네 무아의 열대 정원 수영장">
+        <div class="inside">
+          <h3>카자네 무아</h3>
+          <div class="price-big">403,560원</div>
+          <div class="meta">3박 · 1박 약 134,520원</div>
+          <ul>
+            <li>몽키 포레스트 로드 중심 입지</li>
+            <li>전통 발리풍 정원·리조트 분위기</li>
+            <li>우붓 왕궁·아트마켓까지 도보 약 5분(숙소 안내 기준)</li>
+            <li>일반 야외 수영장 · 객실 타입별 차이 확인 필요</li>
+            <li>무료취소: 12/26 00:59 KST까지(예약 기록)</li>
+          </ul>
+          <a class="maplink" href="https://www.google.com/maps/search/?api=1&query=KajaNe+Mua+Ubud+Bali" target="_blank" rel="noopener">구글 지도 보기 →</a>
+        </div>
+      </article>
+      <article class="compare-card">
+        <img src="assets/hero-jungle-pool.jpg" alt="비스마 에이트의 정글뷰 인피니티풀">
+        <div class="inside">
+          <h3>비스마 에이트</h3>
+          <div class="price-big">856,650원</div>
+          <div class="meta">3박 · 1박 약 285,550원</div>
+          <ul>
+            <li>잘란 비스마의 차분한 부티크 호텔</li>
+            <li>가든 스위트 54㎡ · 히노끼 욕조</li>
+            <li>왕궁·아트마켓 도보 약 16분(기존 지도 조회)</li>
+            <li>정글뷰 인피니티풀 4×18m · 수온 조절 안내</li>
+            <li>3인 조식 포함 · 무료취소 12/13 23:59까지(예약 기록)</li>
+          </ul>
+          <a class="maplink" href="https://www.google.com/maps/search/?api=1&query=Bisma+Eight+Ubud+Bali" target="_blank" rel="noopener">구글 지도 보기 →</a>
+        </div>
+      </article>
+    </div>
+    <table class="compare-table">
+      <tr><th>핵심 기준</th><th>카자네 무아</th><th>비스마 에이트</th></tr>
+      <tr><td>3박 금액</td><td><b>403,560원</b></td><td>856,650원</td></tr>
+      <tr><td>가격 차이</td><td colspan="2"><b>비스마가 453,090원 더 비쌈</b> · 약 2.12배</td></tr>
+      <tr><td>주요 강점</td><td>시내 접근성·정원형 리조트·가격</td><td>객실 디자인·히노끼 욕조·정글뷰 풀</td></tr>
+      <tr><td>수영장</td><td>야외 풀(온수 여부 미확인)</td><td>정글뷰 인피니티풀, 수온 조절 안내</td></tr>
+      <tr><td>조식·세금</td><td><b>예약 화면 재확인 필요</b></td><td>3인 조식·세금·봉사료 포함 기록</td></tr>
+      <tr><td>무료취소</td><td>12/26 00:59 KST</td><td>12/13 23:59(시간대 재확인)</td></tr>
+    </table>
+    <div class="verdict">
+      <b>GPT 의견 — 현재 정보만으로는 카자네 무아를 우선 추천.</b>
+      이번 우붓 구간은 시내를 천천히 걷고 상점·카페를 즐기는 목적이 크고, 3박 동안 45만 원을 절약할 수 있습니다.
+      비스마는 풀·객실 감성·욕조를 실제로 충분히 누릴 계획이라면 추가 비용을 낼 이유가 분명합니다.
+      다만 카자네 예약의 조식·세금 포함 여부와 실제 객실 타입을 확인한 뒤 최종 결정하는 것이 공정합니다.
+    </div>
+    <p class="note">가격은 사용자가 공유한 예약 기록 기준이며 실시간 재조회 값이 아닙니다. 카자네의 객실·조식·세금 조건은 현재 비교 자료만으로 확정하지 않았습니다. 왕궁까지 약 5분은 Booking.com 숙소 소개, 비스마 도보 16분은 기존 지도 조회 기록을 사용했습니다.</p>
+  </section>
+
+  <section>
+    <h2><span class="bar"></span>비스마 에이트 상세 — 3박 856,650원</h2>
+    <p class="sec-sub">2026-11-29 00:16 기준 · 트립닷컴 금액 · 세금·봉사료 포함 · 3인 조식 포함</p>
+
+    <div class="card price">
+      <div class="top">
+        <div>
+          <div class="when">12/27(일) ~ 12/30(수) · 3박</div>
+          <h3>비스마 에이트 우붓</h3>
+          <div class="sub">가든 스위트 54㎡ · 1층 테라스 · 킹 1침대</div>
+        </div>
+        <div class="amount">
+          <b>856,650원</b>
+          <span>3박 · 세금·봉사료 포함</span>
+        </div>
+      </div>
+
+      <div class="flags">
+        <span class="flag f-green">12/13 23:59까지 무료취소</span>
+        <span class="flag f-amber">결정 필요</span>
+        <span class="flag f-gray">3인 조식 포함</span>
+        <span class="flag f-gray">5세 기존 침대 무료</span>
+      </div>
+
+      <div class="delta">
+        카자네 무아보다 <b>453,090원 더 비쌉니다</b>. 차액은 공홈이 'warm waters after dark'라고 표현한 정글 인피니티풀·객실 히노끼 욕조·비스마 거리의 차분한 분위기에 지불하는 비용입니다. 카자네와 비교해 수영장과 객실 경험을 얼마나 활용할지 판단해 주세요.
+      </div>
+
+      <div class="decide">
+        <span class="t">⏳ 결정 필요 — 다만 취소는 12/13 23:59까지 무료예요</span>
+        비스마 예약은 <b>12/13 23:59까지 무료취소</b>, 카자네는 <b>12/26 00:59(KST)까지 무료취소</b>로 기록되어 있습니다. 취소 마감의 시간대와 조식·세금 포함 여부는 각 예약 상세 화면에서 최종 확인하세요.
+      </div>
+    </div>
+
+    <div class="shoot">
+      <figure class="wide">
+        <img src="assets/pool-deck.jpg" alt="비스마 에이트 정글뷰 인피니티풀과 데크">
+        <figcaption>정글뷰 인피니티풀 — 4m×18m · 수심 1.4m</figcaption>
+      </figure>
+      <figure class="sq">
+        <img src="assets/garden-suite.jpg" alt="가든 스위트 54㎡ — 침실과 정글뷰">
+        <figcaption>가든 스위트 54㎡ — 침실</figcaption>
+      </figure>
+      <figure class="sq">
+        <img src="assets/ubud-palace.jpg" alt="우붓 왕궁 입구">
+        <figcaption>우붓 왕궁 — 도보 16분</figcaption>
+      </figure>
+      <figure class="wide">
+        <img src="assets/art-market.jpg" alt="우붓 아트 마켓 내부">
+        <figcaption>우붓 아트 마켓 — 왕궁 바로 옆</figcaption>
+      </figure>
+    </div>
+
+    <div class="pts">
+      <div class="pt"><div class="ic">🏊</div><div><h5>숙소 — 정글뷰 온수 인피니티풀 + 히노끼 욕조</h5>
+        <p>본관 정글뷰 인피니티풀은 <b>4m×18m·수심 1.4m, 08:00~19:00</b>. 공홈이 <b>"warm waters after dark"</b>라고 적은 공홈이 'warm waters after dark'라고 표현한 풀(실제 수온 확인 필요)이고, 키즈풀은 따로 없습니다. 객실엔 <b>일본식 히노끼(편백) 욕조</b> — 턱이 높아 5세는 보호자가 잡아줘야 해요. 스파는 500m 떨어진 빌라 단지 쪽이라 셔틀·객실 마사지로 이용합니다.</p></div></div>
+      <div class="pt"><div class="ic">🚶</div><div><h5>위치 — 잘란 비스마 도보 여행권</h5>
+        <p>번잡한 라야 우붓 큰길에서 한 블록 안쪽이라 조용합니다. <b>우붓 왕궁·아트 마켓 도보 16분(1.1km)</b>, 사라스와띠 사원 13분(0.9km), 몽키 포레스트 17분(1.3km). 잘란 비스마 안에 맛집·카페가 이어져 저녁은 나가지 않아도 됩니다.</p></div></div>
+      <div class="pt"><div class="ic">👧</div><div><h5>자녀 — 12월 우붓에서 물놀이 되는 몇 안 되는 풀</h5>
+        <p>공홈이 'warm waters after dark'라고 표현한 풀(실제 수온 확인 필요)이라 아침·저녁 모두 물놀이가 됩니다. <b>만 11세까지 기존 침대 무료</b>. 3인 조식 포함 상품이지만, 어린이 조식이 별도로 잡히면 약 <b>150,000 IDR++(약 1.3만 원)</b>이니 결제 화면에서 한 번 확인하세요.</p></div></div>
+    </div>
+  </section>
+
+  <section>
+    <h2><span class="bar"></span>일정 — 핵심만</h2>
+    <p class="sec-sub">비스마 에이트 기준 3박 · 오전 야외, 오후 풀·욕조로 짠 우기 대비 동선</p>
+
+    <div class="card day">
+      <div class="hd"><span class="dnum">DAY 1</span><h3>12/27 (일) · 체크아웃 → 우붓</h3><span class="dsub">이동일</span></div>
+      <ul class="tl">
+        <li><span class="tm">08:30</span><div class="bd"><b>스미냑 조식 · 마지막 물놀이</b><span>짐은 전날 밤에 미리 싸두기</span></div></li>
+        <li><span class="tm">10:30</span><div class="bd"><b>체크아웃 → 우붓 이동</b><span>차 1시간 30분~2시간 · 정체 피하려 오전 출발</span></div></li>
+        <li><span class="tm">12:30</span><div class="bd"><b>도착 · 짐 맡기고 점심</b><span>CHORA(도보 1분) 또는 숙소 안 Copper Kitchen</span></div></li>
+        <li class="hl"><span class="tm">14:00</span><div class="bd"><b>체크인 · 인피니티풀 첫 물놀이(수온 현장 확인)</b><span>이동한 날은 풀에서 정리, 08:00–19:00</span></div></li>
+        <li><span class="tm">17:00</span><div class="bd"><b>우붓 왕궁 · 아트 마켓 산책</b><span>도보 16분 · 1.1km · 해 지기 전이 걷기 좋아요</span></div></li>
+        <li><span class="tm">19:30</span><div class="bd"><b>저녁 — Copper Kitchen 루프탑</b><span>숙소 안 · 07:00–23:00 · 이동 없이 첫날 마무리</span></div></li>
+      </ul>
+    </div>
+
+    <div class="card day">
+      <div class="hd"><span class="dnum">DAY 2</span><h3>12/28 (월) · 우붓 시내 도보</h3><span class="dsub">걸어서 하루</span></div>
+      <ul class="tl">
+        <li><span class="tm">07:30</span><div class="bd"><b>조식 (3인 포함)</b><span>Copper Kitchen 07:00부터</span></div></li>
+        <li><span class="tm">08:30</span><div class="bd"><b>인피니티풀 물놀이</b><span>햇볕 드는 오전이 수온이 가장 좋아요</span></div></li>
+        <li class="hl"><span class="tm">10:30</span><div class="bd"><b>사라스와띠 사원 → 왕궁 → 아트 마켓</b><span>도보 13분(0.9km)부터 이어서 · 낮 시간에 열려요</span></div></li>
+        <li><span class="tm">12:30</span><div class="bd"><b>점심 — Warung Biah Biah / Fair Warung Bale</b><span>로컬 식당 · 도보 20~21분 · Fair는 13:00 오픈</span></div></li>
+        <li><span class="tm">14:00</span><div class="bd"><b>코코넛 아이스크림 · 젤라또</b><span>Tukies · Gelato Secrets 모두 도보 17~19분, 그대로 숙소 복귀</span></div></li>
+        <li><span class="tm">16:30</span><div class="bd"><b>히노끼 욕조 물놀이 · 낮잠</b><span>오후 소나기 대비는 실내에서</span></div></li>
+        <li><span class="tm">18:30</span><div class="bd"><b>저녁 — sun de bisma</b><span>도보 5분 · 0.4km · 07:30–22:00</span></div></li>
+      </ul>
+    </div>
+
+    <div class="card day">
+      <div class="hd"><span class="dnum">DAY 3</span><h3>12/29 (화) · 릿지 워크와 몽키 포레스트</h3><span class="dsub">오전 야외</span></div>
+      <ul class="tl">
+        <li><span class="tm">07:30</span><div class="bd"><b>조식 후 캄푸한 릿지 워크</b><span>도보 16분 · 1.1km · 그늘이 적어 아침이 시원하고 좋아요</span></div></li>
+        <li><span class="tm">10:30</span><div class="bd"><b>숙소 복귀 · 풀 물놀이</b><span>땀을 씻고 물놀이로 바꾸는 순서</span></div></li>
+        <li><span class="tm">12:00</span><div class="bd"><b>점심 — UMAMI 또는 CHORA</b><span>UMAMI 도보 10분 · 10:00–24:00</span></div></li>
+        <li class="hl"><span class="tm">13:30</span><div class="bd"><b>몽키 포레스트</b><span>도보 17분 · 1.3km · 09:00–18:00(마지막 입장 17:00)</span></div></li>
+        <li><span class="tm">15:30</span><div class="bd"><b>숙소 복귀 · 낮잠</b><span>원숭이 숲은 1~1.5시간이면 충분해요</span></div></li>
+        <li><span class="tm">18:00</span><div class="bd"><b>저녁 · 짐 정리</b><span>내일 이동 대비, 유모차·짐은 미리</span></div></li>
+      </ul>
+    </div>
+
+    <div class="card day">
+      <div class="hd"><span class="dnum">DAY 4</span><h3>12/30 (수) · 체크아웃 → 콘래드</h3><span class="dsub">이동일</span></div>
+      <ul class="tl">
+        <li><span class="tm">08:00</span><div class="bd"><b>조식 · 마지막 물놀이</b><span>짐은 전날 밤에 미리</span></div></li>
+        <li><span class="tm">11:00</span><div class="bd"><b>체크아웃 → 콘래드 발리</b><span>40~45km · 그랩 2.3~3만 원, XL 3.2~4만 원 · 호텔 샌딩이 편해요</span></div></li>
+        <li class="hl"><span class="tm">16:00</span><div class="bd"><b>콘래드 체크인</b><span>오후 4~7시 정체를 피해 4시 전 도착 목표</span></div></li>
+      </ul>
+    </div>
+  </section>
+
+  <section>
+    <h2><span class="bar"></span>지도 — 숙소에서 걸어서 몇 분?</h2>
+    <p class="sec-sub">핀을 누르면 도보 시간과 구글 지도 링크가 열립니다</p>
+
+    <div class="maphead">
+      <div class="legend">
+        <span><i class="lw"></i>도보 동선 (왕궁·아트 마켓)</span>
+        <span><i class="cd" style="background:#1b1f1c"></i>숙소</span>
+        <span><i class="cd" style="background:#c8573d"></i>맛집</span>
+        <span><i class="cd" style="background:#a9822a"></i>카페</span>
+        <span><i class="cd" style="background:#6f51a0"></i>쇼핑</span>
+        <span><i class="cd" style="background:#2f6f9e"></i>사원·명소</span>
+      </div>
+    </div>
+    <div class="filters" id="filters">
+      <button class="act" data-cat="all">전체</button>
+      <button data-cat="stay">숙소</button>
+      <button data-cat="food">맛집</button>
+      <button data-cat="cafe">카페</button>
+      <button data-cat="shop">쇼핑</button>
+      <button data-cat="sight">사원·명소</button>
+    </div>
+
+    <div id="map"></div>
+    <p class="mapnote">경로선은 OpenStreetMap 도보 경로(비스마 에이트 → 사라스와띠 → 왕궁 → 아트 마켓 1.1km), 핀의 거리·시간은 구글 지도 조회값입니다. Ubud 중심은 일방통행이 많아 차로 돌면 오히려 멀어지니, 시내는 걸어서 다니는 쪽이 빠릅니다.</p>
+
+    <table class="rt">
+      <tr><th>구간</th><th>거리</th><th>시간</th></tr>
+      <tr><td>비스마 에이트 → 사라스와띠 사원</td><td>0.9km</td><td class="n">도보 13분</td></tr>
+      <tr><td>→ 우붓 왕궁</td><td>누적 1.1km</td><td class="n">도보 16분</td></tr>
+      <tr><td>→ 우붓 아트 마켓</td><td>누적 1.1km</td><td class="n">도보 16분</td></tr>
+      <tr><td>비스마 에이트 → 몽키 포레스트</td><td>1.3km</td><td class="n">도보 17분</td></tr>
+      <tr><td>비스마 에이트 → 캄푸한 릿지 워크</td><td>1.1km</td><td class="n">도보 16분</td></tr>
+      <tr><td>비스마 에이트 → 빈탕 슈퍼마켓 <span class="sm">(차)</span></td><td>2.0km</td><td class="n">차 8분</td></tr>
+    </table>
+  </section>
+
+  <details>
+    <summary>부록 — 주변 맛집·카페·사원 전체 / 상세 비용<span class="arw">▾</span></summary>
+    <div class="inner">
+      <h4 class="cat-h" style="margin-top:12px">📍 비스마 에이트 기준 도보·차량 시간</h4>
+<h4 class="cat-h"><span class="dot stay"></span>숙소</h4>
+      <a class="poi" href="https://maps.google.com/?cid=4246196900186184181" target="_blank" rel="noopener">
+        <div class="poi-main"><span class="poi-name">비스마 에이트 우붓</span><span class="poi-note">★ 4.8 · 가든 스위트 54㎡ · 정글뷰 온수 인피니티풀 08:00–19:00 · Copper Kitchen</span></div>
+        <div class="poi-time"><b>856,650원</b><span>3박 · 세금 포함</span></div>
+      </a>
+<h4 class="cat-h"><span class="dot food"></span>맛집</h4>
+      <a class="poi" href="https://maps.google.com/?cid=62431011317922493" target="_blank" rel="noopener">
+        <div class="poi-main"><span class="poi-name">Copper Kitchen, Bar &amp; Rooftop</span><span class="poi-note">★ 4.6 · 숙소 안 루프탑. 조식·저녁 모두 여기서 (07:00–23:00)</span></div>
+        <div class="poi-time"><b>도보 1분</b><span>0.1km</span></div>
+      </a>
+      <a class="poi" href="https://maps.google.com/?cid=6507086497346369560" target="_blank" rel="noopener">
+        <div class="poi-main"><span class="poi-name">CHORA Mediterranean Restaurant &amp; Bar</span><span class="poi-note">★ 4.9 · 바로 옆 지중해식. 도착일 점심에 편해요 (08:00–23:00)</span></div>
+        <div class="poi-time"><b>도보 1분</b><span>0.1km</span></div>
+      </a>
+      <a class="poi" href="https://maps.google.com/?cid=3309830908959301810" target="_blank" rel="noopener">
+        <div class="poi-main"><span class="poi-name">sun de bisma</span><span class="poi-note">★ 4.7 · 잘란 비스마 안. 아이와 저녁 무난 (07:30–22:00)</span></div>
+        <div class="poi-time"><b>도보 5분</b><span>0.4km</span></div>
+      </a>
+      <a class="poi" href="https://maps.google.com/?cid=9061500053780767404" target="_blank" rel="noopener">
+        <div class="poi-main"><span class="poi-name">UMAMI</span><span class="poi-note">★ 4.7 · 비스마 북쪽 끝. 늦게까지 열어요 (10:00–24:00)</span></div>
+        <div class="poi-time"><b>도보 10분</b><span>0.6km</span></div>
+      </a>
+      <a class="poi" href="https://maps.google.com/?cid=7868299909591620084" target="_blank" rel="noopener">
+        <div class="poi-main"><span class="poi-name">Warung Biah Biah</span><span class="poi-note">★ 4.2 · 로컬 발리식 한 접시. 가격 부담 없는 점심 (11:00–23:00)</span></div>
+        <div class="poi-time"><b>도보 21분</b><span>1.5km</span></div>
+      </a>
+      <a class="poi" href="https://maps.google.com/?cid=11087758538001125651" target="_blank" rel="noopener">
+        <div class="poi-main"><span class="poi-name">Fair Warung Bale</span><span class="poi-note">★ 4.7 · 수익으로 의료 지원하는 식당. 13:00 오픈 (13:00–21:00)</span></div>
+        <div class="poi-time"><b>도보 21분</b><span>1.5km</span></div>
+      </a>
+<h4 class="cat-h"><span class="dot cafe"></span>카페·간식</h4>
+      <a class="poi" href="https://maps.google.com/?cid=14625472378524145154" target="_blank" rel="noopener">
+        <div class="poi-main"><span class="poi-name">Tukies Coconut Shop</span><span class="poi-note">★ 4.7 · 코코넛 아이스크림. 아이가 좋아할 맛 (09:00–23:00)</span></div>
+        <div class="poi-time"><b>도보 19분</b><span>1.3km</span></div>
+      </a>
+      <a class="poi" href="https://maps.google.com/?cid=12325775585902777307" target="_blank" rel="noopener">
+        <div class="poi-main"><span class="poi-name">Gelato Secrets</span><span class="poi-note">★ 4.3 · 젤라또. 왕궁·아트 마켓 사이 (11:00–23:00)</span></div>
+        <div class="poi-time"><b>도보 17분</b><span>1.2km</span></div>
+      </a>
+      <a class="poi" href="https://maps.google.com/?cid=17075280584208708226" target="_blank" rel="noopener">
+        <div class="poi-main"><span class="poi-name">Lazy Cats Cafe</span><span class="poi-note">★ 4.5 · 라야 우붓 쪽 브런치·커피 (09:00–20:00)</span></div>
+        <div class="poi-time"><b>도보 12분</b><span>0.8km</span></div>
+      </a>
+<h4 class="cat-h"><span class="dot shop"></span>쇼핑·마트</h4>
+      <a class="poi" href="https://maps.google.com/?cid=4655885801188101613" target="_blank" rel="noopener">
+        <div class="poi-main"><span class="poi-name">Ubud Art Market</span><span class="poi-note">★ 4.0 · 왕궁 맞은편 전통 시장. 오전이 한산 (10:00–17:00)</span></div>
+        <div class="poi-time"><b>도보 16분</b><span>1.1km</span></div>
+      </a>
+      <a class="poi" href="https://maps.google.com/?cid=17146615031462843032" target="_blank" rel="noopener">
+        <div class="poi-main"><span class="poi-name">Bintang Supermarket Ubud</span><span class="poi-note">★ 4.3 · 기저귀·생수·과일 등 아이 물품 보충 (07:30–22:00)</span></div>
+        <div class="poi-time"><b>차 8분</b><span>2.0km</span></div>
+      </a>
+<h4 class="cat-h"><span class="dot sight"></span>사원·명소</h4>
+      <a class="poi" href="https://maps.google.com/?cid=9846921617058516528" target="_blank" rel="noopener">
+        <div class="poi-main"><span class="poi-name">우붓 왕궁 (Puri Saren Agung)</span><span class="poi-note">★ 4.6 · 낮엔 무료 관람, 저녁 19:30 전통 공연(약 IDR 100,000)</span></div>
+        <div class="poi-time"><b>도보 16분</b><span>1.1km</span></div>
+      </a>
+      <a class="poi" href="https://maps.google.com/?cid=16152306625377193689" target="_blank" rel="noopener">
+        <div class="poi-main"><span class="poi-name">사라스와띠 사원 (Water Palace)</span><span class="poi-note">★ 4.2 · 연못 위 사원. 낮엔 무료, 저녁엔 조명 (08:00–18:30)</span></div>
+        <div class="poi-time"><b>도보 13분</b><span>0.9km</span></div>
+      </a>
+      <a class="poi" href="https://maps.google.com/?cid=13180983972448944982" target="_blank" rel="noopener">
+        <div class="poi-main"><span class="poi-name">몽키 포레스트 (Sacred Monkey Forest)</span><span class="poi-note">★ 4.5 · 09:00–18:00·마지막 입장 17:00 · 성인 IDR 130,000·어린이 100,000</span></div>
+        <div class="poi-time"><b>도보 17분</b><span>1.3km</span></div>
+      </a>
+      <a class="poi" href="https://maps.google.com/?cid=8940768362772546719" target="_blank" rel="noopener">
+        <div class="poi-main"><span class="poi-name">캄푸한 릿지 워크</span><span class="poi-note">★ 4.3 · 능선 산책로. 24시간, 해 뜨기 전후가 시원해요</span></div>
+        <div class="poi-time"><b>도보 16분</b><span>1.1km</span></div>
+      </a>
+
+      <h4 class="cat-h" style="margin-top:20px">💳 상세 비용 <span class="sm" style="font-weight:600;color:#6b736c">세금·봉사료 포함 원화 병기</span></h4>
+      <table class="cost">
+        <tr><th>항목</th><th>현지 금액</th><th class="r">원화(세후)</th></tr>
+        <tr><td><b>숙소</b> 비스마 에이트 가든 스위트 3박</td><td>—</td><td class="r"><b>856,650원</b><br><span class="sm">3인 조식 포함</span></td></tr>
+        <tr><td><b>몽키 포레스트</b> 입장 (성인)</td><td>130,000 IDR</td><td class="r">약 9,500원</td></tr>
+        <tr><td><b>몽키 포레스트</b> 입장 (어린이)</td><td>100,000 IDR</td><td class="r">약 7,300원</td></tr>
+        <tr><td><b>우붓 왕궁</b> 저녁 전통 공연 (1인)</td><td>약 100,000 IDR</td><td class="r">약 7,300원</td></tr>
+        <tr><td><b>우붓 → 콘래드</b> 그랩</td><td>—</td><td class="r">일반 2.3~3만 원<br><span class="sm">XL 3.2~4만 원</span></td></tr>
+      </table>
+      <p class="note">환율 1 IDR ≈ 0.0731원 기준입니다. 숙소 금액은 트립닷컴 결제 화면의 3박 총액(세금·수수료 포함, 3인 조식 포함)입니다. 공연·입장료는 현장에서 달라질 수 있어요.</p>
+
+      <div class="warn">
+        <b>체크포인트</b>
+        <ul>
+          <li><b>무료취소</b> — 12/13(일) 23:59까지. 카자네 무아(403,560원)는 12/26 00:59(KST)까지 무료취소라, 정할 때 두 마감만 지키면 됩니다.</li>
+          <li><b>조식 3인 포함</b> — 결제 화면에서 한 번 더 확인. 별도로 잡히면 어린이 약 150,000 IDR++(약 1.3만 원).</li>
+          <li><b>5세</b> — 만 11세까지 기존 침대 무료. 가든 스위트는 1층·킹 1침대라 셋이 함께 자는 구성입니다.</li>
+          <li><b>풀</b> — 08:00–19:00, 수심 1.4m. 5세는 튜브·보호자 손이 필요하고 키즈풀은 없습니다. 데크에 라운저·수건이 있어요.</li>
+          <li><b>히노끼 욕조</b> — 턱이 높아 아이 혼자 들어가기 어렵습니다. 물 받는 시간이 길어 저녁에 미리 받아 두면 좋아요.</li>
+          <li><b>몽키 포레스트</b> — 가방·모자·간식은 보이지 않게, 원숭이와 눈을 맞추지 않기. 유모차보다 아기띠가 편합니다.</li>
+          <li><b>우기</b> — 12월 우붓은 오후 소나기가 잦아요. 오전 야외·오후 풀·욕조로 잡으면 흔들리지 않습니다.</li>
+          <li><b>12/30</b> — 우붓 → 콘래드 40~45km. 오후 4~7시 정체가 심해 4시 전 도착을 목표로 하세요(체크인 16:00).</li>
+        </ul>
+      </div>
+
+      <div class="shoot" style="margin-top:14px">
+        <figure class="sq"><img src="assets/saraswati-night.jpg" alt="사라스와띠 사원 야경"><figcaption>사라스와띠 사원 — 저녁 조명</figcaption></figure>
+        <figure class="sq"><img src="assets/monkey-forest.jpg" alt="몽키 포레스트 나무 산책로"><figcaption>몽키 포레스트 — 나무 산책로</figcaption></figure>
+        <figure class="wide"><img src="assets/copper-rooftop.jpg" alt="Copper Kitchen 루프탑 저녁"><figcaption>Copper Kitchen — 숙소 안 저녁</figcaption></figure>
+      </div>
+    </div>
+  </details>
+
+  <footer>
+    우붓 3박 요약 · 2026-11-29 작성 · <a href="https://sukwon-suh.github.io/share/">스미냑 2박 요약 보기 →</a><br>
+    금액·시간: 트립닷컴 · 비스마 에이트 공홈 · 구글 지도 기준, 현장에서 달라질 수 있습니다.<br>
+    사진: 비스마 에이트 공식 · 구글 지도 이용자 제공
+  </footer>
 </div>
-<div class="gallery">
-<figure><img src="https://komaneka.com/wp-content/uploads/2023/08/Plunge-Pool-_-Wooden-Sunning-Deck.jpg" alt="코마네카 풀빌라 전용 수영장과 데크"><figcaption>Pool Villa · 218㎡ 빌라와 전용 8㎡ 플런지 풀 (공식 사진)</figcaption></figure>
-<figure><img src="https://komaneka.com/wp-content/uploads/2024/11/KMF-2.jpg" alt="코마네카 몽키 포레스트 스위트 침실"><figcaption>Monkey Forest Suite · 캐노피 침대와 발코니 (공식 사진)</figcaption></figure>
-<figure><img src="https://komaneka.com/wp-content/uploads/2023/06/Copy-of-001KMF_PHOTOSHOOT_NOV_2021_102-scaled.jpg" alt="코마네카 풀빌라 내부 침실"><figcaption>Pool Villa · 실내 침실 분위기 (공식 사진)</figcaption></figure>
-<figure><img src="https://images.squarespace-cdn.com/content/v1/560dbc25e4b0969564758eb5/1499392469788-0I8WPZIE9S0D756LRQ8T/Sacred%2BMonkey%2BForest%2B%2B%2Bwww.thetravelpockets.com" alt="우붓 몽키 포레스트 로드의 기념품 상점가"><figcaption>몽키 포레스트 로드 상점가 · 주변 분위기 참고 사진 (Travel Pockets)</figcaption></figure>
-</div>
-<div class="points">
-<div class="point"><div class="emoji">🚶</div><div><h4>위치 — 셔틀 없이 우붓 시내 산책</h4><p>호텔은 몽키 포레스트 로드에 있습니다. 우붓 왕궁·우붓 시장까지 약 650m로 안내되며, 저녁에도 식당·카페·기념품 상점을 구경하다 걸어서 돌아오는 동선이 핵심입니다.</p></div></div>
-<div class="point"><div class="emoji">🌿</div><div><h4>숙소 감성 — 정원 속 클래식 발리 부티크</h4><p>짙은 목재와 발리 전통 요소, 열대 정원, 프라이빗 발코니가 중심인 차분한 분위기입니다. 대형 체인 리조트의 웅장함보다는 작고 정돈된 정원형 리조트에 가깝습니다.</p></div></div>
-<div class="point"><div class="emoji">👧</div><div><h4>아이 동반 — 객실과 메인 풀을 함께 활용</h4><p>Suite는 넓은 실내와 발코니, 욕조가 장점. Pool Villa는 전용 풀이 있어 객실 안에서 물놀이하기 좋지만, 풀빌라 요금 차이만큼 실제 사용 시간이 충분할지 판단이 필요합니다.</p></div></div>
-</div>
-</section>
-<section>
-<h2><span class="bar"></span>객실 비교 — 업그레이드 없이 예약 객실 그대로</h2>
-<p class="sec-sub">요금은 이전 예약 화면에서 공유한 금액을 기준으로 기재 · 결제 직전 조건 재확인 필요</p>
-<table class="compare">
-<tr><th>항목</th><th>Monkey Forest Suite</th><th>Pool Villa</th></tr>
-<tr><td>크기</td><td><b>69㎡</b><br>발코니·정원/논 전망</td><td><b>218㎡</b><br>전용 8㎡ 플런지 풀·데크</td></tr>
-<tr><td>4박 금액</td><td><b>약 예약 시점 요금 확인</b></td><td><b>약 예약 시점 요금 확인</b></td></tr>
-<tr><td>취소 조건</td><td>환불 불가 요금</td><td>예약 시점 요금 확인 요금의 취소 조건 재확인 필요<br>무료취소 요금으로 약 무료취소 옵션 별도 확인도 확인</td></tr>
-<tr><td>포함 조건</td><td>조식 + 아동 포함으로 안내된 요금</td><td>조식·아동 포함 여부 결제 화면 재확인</td></tr>
-<tr><td>핵심 장점</td><td>가격 효율, 넉넉한 69㎡, 공용 메인 풀</td><td>개인 풀, 218㎡ 독립 공간, 객실에서 바로 물놀이</td></tr>
-<tr><td>판단 포인트</td><td>호텔 메인 풀을 주로 쓸 계획이면 합리적</td><td>프라이빗 풀 사용 가치가 요금 차이인지</td></tr>
-</table>
-<div class="gallery">
-<figure><img src="https://komaneka.com/wp-content/uploads/2024/11/3.Seating-area-scaled-1.jpg" alt="Monkey Forest Suite의 실내와 정원 발코니"><figcaption>Suite · 정원과 연결되는 발코니 및 실내 공간</figcaption></figure>
-<figure><img src="https://komaneka.com/wp-content/uploads/2023/08/Plunge-Pool-_-Wooden-Sunning-Deck.jpg" alt="Pool Villa의 전용 수영장"><figcaption>Pool Villa · 전용 풀과 선데크</figcaption></figure>
-</div>
-<div class="delta"><b>현재 비교의 기준</b><br>Suite 예약 시점 요금 확인은 조식·아동 포함으로 확인된 환불 불가 요금입니다. Pool Villa 예약 시점 요금 확인은 공유된 요금이며 무료취소 조건은 무료취소 옵션 별도 확인으로 별도 확인된 바 있어, 두 가격의 취소 조건을 같은 기준으로 맞춘 뒤 최종 비교해야 합니다. 예약 시점 요금 확인 요금의 포함 조건은 아직 확정 사실로 취급하지 않습니다.</div>
-</section>
-<section>
-<h2><span class="bar"></span>주변 지도 — 호텔에서 바로 이어지는 우붓 중심가</h2>
-<p class="sec-sub">호텔 위치와 주변 명소·상점가를 확인하는 Google 지도 · 도보 시간은 출입구와 교통 상황에 따라 달라집니다</p>
-<iframe class="mapframe" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps?q=Komaneka+at+Monkey+Forest,+Ubud&output=embed" title="Komaneka at Monkey Forest 주변 구글 지도"></iframe>
-<div class="maplinks">
-<a class="maplink" href="https://www.google.com/maps/search/?api=1&query=Komaneka+at+Monkey+Forest+Ubud" target="_blank" rel="noopener"><b>🏨 Komaneka at Monkey Forest</b><span>숙소 위치 · 길찾기</span></a>
-<a class="maplink" href="https://www.google.com/maps/search/?api=1&query=Ubud+Palace" target="_blank" rel="noopener"><b>🏛 우붓 왕궁</b><span>호텔에서 약 650m 안내</span></a>
-<a class="maplink" href="https://www.google.com/maps/search/?api=1&query=Ubud+Art+Market" target="_blank" rel="noopener"><b>🛍 우붓 아트 마켓</b><span>시장·기념품 상점</span></a>
-<a class="maplink" href="https://www.google.com/maps/search/?api=1&query=Saraswati+Temple+Ubud" target="_blank" rel="noopener"><b>🪷 사라스와티 사원</b><span>연못과 연꽃길 · 이전 방문</span></a>
-<a class="maplink" href="https://www.google.com/maps/search/?api=1&query=Sacred+Monkey+Forest+Sanctuary+Ubud" target="_blank" rel="noopener"><b>🐒 몽키 포레스트</b><span>이전 방문 · 재방문은 선택</span></a>
-<a class="maplink" href="https://www.google.com/maps/search/?api=1&query=Sensatia+Botanicals+Ubud" target="_blank" rel="noopener"><b>🧴 Sensatia Botanicals</b><span>이전 방문 매장</span></a>
-<a class="maplink" href="https://www.google.com/maps/search/?api=1&query=Starbucks+Ubud+Palace" target="_blank" rel="noopener"><b>☕ Starbucks Ubud</b><span>이전 방문 · 왕궁 주변</span></a>
-<a class="maplink" href="https://www.google.com/maps/search/?api=1&query=Monkey+Forest+Road+Ubud+shops" target="_blank" rel="noopener"><b>🛒 몽키 포레스트 로드</b><span>호텔 앞 상점·카페 거리</span></a>
-</div>
-<p class="note">왕궁·시장까지 약 650m라는 거리는 숙소 안내 페이지의 설명을 참고했습니다. 개별 상점의 영업시간·현재 입점 여부는 방문 전에 지도에서 확인하세요.</p>
-</section>
-<section>
-<h2><span class="bar"></span>4박 일정 — 이동보다 천천히 걷는 우붓</h2>
-<p class="sec-sub">이미 방문한 장소는 필수 코스에서 빼고, 숙소 주변을 여유 있게 즐기는 구성</p>
-<div class="days">
-<div class="card"><div class="dayhead"><span class="dnum">DAY 1</span><h3>이동일 · 우붓 이동</h3></div><ul class="timeline">
-<li><time>오전</time><div><b>체크아웃 후 우붓 이동</b><span>차량 이동 약 1.5~2시간 범위로 여유 있게 계획</span></div></li>
-<li><time>오후</time><div><b>Komaneka 체크인 · 객실과 메인 풀 적응</b><span>첫날은 외출 일정을 최소화</span></div></li>
-<li><time>저녁</time><div><b>몽키 포레스트 로드 가볍게 산책</b><span>호텔 주변 식당·카페·상점 분위기만 살펴보기</span></div></li>
-</ul></div>
-<div class="card"><div class="dayhead"><span class="dnum">DAY 2</span><h3>DAY 2 · 우붓 중심가 느긋하게</h3></div><ul class="timeline">
-<li><time>오전</time><div><b>조식 후 호텔 풀 또는 휴식</b><span>아침을 먹으면 점심은 카페 디저트 정도로 가볍게</span></div></li>
-<li><time>오후</time><div><b>왕궁·아트 마켓 주변 산책</b><span>쇼핑은 필요한 것만 천천히, 더우면 카페에서 쉬기</span></div></li>
-<li><time>저녁</time><div><b>몽키 포레스트 로드 야간 산책</b><span>셔틀 시간에 맞출 필요 없이 컨디션에 따라 복귀</span></div></li>
-</ul></div>
-<div class="card"><div class="dayhead"><span class="dnum">DAY 3</span><h3>DAY 3 · 숙소와 카페 중심의 여유일</h3></div><ul class="timeline">
-<li><time>오전</time><div><b>늦은 조식 · 수영장</b><span>풀빌라라면 객실 풀, 스위트라면 메인 풀 중심</span></div></li>
-<li><time>오후</time><div><b>가까운 카페·디저트 또는 스파</b><span>긴 차량 이동 없이 숙소 반경에서 선택</span></div></li>
-<li><time>저녁</time><div><b>저녁 식사 후 천천히 산책</b><span>아이 컨디션에 맞춰 일찍 들어와도 충분한 날</span></div></li>
-</ul></div>
-<div class="card"><div class="dayhead"><span class="dnum">DAY 4</span><h3>DAY 4 · 취향 따라 자유롭게</h3></div><ul class="timeline">
-<li><time>오전</time><div><b>숙소 조식 · 마지막 여유</b><span>체크아웃 짐 정리 전까지 수영장과 정원 즐기기</span></div></li>
-<li><time>오후</time><div><b>원하면 우붓 외곽 반나절, 아니면 시내 재산책</b><span>주변 명소 방문은 취향에 따라 선택</span></div></li>
-<li><time>저녁</time><div><b>마지막 저녁 · 짐 정리</b><span>다음 날 이동을 위해 무리하지 않기</span></div></li>
-</ul></div>
-<div class="card"><div class="dayhead"><span class="dnum">DAY 5</span><h3>마지막 날 · 체크아웃</h3></div><ul class="timeline">
-<li><time>오전</time><div><b>조식 · 체크아웃 준비</b><span>이후 숙소 일정은 이 페이지 범위에서 제외</span></div></li>
-</ul></div>
-</div>
-</section>
-<section>
-<h2><span class="bar"></span>지난 우붓 방문 — 이미 가 본 곳</h2>
-<p class="sec-sub">주변 명소와 상점가를 참고해 숙소 중심으로 여유 있게 구성</p>
-<div class="card">
-<p style="margin-top:0">주변에는 사원, 시장, 카페, 자연 명소 등 다양한 선택지가 있습니다.</p>
-<p style="margin-bottom:0"><b>숙소 주변에서 늦은 오후와 저녁까지 걸어 다니는 경험</b>을 중심으로, 컨디션과 취향에 따라 주변 명소를 선택합니다.</p>
-</div>
-</section>
-<section>
-<h2><span class="bar"></span>확인할 사항 — 결제 전에</h2>
-<div class="card">
-<ul style="padding-left:19px;margin:0;font-size:13px">
-<li>Suite 예약 시점 요금 확인: 조식·아동 포함, 환불 불가 조건을 결제 직전 다시 확인.</li>
-<li>Pool Villa 예약 시점 요금 확인: 해당 요금의 취소 조건·조식·아동 포함 여부 확인. 무료취소 무료취소 옵션 별도 확인 옵션과 동일 조건으로 비교.</li>
-<li>가족 구성에 맞는 침대 구성 및 추가 침대 필요 여부 확인.</li>
-<li>공용 메인 풀과 풀빌라 전용 풀의 실제 수온은 별도 확인 필요. 온수풀이라고 가정하지 않음.</li>
-<li>호텔 사진은 공식 사이트 제공 이미지, 상점가는 외부 여행 사진을 사용. 사진은 실제 객실 배정이나 현재 매장 상태를 보장하지 않음.</li>
-</ul>
-</div>
-</section>
-<section>
-<h2><span class="bar"></span>공식 정보와 사진 출처</h2>
-<div class="card">
-<p><a href="https://komaneka.com/destinations/monkey-forest/" target="_blank" rel="noopener">Komaneka 공식 숙소 소개</a> · <a href="https://komaneka.com/rooms/monkey-forest-suite/" target="_blank" rel="noopener">Suite 객실 소개</a> · <a href="https://komaneka.com/rooms/pool-villa/" target="_blank" rel="noopener">Pool Villa 객실 소개</a></p>
-<p><a href="https://www.booking.com/hotel/id/komaneka-at-monkey-forest.html" target="_blank" rel="noopener">Booking.com 숙소 정보</a> · <a href="https://www.thetravelpockets.com/new-blog/monkey-forest-ubud-bali" target="_blank" rel="noopener">몽키 포레스트 상점가 사진 출처</a></p>
-<p class="note">공식 정보 기준 Suite 69㎡, Pool Villa 218㎡·전용 플런지 풀 8㎡. 가격은 사용자 공유 예약 화면 기준이며 실시간 요금 확인값이 아닙니다.</p>
-</div>
-</section>
-<div class="footer">브라우저 미리보기용 공개본 · 개인 일정·가족 정보·예약 금액 일부를 제외한 버전</div>
-</div></body></html>
+
+<script src="assets/leaflet-1.9.4.js"></script>
+<script>
+const POIS = [
+  {n:"비스마 에이트 우붓",lat:-8.511584,lng:115.258064,cat:"stay",walk:"숙소",km:"",note:"가든 스위트 54㎡ · 정글뷰 온수 인피니티풀 08:00–19:00 · Copper Kitchen",url:"https://maps.google.com/?cid=4246196900186184181",r:"4.8",key:1},
+  {n:"Copper Kitchen, Bar & Rooftop",lat:-8.511542,lng:115.25795,cat:"food",walk:"도보 1분",km:"0.1km",note:"숙소 안 루프탑. 조식·저녁 모두 여기서 (07:00–23:00)",url:"https://maps.google.com/?cid=62431011317922493",r:"4.6",key:1},
+  {n:"CHORA Mediterranean Restaurant & Bar",lat:-8.511756,lng:115.258498,cat:"food",walk:"도보 1분",km:"0.1km",note:"바로 옆 지중해식. 도착일 점심에 편해요 (08:00–23:00)",url:"https://maps.google.com/?cid=6507086497346369560",r:"4.9",key:0},
+  {n:"sun de bisma",lat:-8.508698,lng:115.259078,cat:"food",walk:"도보 5분",km:"0.4km",note:"잘란 비스마 안. 아이와 저녁 무난 (07:30–22:00)",url:"https://maps.google.com/?cid=3309830908959301810",r:"4.7",key:0},
+  {n:"UMAMI",lat:-8.506114,lng:115.259093,cat:"food",walk:"도보 10분",km:"0.6km",note:"비스마 북쪽 끝. 늦게까지 열어요 (10:00–24:00)",url:"https://maps.google.com/?cid=9061500053780767404",r:"4.7",key:0},
+  {n:"Lazy Cats Cafe",lat:-8.505275,lng:115.258246,cat:"cafe",walk:"도보 12분",km:"0.8km",note:"라야 우붓 쪽 브런치·커피 (09:00–20:00)",url:"https://maps.google.com/?cid=17075280584208708226",r:"4.5",key:0},
+  {n:"사라스와띠 사원 (Water Palace)",lat:-8.506084,lng:115.261085,cat:"sight",walk:"도보 13분",km:"0.9km",note:"연못 위 사원. 낮엔 무료, 저녁엔 조명 (08:00–18:30)",url:"https://maps.google.com/?cid=16152306625377193689",r:"4.2",key:1},
+  {n:"우붓 왕궁 (Puri Saren Agung)",lat:-8.506719,lng:115.262722,cat:"sight",walk:"도보 16분",km:"1.1km",note:"낮엔 무료 관람, 저녁 19:30 전통 공연(약 IDR 100,000)",url:"https://maps.google.com/?cid=9846921617058516528",r:"4.6",key:1},
+  {n:"Ubud Art Market",lat:-8.507224,lng:115.262789,cat:"shop",walk:"도보 16분",km:"1.1km",note:"왕궁 맞은편 전통 시장. 오전이 한산 (10:00–17:00)",url:"https://maps.google.com/?cid=4655885801188101613",r:"4.0",key:0},
+  {n:"캄푸한 릿지 워크",lat:-8.503581,lng:115.254758,cat:"sight",walk:"도보 16분",km:"1.1km",note:"능선 산책로. 24시간, 해 뜨기 전후가 시원해요",url:"https://maps.google.com/?cid=8940768362772546719",r:"4.3",key:1},
+  {n:"Gelato Secrets",lat:-8.507603,lng:115.262245,cat:"cafe",walk:"도보 17분",km:"1.2km",note:"젤라또. 왕궁·아트 마켓 사이 (11:00–23:00)",url:"https://maps.google.com/?cid=12325775585902777307",r:"4.3",key:0},
+  {n:"몽키 포레스트 (Sacred Monkey Forest)",lat:-8.519373,lng:115.26063,cat:"sight",walk:"도보 17분",km:"1.3km",note:"09:00–18:00·마지막 입장 17:00 · 성인 IDR 130,000·어린이 100,000",url:"https://maps.google.com/?cid=13180983972448944982",r:"4.5",key:1},
+  {n:"Tukies Coconut Shop",lat:-8.507534,lng:115.264141,cat:"cafe",walk:"도보 19분",km:"1.3km",note:"코코넛 아이스크림. 아이가 좋아할 맛 (09:00–23:00)",url:"https://maps.google.com/?cid=14625472378524145154",r:"4.7",key:0},
+  {n:"Warung Biah Biah",lat:-8.509314,lng:115.26423,cat:"food",walk:"도보 21분",km:"1.5km",note:"로컬 발리식 한 접시. 가격 부담 없는 점심 (11:00–23:00)",url:"https://maps.google.com/?cid=7868299909591620084",r:"4.2",key:0},
+  {n:"Fair Warung Bale",lat:-8.507377,lng:115.265167,cat:"food",walk:"도보 21분",km:"1.5km",note:"수익으로 의료 지원하는 식당. 13:00 오픈 (13:00–21:00)",url:"https://maps.google.com/?cid=11087758538001125651",r:"4.7",key:0},
+  {n:"Bintang Supermarket Ubud",lat:-8.499729,lng:115.252279,cat:"shop",walk:"차 8분",km:"2.0km",note:"기저귀·생수·과일 등 아이 물품 보충 (07:30–22:00)",url:"https://maps.google.com/?cid=17146615031462843032",r:"4.3",key:0}
+];
+
+const WALK_ROUTE = [[-8.511656,115.258131],[-8.511671,115.258304],[-8.511539,115.258293],[-8.511496,115.258293],[-8.511449,115.258292],[-8.51129,115.258281],[-8.51127,115.258277],[-8.511034,115.258279],[-8.510998,115.25828],[-8.510879,115.258296],[-8.510815,115.258311],[-8.510647,115.25835],[-8.510572,115.258372],[-8.510294,115.258472],[-8.510159,115.258526],[-8.510106,115.258544],[-8.510083,115.258549],[-8.510028,115.25856],[-8.509927,115.258573],[-8.50984,115.258579],[-8.509683,115.258637],[-8.509643,115.25865],[-8.509626,115.258659],[-8.509574,115.258687],[-8.50953,115.258711],[-8.509273,115.258742],[-8.509153,115.258781],[-8.509057,115.258829],[-8.509017,115.258855],[-8.508971,115.258875],[-8.50882,115.258921],[-8.508608,115.258986],[-8.508476,115.259011],[-8.508333,115.259029],[-8.508143,115.259046],[-8.508039,115.259055],[-8.508017,115.259057],[-8.507887,115.259067],[-8.507611,115.259045],[-8.507464,115.259039],[-8.507398,115.259049],[-8.507383,115.25905],[-8.507213,115.259067],[-8.506898,115.259091],[-8.506754,115.259107],[-8.50659,115.259125],[-8.506419,115.259144],[-8.505655,115.259234],[-8.505541,115.259268],[-8.505604,115.259437],[-8.505855,115.260108],[-8.505882,115.260171],[-8.505896,115.260207],[-8.505953,115.26034],[-8.506062,115.260597],[-8.506073,115.26062],[-8.506086,115.260654],[-8.506257,115.261048],[-8.506386,115.261328],[-8.506481,115.261547],[-8.506844,115.262409],[-8.506872,115.262476],[-8.507044,115.262869]];
+
+const COLORS = {stay:"#1b1f1c", food:"#c8573d", cafe:"#a9822a", shop:"#6f51a0", sight:"#2f6f9e"};
+const LABEL = {stay:"숙", food:"맛", cafe:"카", shop:"샵", sight:"명"};
+
+const map = L.map('map', {scrollWheelZoom:false, zoomControl:true, minZoom:14, maxZoom:17, zoomSnap:.5}).setView([-8.5128, 115.2604], 14.5);
+L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+  maxZoom: 18, minZoom: 13, attribution: '&copy; OpenStreetMap'
+}).addTo(map);
+
+
+// 도보 동선(점선) — 비스마 에이트 → 사라스와띠 → 왕궁 → 아트 마켓
+L.polyline(WALK_ROUTE, {color:'#ffffff', weight:7, opacity:.95, lineCap:'round'}).addTo(map);
+L.polyline(WALK_ROUTE, {color:'#1f5f4a', weight:3.8, opacity:1, dashArray:'7 6', lineCap:'round'}).addTo(map);
+
+const SHORT = {stay:'숙', food:'맛', cafe:'카', shop:'샵', sight:'명'};
+const layerGroups = {stay:[], food:[], cafe:[], shop:[], sight:[]};
+POIS.forEach(p => {
+  const key = p.key === 1;
+  const kind = p.cat === 'stay' ? 's' : (key ? 'key' : 'dot');
+  const inner = p.cat === 'stay' ? '숙' : (key ? SHORT[p.cat] : '');
+  const icon = L.divIcon({
+    className: '',
+    html: `<div class="pinwrap" style="width:26px;height:26px"><div class="pin ${p.cat} ${kind}">${inner}</div></div>`,
+    iconSize: [26, 26], iconAnchor: [13, 13]
+  });
+  const timeTxt = p.km ? `${p.walk} · ${p.km}` : p.walk;
+  const m = L.marker([p.lat, p.lng], {icon, riseOnHover:true})
+    .bindPopup(`<div class="pp"><h6>${p.n}</h6><div class="meta">${timeTxt}${p.r ? ' · ★ ' + p.r : ''}</div><p>${p.note}</p><a href="${p.url}" target="_blank" rel="noopener">구글 지도에서 보기 →</a></div>`, {closeButton:true, maxWidth:230});
+  layerGroups[p.cat].push(m);
+  m.addTo(map);
+});
+
+document.querySelectorAll('#filters button').forEach(b => {
+  b.addEventListener('click', () => {
+    document.querySelectorAll('#filters button').forEach(x => x.classList.remove('act'));
+    b.classList.add('act');
+    const cat = b.dataset.cat;
+    Object.keys(layerGroups).forEach(c => {
+      layerGroups[c].forEach(m => {
+        const on = (cat === 'all' || cat === c);
+        if (on && !map.hasLayer(m)) m.addTo(map);
+        if (!on && map.hasLayer(m)) map.removeLayer(m);
+      });
+    });
+  });
+});
+
+</script>
+</body>
+</html>
