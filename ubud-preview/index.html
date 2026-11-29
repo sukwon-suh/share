@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#faf6ef">
+<title>우붓 4박 · 코마네카 앳 몽키 포레스트 미리보기</title>
+<style>
+:root{--sand:#faf6ef;--card:#fff;--ink:#1d231f;--muted:#6b736c;--line:#e8e0d3;--green:#1f5f4a;--green-soft:#e9f2ec;--coral:#c8573d;--gold:#a9822a;--blue:#2f6f9e}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}body{margin:0;background:var(--sand);color:var(--ink);line-height:1.62;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Apple SD Gothic Neo","Noto Sans KR","맑은 고딕",sans-serif;word-break:keep-all;-webkit-font-smoothing:antialiased}
+img{max-width:100%;display:block}a{color:inherit}.wrap{max-width:760px;margin:0 auto;padding:0 16px 44px}
+.hero{position:relative;overflow:hidden;background:#20261f}.hero img{width:100%;height:62vw;max-height:410px;min-height:260px;object-fit:cover;opacity:.94}.veil{position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,16,12,.78),rgba(10,16,12,.2) 65%,transparent)}.txt{position:absolute;inset:0 auto auto 0;padding:18px;color:#fff;text-shadow:0 1px 10px #0008}.eyebrow{font-size:11px;letter-spacing:.13em;font-weight:700}.hero h1{font-size:clamp(23px,6vw,32px);line-height:1.25;margin:8px 0}.hero h1 em{font-style:normal;color:#f6d29b}.hero p{font-size:13px;margin:0;max-width:600px}
+.chips{display:flex;gap:7px;flex-wrap:wrap;padding:16px 0}.chip{background:#fff;border:1px solid var(--line);border-radius:99px;padding:6px 11px;font-size:12px;color:var(--muted)}.chip.on{background:var(--green-soft);color:var(--green);font-weight:700;border-color:#d5e6da}
+section{margin:22px 0 28px}h2{font-size:19px;line-height:1.4;margin:0 0 8px;letter-spacing:-.02em}.bar{display:inline-block;width:5px;height:19px;background:var(--green);border-radius:4px;margin-right:8px;vertical-align:-3px}.sec-sub{font-size:12px;color:var(--muted);margin:0 0 13px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:17px;padding:16px;margin:12px 0;box-shadow:0 4px 18px rgba(48,40,25,.035)}.top{display:flex;justify-content:space-between;gap:12px;align-items:flex-start}.when{font-size:12px;color:var(--muted)}h3{font-size:18px;margin:3px 0}.sub{font-size:12px;color:var(--muted)}.amount{text-align:right;white-space:nowrap}.amount b{font-size:22px;color:var(--green)}.amount span{display:block;font-size:11px;color:var(--muted)}
+.flags{display:flex;gap:6px;flex-wrap:wrap;margin:13px 0}.flag{font-size:11px;border-radius:99px;padding:5px 9px;background:#f1f0eb;color:#59605a}.flag.green{background:var(--green-soft);color:var(--green)}.flag.amber{background:#fbf3dd;color:#80601b}.flag.red{background:#fdeee9;color:#a43e2a}
+.delta{background:#f7f4ed;border-radius:12px;padding:12px;font-size:13px;margin-top:12px}.note{font-size:12px;color:var(--muted)}.gallery{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:14px 0}.gallery figure{margin:0;background:#fff;border-radius:14px;overflow:hidden;border:1px solid var(--line)}.gallery img{width:100%;height:150px;object-fit:cover}.gallery figure:first-child{grid-column:1/-1}.gallery figure:first-child img{height:230px}.gallery figcaption{font-size:11px;padding:7px 9px;color:var(--muted)}
+.points{display:grid;gap:9px}.point{display:flex;gap:10px;background:#fff;border:1px solid var(--line);border-radius:13px;padding:12px}.emoji{font-size:20px}.point h4{font-size:14px;margin:0 0 3px}.point p{font-size:12px;color:#555f58;margin:0}
+.compare{width:100%;border-collapse:collapse;background:#fff;border-radius:14px;overflow:hidden;font-size:12px}.compare th,.compare td{padding:10px 9px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}.compare th{background:#f3f0e8;color:#505950}.compare tr:last-child td{border-bottom:0}
+.mapframe{width:100%;height:340px;border:0;border-radius:15px;background:#e8e5dc}.maplinks{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}.maplink{display:block;background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px;font-size:12px;text-decoration:none}.maplink b{display:block;color:var(--green);font-size:13px}.maplink span{color:var(--muted)}
+.days{display:grid;gap:12px}.dayhead{display:flex;align-items:center;gap:10px;margin-bottom:8px}.dnum{font-size:10px;font-weight:800;color:#fff;background:var(--green);padding:5px 8px;border-radius:7px}.dayhead h3{font-size:15px;margin:0}.timeline{list-style:none;padding:0;margin:0}.timeline li{display:grid;grid-template-columns:52px 1fr;gap:9px;padding:8px 0;border-top:1px solid #f0ece4;font-size:12px}.timeline time{color:var(--green);font-weight:800}.timeline b{display:block;font-size:13px}.timeline span{color:var(--muted)}
+.tag{display:inline-block;font-size:10px;border-radius:5px;padding:2px 5px;background:#f2eee5;color:#70654d;margin-left:4px}
+.footer{border-top:1px solid var(--line);padding-top:14px;color:var(--muted);font-size:11px}.cta{display:inline-block;background:var(--green);color:#fff!important;padding:11px 14px;border-radius:11px;font-weight:700;text-decoration:none;font-size:13px}
+@media(max-width:480px){.top{display:block}.amount{text-align:left;margin-top:8px}.gallery img{height:120px}.gallery figure:first-child img{height:205px}.maplinks{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header class="hero">
+<img src="https://komaneka.com/wp-content/uploads/2023/08/Plunge-Pool-_-Wooden-Sunning-Deck.jpg" alt="코마네카 앳 몽키 포레스트 풀빌라의 전용 플런지 풀과 우드 데크">
+<div class="veil"></div><div class="txt">
+<div class="eyebrow">UBUD · 4 NIGHTS</div>
+<h1>코마네카 앳 몽키 포레스트<br><em>우붓 중심에서 걷는 4박</em></h1>
+<p>셔틀 시간에 맞춰 서두르지 않고, 몽키 포레스트 로드의 상점과 카페를 천천히 걷는 연말 우붓 베이스.</p>
+</div></header>
+<div class="wrap">
+<div class="chips"><span class="chip on">4박 일정</span><span class="chip">가족 여행</span><span class="chip">우붓 중심 상권 도보권</span><span class="chip">Suite / Pool Villa</span></div>
+<section>
+<h2><span class="bar"></span>한눈에 보기 — 이번 우붓 숙박의 핵심</h2>
+<p class="sec-sub">숙소 선택의 기준은 업그레이드가 아니라 기본 예약 객실 자체의 만족도</p>
+<div class="card">
+<div class="top"><div><div class="when">4박 일정</div><h3>Komaneka at Monkey Forest</h3><div class="sub">Jl. Monkey Forest · 우붓 중심 상점가에 접한 부티크 리조트</div></div><div class="amount"><b>예약 시점 요금 확인~</b><span>Suite · 4박 기준</span></div></div>
+<div class="flags"><span class="flag green">중심 상권 도보권</span><span class="flag">69㎡ Suite</span><span class="flag">218㎡ Pool Villa</span><span class="flag">메인 풀 · 스파 · 레스토랑</span></div>
+<div class="delta"><b>이번 선택의 이유</b><br>몽키 포레스트 로드의 상점과 카페를 천천히 둘러보고, 숙소로 편하게 돌아올 수 있는 중심 입지를 우선합니다.</div>
+</div>
+<div class="gallery">
+<figure><img src="https://komaneka.com/wp-content/uploads/2023/08/Plunge-Pool-_-Wooden-Sunning-Deck.jpg" alt="코마네카 풀빌라 전용 수영장과 데크"><figcaption>Pool Villa · 218㎡ 빌라와 전용 8㎡ 플런지 풀 (공식 사진)</figcaption></figure>
+<figure><img src="https://komaneka.com/wp-content/uploads/2024/11/KMF-2.jpg" alt="코마네카 몽키 포레스트 스위트 침실"><figcaption>Monkey Forest Suite · 캐노피 침대와 발코니 (공식 사진)</figcaption></figure>
+<figure><img src="https://komaneka.com/wp-content/uploads/2023/06/Copy-of-001KMF_PHOTOSHOOT_NOV_2021_102-scaled.jpg" alt="코마네카 풀빌라 내부 침실"><figcaption>Pool Villa · 실내 침실 분위기 (공식 사진)</figcaption></figure>
+<figure><img src="https://images.squarespace-cdn.com/content/v1/560dbc25e4b0969564758eb5/1499392469788-0I8WPZIE9S0D756LRQ8T/Sacred%2BMonkey%2BForest%2B%2B%2Bwww.thetravelpockets.com" alt="우붓 몽키 포레스트 로드의 기념품 상점가"><figcaption>몽키 포레스트 로드 상점가 · 주변 분위기 참고 사진 (Travel Pockets)</figcaption></figure>
+</div>
+<div class="points">
+<div class="point"><div class="emoji">🚶</div><div><h4>위치 — 셔틀 없이 우붓 시내 산책</h4><p>호텔은 몽키 포레스트 로드에 있습니다. 우붓 왕궁·우붓 시장까지 약 650m로 안내되며, 저녁에도 식당·카페·기념품 상점을 구경하다 걸어서 돌아오는 동선이 핵심입니다.</p></div></div>
+<div class="point"><div class="emoji">🌿</div><div><h4>숙소 감성 — 정원 속 클래식 발리 부티크</h4><p>짙은 목재와 발리 전통 요소, 열대 정원, 프라이빗 발코니가 중심인 차분한 분위기입니다. 대형 체인 리조트의 웅장함보다는 작고 정돈된 정원형 리조트에 가깝습니다.</p></div></div>
+<div class="point"><div class="emoji">👧</div><div><h4>아이 동반 — 객실과 메인 풀을 함께 활용</h4><p>Suite는 넓은 실내와 발코니, 욕조가 장점. Pool Villa는 전용 풀이 있어 객실 안에서 물놀이하기 좋지만, 풀빌라 요금 차이만큼 실제 사용 시간이 충분할지 판단이 필요합니다.</p></div></div>
+</div>
+</section>
+<section>
+<h2><span class="bar"></span>객실 비교 — 업그레이드 없이 예약 객실 그대로</h2>
+<p class="sec-sub">요금은 이전 예약 화면에서 공유한 금액을 기준으로 기재 · 결제 직전 조건 재확인 필요</p>
+<table class="compare">
+<tr><th>항목</th><th>Monkey Forest Suite</th><th>Pool Villa</th></tr>
+<tr><td>크기</td><td><b>69㎡</b><br>발코니·정원/논 전망</td><td><b>218㎡</b><br>전용 8㎡ 플런지 풀·데크</td></tr>
+<tr><td>4박 금액</td><td><b>약 예약 시점 요금 확인</b></td><td><b>약 예약 시점 요금 확인</b></td></tr>
+<tr><td>취소 조건</td><td>환불 불가 요금</td><td>예약 시점 요금 확인 요금의 취소 조건 재확인 필요<br>무료취소 요금으로 약 무료취소 옵션 별도 확인도 확인</td></tr>
+<tr><td>포함 조건</td><td>조식 + 아동 포함으로 안내된 요금</td><td>조식·아동 포함 여부 결제 화면 재확인</td></tr>
+<tr><td>핵심 장점</td><td>가격 효율, 넉넉한 69㎡, 공용 메인 풀</td><td>개인 풀, 218㎡ 독립 공간, 객실에서 바로 물놀이</td></tr>
+<tr><td>판단 포인트</td><td>호텔 메인 풀을 주로 쓸 계획이면 합리적</td><td>프라이빗 풀 사용 가치가 요금 차이인지</td></tr>
+</table>
+<div class="gallery">
+<figure><img src="https://komaneka.com/wp-content/uploads/2024/11/3.Seating-area-scaled-1.jpg" alt="Monkey Forest Suite의 실내와 정원 발코니"><figcaption>Suite · 정원과 연결되는 발코니 및 실내 공간</figcaption></figure>
+<figure><img src="https://komaneka.com/wp-content/uploads/2023/08/Plunge-Pool-_-Wooden-Sunning-Deck.jpg" alt="Pool Villa의 전용 수영장"><figcaption>Pool Villa · 전용 풀과 선데크</figcaption></figure>
+</div>
+<div class="delta"><b>현재 비교의 기준</b><br>Suite 예약 시점 요금 확인은 조식·아동 포함으로 확인된 환불 불가 요금입니다. Pool Villa 예약 시점 요금 확인은 공유된 요금이며 무료취소 조건은 무료취소 옵션 별도 확인으로 별도 확인된 바 있어, 두 가격의 취소 조건을 같은 기준으로 맞춘 뒤 최종 비교해야 합니다. 예약 시점 요금 확인 요금의 포함 조건은 아직 확정 사실로 취급하지 않습니다.</div>
+</section>
+<section>
+<h2><span class="bar"></span>주변 지도 — 호텔에서 바로 이어지는 우붓 중심가</h2>
+<p class="sec-sub">호텔 위치와 주변 명소·상점가를 확인하는 Google 지도 · 도보 시간은 출입구와 교통 상황에 따라 달라집니다</p>
+<iframe class="mapframe" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps?q=Komaneka+at+Monkey+Forest,+Ubud&output=embed" title="Komaneka at Monkey Forest 주변 구글 지도"></iframe>
+<div class="maplinks">
+<a class="maplink" href="https://www.google.com/maps/search/?api=1&query=Komaneka+at+Monkey+Forest+Ubud" target="_blank" rel="noopener"><b>🏨 Komaneka at Monkey Forest</b><span>숙소 위치 · 길찾기</span></a>
+<a class="maplink" href="https://www.google.com/maps/search/?api=1&query=Ubud+Palace" target="_blank" rel="noopener"><b>🏛 우붓 왕궁</b><span>호텔에서 약 650m 안내</span></a>
+<a class="maplink" href="https://www.google.com/maps/search/?api=1&query=Ubud+Art+Market" target="_blank" rel="noopener"><b>🛍 우붓 아트 마켓</b><span>시장·기념품 상점</span></a>
+<a class="maplink" href="https://www.google.com/maps/search/?api=1&query=Saraswati+Temple+Ubud" target="_blank" rel="noopener"><b>🪷 사라스와티 사원</b><span>연못과 연꽃길 · 이전 방문</span></a>
+<a class="maplink" href="https://www.google.com/maps/search/?api=1&query=Sacred+Monkey+Forest+Sanctuary+Ubud" target="_blank" rel="noopener"><b>🐒 몽키 포레스트</b><span>이전 방문 · 재방문은 선택</span></a>
+<a class="maplink" href="https://www.google.com/maps/search/?api=1&query=Sensatia+Botanicals+Ubud" target="_blank" rel="noopener"><b>🧴 Sensatia Botanicals</b><span>이전 방문 매장</span></a>
+<a class="maplink" href="https://www.google.com/maps/search/?api=1&query=Starbucks+Ubud+Palace" target="_blank" rel="noopener"><b>☕ Starbucks Ubud</b><span>이전 방문 · 왕궁 주변</span></a>
+<a class="maplink" href="https://www.google.com/maps/search/?api=1&query=Monkey+Forest+Road+Ubud+shops" target="_blank" rel="noopener"><b>🛒 몽키 포레스트 로드</b><span>호텔 앞 상점·카페 거리</span></a>
+</div>
+<p class="note">왕궁·시장까지 약 650m라는 거리는 숙소 안내 페이지의 설명을 참고했습니다. 개별 상점의 영업시간·현재 입점 여부는 방문 전에 지도에서 확인하세요.</p>
+</section>
+<section>
+<h2><span class="bar"></span>4박 일정 — 이동보다 천천히 걷는 우붓</h2>
+<p class="sec-sub">이미 방문한 장소는 필수 코스에서 빼고, 숙소 주변을 여유 있게 즐기는 구성</p>
+<div class="days">
+<div class="card"><div class="dayhead"><span class="dnum">DAY 1</span><h3>이동일 · 우붓 이동</h3></div><ul class="timeline">
+<li><time>오전</time><div><b>체크아웃 후 우붓 이동</b><span>차량 이동 약 1.5~2시간 범위로 여유 있게 계획</span></div></li>
+<li><time>오후</time><div><b>Komaneka 체크인 · 객실과 메인 풀 적응</b><span>첫날은 외출 일정을 최소화</span></div></li>
+<li><time>저녁</time><div><b>몽키 포레스트 로드 가볍게 산책</b><span>호텔 주변 식당·카페·상점 분위기만 살펴보기</span></div></li>
+</ul></div>
+<div class="card"><div class="dayhead"><span class="dnum">DAY 2</span><h3>DAY 2 · 우붓 중심가 느긋하게</h3></div><ul class="timeline">
+<li><time>오전</time><div><b>조식 후 호텔 풀 또는 휴식</b><span>아침을 먹으면 점심은 카페 디저트 정도로 가볍게</span></div></li>
+<li><time>오후</time><div><b>왕궁·아트 마켓 주변 산책</b><span>쇼핑은 필요한 것만 천천히, 더우면 카페에서 쉬기</span></div></li>
+<li><time>저녁</time><div><b>몽키 포레스트 로드 야간 산책</b><span>셔틀 시간에 맞출 필요 없이 컨디션에 따라 복귀</span></div></li>
+</ul></div>
+<div class="card"><div class="dayhead"><span class="dnum">DAY 3</span><h3>DAY 3 · 숙소와 카페 중심의 여유일</h3></div><ul class="timeline">
+<li><time>오전</time><div><b>늦은 조식 · 수영장</b><span>풀빌라라면 객실 풀, 스위트라면 메인 풀 중심</span></div></li>
+<li><time>오후</time><div><b>가까운 카페·디저트 또는 스파</b><span>긴 차량 이동 없이 숙소 반경에서 선택</span></div></li>
+<li><time>저녁</time><div><b>저녁 식사 후 천천히 산책</b><span>아이 컨디션에 맞춰 일찍 들어와도 충분한 날</span></div></li>
+</ul></div>
+<div class="card"><div class="dayhead"><span class="dnum">DAY 4</span><h3>DAY 4 · 취향 따라 자유롭게</h3></div><ul class="timeline">
+<li><time>오전</time><div><b>숙소 조식 · 마지막 여유</b><span>체크아웃 짐 정리 전까지 수영장과 정원 즐기기</span></div></li>
+<li><time>오후</time><div><b>원하면 우붓 외곽 반나절, 아니면 시내 재산책</b><span>주변 명소 방문은 취향에 따라 선택</span></div></li>
+<li><time>저녁</time><div><b>마지막 저녁 · 짐 정리</b><span>다음 날 이동을 위해 무리하지 않기</span></div></li>
+</ul></div>
+<div class="card"><div class="dayhead"><span class="dnum">DAY 5</span><h3>마지막 날 · 체크아웃</h3></div><ul class="timeline">
+<li><time>오전</time><div><b>조식 · 체크아웃 준비</b><span>이후 숙소 일정은 이 페이지 범위에서 제외</span></div></li>
+</ul></div>
+</div>
+</section>
+<section>
+<h2><span class="bar"></span>지난 우붓 방문 — 이미 가 본 곳</h2>
+<p class="sec-sub">주변 명소와 상점가를 참고해 숙소 중심으로 여유 있게 구성</p>
+<div class="card">
+<p style="margin-top:0">주변에는 사원, 시장, 카페, 자연 명소 등 다양한 선택지가 있습니다.</p>
+<p style="margin-bottom:0"><b>숙소 주변에서 늦은 오후와 저녁까지 걸어 다니는 경험</b>을 중심으로, 컨디션과 취향에 따라 주변 명소를 선택합니다.</p>
+</div>
+</section>
+<section>
+<h2><span class="bar"></span>확인할 사항 — 결제 전에</h2>
+<div class="card">
+<ul style="padding-left:19px;margin:0;font-size:13px">
+<li>Suite 예약 시점 요금 확인: 조식·아동 포함, 환불 불가 조건을 결제 직전 다시 확인.</li>
+<li>Pool Villa 예약 시점 요금 확인: 해당 요금의 취소 조건·조식·아동 포함 여부 확인. 무료취소 무료취소 옵션 별도 확인 옵션과 동일 조건으로 비교.</li>
+<li>가족 구성에 맞는 침대 구성 및 추가 침대 필요 여부 확인.</li>
+<li>공용 메인 풀과 풀빌라 전용 풀의 실제 수온은 별도 확인 필요. 온수풀이라고 가정하지 않음.</li>
+<li>호텔 사진은 공식 사이트 제공 이미지, 상점가는 외부 여행 사진을 사용. 사진은 실제 객실 배정이나 현재 매장 상태를 보장하지 않음.</li>
+</ul>
+</div>
+</section>
+<section>
+<h2><span class="bar"></span>공식 정보와 사진 출처</h2>
+<div class="card">
+<p><a href="https://komaneka.com/destinations/monkey-forest/" target="_blank" rel="noopener">Komaneka 공식 숙소 소개</a> · <a href="https://komaneka.com/rooms/monkey-forest-suite/" target="_blank" rel="noopener">Suite 객실 소개</a> · <a href="https://komaneka.com/rooms/pool-villa/" target="_blank" rel="noopener">Pool Villa 객실 소개</a></p>
+<p><a href="https://www.booking.com/hotel/id/komaneka-at-monkey-forest.html" target="_blank" rel="noopener">Booking.com 숙소 정보</a> · <a href="https://www.thetravelpockets.com/new-blog/monkey-forest-ubud-bali" target="_blank" rel="noopener">몽키 포레스트 상점가 사진 출처</a></p>
+<p class="note">공식 정보 기준 Suite 69㎡, Pool Villa 218㎡·전용 플런지 풀 8㎡. 가격은 사용자 공유 예약 화면 기준이며 실시간 요금 확인값이 아닙니다.</p>
+</div>
+</section>
+<div class="footer">브라우저 미리보기용 공개본 · 개인 일정·가족 정보·예약 금액 일부를 제외한 버전</div>
+</div></body></html>
