@@ -302,7 +302,7 @@
       </div>
       <div class="room-label">② 객실 공간 — 휴식·생활 공간의 느낌</div>
       <div class="room-pair">
-        <figure><img src="https://images.sunshine.co.uk/ss/htl/2/1/8/21810-25-l.jpg" alt="카자네 무아 스위트 객실과 발코니"><figcaption><b>카자네 무아</b>전통 가구와 발코니가 이어지는 구조</figcaption></figure>
+        <figure><img src="https://y.cdrst.com/foto/hotel-sf/11918/granderesp/kajane-mua-habitacion-126d7435.jpg" alt="카자네 무아 스위트 객실과 발코니"><figcaption><b>카자네 무아</b>전통 가구와 발코니가 이어지는 구조</figcaption></figure>
         <figure><img src="https://images.squarespace-cdn.com/content/v1/558bd0f6e4b0d78cd28a63d7/1685167854729-B27LS50PD35MJ565PYC1/_86A2556%2Bcopy.jpg" alt="비스마 에이트 가든 스위트 거실"><figcaption><b>비스마 에이트</b>침실과 분리되는 넓은 거실·라운지</figcaption></figure>
       </div>
       <div class="room-label">③ 디테일 — 발리 전통미 vs 현대적 감각</div>
@@ -617,7 +617,7 @@ const POIS = [
   {n:"Starbucks Ubud",lat:-8.50685,lng:115.26225,cat:"cafe",walk:"카자네 약 12분 · 비스마 약 16분",km:"",note:"★ 4.0 · 리뷰 300+ · 우붓 왕궁·연꽃 사원 산책과 함께",url:"https://www.google.com/maps/search/?api=1&query=Starbucks+Ubud+Jalan+Raya",r:"4.0",key:1},
   {n:"IkatBatik",lat:-8.5124,lng:115.2609,cat:"shop",walk:"카자네 약 3분 · 비스마 약 7분",km:"",note:"★ 4.8 · 리뷰 150+ · 발리 바틱·패브릭 쇼핑",url:"https://www.google.com/maps/search/?api=1&query=IkatBatik+Ubud",r:"4.8",key:1},
   {n:"Flock Boutique",lat:-8.51025,lng:115.25885,cat:"shop",walk:"비스마 약 3분 · 카자네 약 7분",km:"",note:"잘란 비스마의 의류·라이프스타일 부티크",url:"https://www.google.com/maps/search/?api=1&query=Flock+Boutique+Ubud",r:"",key:1},
-  {n:"Gautama Grove",lat:-8.5101,lng:115.25872,cat:"shop",walk:"비스마 약 3분 · 카자네 약 7분",km:"",note:"잘란 비스마 인근 인기 소품·의류 숍",url:"https://www.google.com/maps/search/?api=1&query=Gautama+Grove+Ubud",r:"",key:1}
+  {n:"Gautama Grove",lat:-8.5101,lng:115.25872,cat:"shop",walk:"비스마 약 3분 · 카자네 약 7분",km:"",note:"잘란 비스마 인근 인기 소품·의류 숍",url:"https://www.google.com/maps/search/?api=1&query=Gautama+Grove+Ubud",r:"",key:1},
   {n:"Watercress Cafe Ubud",lat:-8.51235,lng:115.26072,cat:"food",walk:"도보 약 2분",km:"약 0.2km",note:"카자네 무아 바로 인근의 브런치·카페",url:"https://www.google.com/maps/search/?api=1&query=Watercress+Cafe+Ubud",r:"",key:1},
   {n:"Donna",lat:-8.51278,lng:115.26048,cat:"food",walk:"도보 약 2분",km:"약 0.2km",note:"몽키 포레스트 로드의 레스토랑",url:"https://www.google.com/maps/search/?api=1&query=Donna+Ubud+Bali",r:"",key:1},
   {n:"Tukies Coconut Shop",lat:-8.51205,lng:115.2609,cat:"cafe",walk:"도보 약 3분",km:"약 0.3km",note:"코코넛 아이스크림·디저트",url:"https://www.google.com/maps/search/?api=1&query=Tukies+Coconut+Shop+Ubud",r:"4.7",key:1},
@@ -687,6 +687,9 @@ document.querySelectorAll('#filters button').forEach(b => {
     });
   });
 });
+
+// 모바일 브라우저에서 레이아웃 계산이 끝난 뒤 지도 타일 크기를 다시 맞춤
+window.addEventListener('load', () => setTimeout(() => map.invalidateSize(true), 250));
 
 </script>
 </body>
