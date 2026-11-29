@@ -195,6 +195,16 @@
   .verdict{margin-top:11px;padding:13px;border:1px solid #dcd2c1;border-radius:14px;background:#f8f5ed;font-size:12.5px;line-height:1.7}
   .verdict b{color:var(--green)}
   @media(max-width:390px){.compare-card img{height:105px}.compare-card .inside{padding:9px}.compare-card .price-big{font-size:17px}}
+
+  /* guest-room photo comparison */
+  .room-shots{display:grid;gap:12px;margin-top:13px}
+  .room-pair{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  .room-pair figure{margin:0;background:#fff;border:1px solid var(--line);border-radius:13px;overflow:hidden}
+  .room-pair img{width:100%;height:145px;object-fit:cover}
+  .room-pair figcaption{padding:7px 8px 9px;font-size:10.5px;line-height:1.45;color:#465047}
+  .room-pair figcaption b{display:block;font-size:11.5px;color:#202820;margin-bottom:2px}
+  .room-label{font-size:11px;font-weight:800;color:var(--green);margin:2px 0 -5px}
+  @media(max-width:390px){.room-pair img{height:118px}}
   footer{margin:26px 0 0;text-align:center;font-size:10.5px;color:#9a9e97;line-height:1.7}
   footer a{color:#6b736c;text-decoration:underline;font-weight:700}
   @media (prefers-reduced-motion:reduce){*{transition:none!important}}
@@ -280,7 +290,31 @@
     <p class="note">가격은 사용자가 공유한 예약 기록 기준이며 실시간 재조회 값이 아닙니다. 카자네의 객실·조식·세금 조건은 현재 비교 자료만으로 확정하지 않았습니다. 왕궁까지 약 5분은 Booking.com 숙소 소개, 비스마 도보 16분은 기존 지도 조회 기록을 사용했습니다.</p>
   </section>
 
+  
   <section>
+    <h2><span class="bar"></span>객실 사진 3컷 비교</h2>
+    <p class="sec-sub">객실의 실제 분위기를 같은 화면에서 비교합니다. 카자네는 주니어·가든 계열의 전통 발리풍, 비스마는 가든 스위트 기준 사진입니다. 예약한 객실 타입과 사진이 완전히 일치하는지는 체크인 전 재확인하세요.</p>
+    <div class="room-shots">
+      <div class="room-label">① 침실 — 가장 먼저 체감하는 분위기</div>
+      <div class="room-pair">
+        <figure><img src="https://images.trvl-media.com/lodging/6000000/5400000/5395600/5395576/76a1beeb.jpg?h=800&impolicy=fcrop&quality=medium&w=1200" alt="카자네 무아 주니어 스위트 침실"><figcaption><b>카자네 무아</b>캐노피·모기장 침대와 따뜻한 우드 톤</figcaption></figure>
+        <figure><img src="https://images.squarespace-cdn.com/content/v1/558bd0f6e4b0d78cd28a63d7/1568046395756-SQKP7F4K3UI5EU15ESTV/Garden%2BSuite%2B%282%29.jpg" alt="비스마 에이트 가든 스위트 침실"><figcaption><b>비스마 에이트</b>모던한 티크 우드와 절제된 디자인</figcaption></figure>
+      </div>
+      <div class="room-label">② 객실 공간 — 휴식·생활 공간의 느낌</div>
+      <div class="room-pair">
+        <figure><img src="https://images.sunshine.co.uk/ss/htl/2/1/8/21810-25-l.jpg" alt="카자네 무아 스위트 객실과 발코니"><figcaption><b>카자네 무아</b>전통 가구와 발코니가 이어지는 구조</figcaption></figure>
+        <figure><img src="https://images.squarespace-cdn.com/content/v1/558bd0f6e4b0d78cd28a63d7/1685167854729-B27LS50PD35MJ565PYC1/_86A2556%2Bcopy.jpg" alt="비스마 에이트 가든 스위트 거실"><figcaption><b>비스마 에이트</b>침실과 분리되는 넓은 거실·라운지</figcaption></figure>
+      </div>
+      <div class="room-label">③ 디테일 — 발리 전통미 vs 현대적 감각</div>
+      <div class="room-pair">
+        <figure><img src="https://hotels.his-j.com/image/hotel/DPS/DPS01134-18.jpg" alt="카자네 무아 주니어 스위트 침대 디테일"><figcaption><b>카자네 무아</b>화이트 캐노피와 클래식한 발리풍 침실</figcaption></figure>
+        <figure><img src="https://images.squarespace-cdn.com/content/v1/558bd0f6e4b0d78cd28a63d7/1685166455409-BBQAQTYJCWYG6T5CU1SE/_86A2565%2Bcopy.jpg" alt="비스마 에이트 가든 스위트 우드 파티션"><figcaption><b>비스마 에이트</b>우드 격자 파티션과 차분한 모던 트로피컬</figcaption></figure>
+      </div>
+    </div>
+    <p class="note">사진 출처: 카자네 무아 객실 사진은 Expedia·Sunshine·HIS 공개 사진, 비스마 에이트는 공식 스위트 페이지 사진. 서로 다른 객실 각도·촬영 시점의 참고 이미지이며, 특정 예약 객실의 확정 배정 사진은 아닙니다.</p>
+  </section>
+
+<section>
     <h2><span class="bar"></span>비스마 에이트 상세 — 3박 856,650원</h2>
     <p class="sec-sub">2026-11-29 00:16 기준 · 트립닷컴 금액 · 세금·봉사료 포함 · 3인 조식 포함</p>
 
