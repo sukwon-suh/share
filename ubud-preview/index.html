@@ -150,7 +150,7 @@
   details .inner{padding:4px 16px 18px}
   .cat-h{display:flex;align-items:center;gap:7px;font-size:12px;font-weight:800;color:#3e463f;margin:16px 0 7px;letter-spacing:.02em}
   .dot{width:9px;height:9px;border-radius:50%;display:inline-block}
-  .dot.stay{background:#1b1f1c}.dot.food{background:#c8573d}.dot.cafe{background:#a9822a}.dot.shop{background:#6f51a0}.dot.sight{background:#2f6f9e}
+  .dot.stay{background:#1b1f1c}.dot.food{background:#c8573d}.dot.cafe{background:#a9822a}.dot.shop{background:#6f51a0}.dot.sight{background:#2f6f9e}.dot.spa{background:#087f8c}
   .poi{display:flex;gap:10px;justify-content:space-between;align-items:flex-start;padding:10px 0;border-bottom:1px solid #f2ede3}
   .poi:last-of-type{border-bottom:none}
   .poi-main{min-width:0}
@@ -439,6 +439,7 @@
         <span><i class="cd" style="background:#a9822a"></i>카페</span>
         <span><i class="cd" style="background:#6f51a0"></i>쇼핑</span>
         <span><i class="cd" style="background:#2f6f9e"></i>사원·명소</span>
+        <span><i class="cd" style="background:#087f8c"></i>마사지</span>
       </div>
     </div>
     <div class="filters" id="filters">
@@ -448,10 +449,11 @@
       <button data-cat="cafe">카페</button>
       <button data-cat="shop">쇼핑</button>
       <button data-cat="sight">사원·명소</button>
+      <button data-cat="spa">마사지</button>
     </div>
 
     <div id="map"></div>
-    <p class="mapnote">카자네 무아를 지도 중심으로 두고, 비스마 에이트까지 함께 보이도록 조정했습니다. 카자네 인근 몽키 포레스트 로드의 카페·맛집·기념품 숍과 왕궁·아트 마켓·고타마 쇼핑 골목을 핀으로 추가했습니다. 신규 상점의 도보 시간은 위치 기반 대략값이며 실제 출입구·보행 경로에 따라 달라질 수 있습니다.</p>
+    <p class="mapnote">두 숙소 주변에서 리뷰가 많고 평점이 좋은 마사지·맛집·카페·쇼핑 명소를 우선 표시했습니다. 잘란 비스마와 몽키 포레스트 로드의 인기 스팟을 함께 비교하고, 각 핀을 누르면 구글 지도로 연결됩니다. 도보 시간은 대략값이며 실제 보행 경로·출입구에 따라 달라질 수 있습니다.</p>
 
     <table class="rt">
       <tr><th>구간</th><th>거리</th><th>시간</th></tr>
@@ -586,6 +588,18 @@
 const POIS = [
   {n:"카자네 무아 (KajaNe Mua)",lat:-8.51264,lng:115.26077,cat:"stay",walk:"숙소",km:"",note:"비교 숙소 · Jl. Monkey Forest No.20 · 왕궁·아트마켓 도보권",url:"https://www.google.com/maps/search/?api=1&query=KajaNe+Mua+Ubud+Bali",r:"",key:1},
   {n:"비스마 에이트 우붓",lat:-8.511584,lng:115.258064,cat:"stay",walk:"숙소",km:"",note:"비교 숙소 · 가든 스위트 54㎡ · 정글뷰 인피니티풀",url:"https://maps.google.com/?cid=4246196900186184181",r:"4.8",key:1},
+  {n:"Tejas Spa Bisma",lat:-8.51085,lng:115.2581,cat:"spa",walk:"비스마 약 2분 · 카자네 약 6분",km:"",note:"★ 5.0 · 리뷰 600+ · 잘란 비스마의 인기 마사지숍",url:"https://www.google.com/maps/search/?api=1&query=Tejas+Spa+Bisma+Ubud",r:"5.0",key:1},
+  {n:"Svaha Spa Bisma",lat:-8.50995,lng:115.25855,cat:"spa",walk:"비스마 약 5분 · 카자네 약 9분",km:"",note:"★ 4.9 · 리뷰 700+ · 정글뷰 웰니스 스파",url:"https://www.google.com/maps/search/?api=1&query=Svaha+Spa+Bisma+Ubud",r:"4.9",key:1},
+  {n:"INKA Ubud Spa",lat:-8.51318,lng:115.26052,cat:"spa",walk:"카자네 약 4분 · 비스마 약 8분",km:"",note:"★ 4.9 · 리뷰 9,000+ · 마사지·페이셜·네일·헤어",url:"https://www.google.com/maps/search/?api=1&query=INKA+Ubud+Spa",r:"4.9",key:1},
+  {n:"Putri Ubud Spa 2",lat:-8.5105,lng:115.2585,cat:"spa",walk:"비스마 약 2–3분 · 카자네 약 6분",km:"",note:"★ 4.8 · 리뷰 800+ · 잘란 비스마 마사지숍",url:"https://www.google.com/maps/search/?api=1&query=Putri+Ubud+Spa+2",r:"4.8",key:1},
+  {n:"Littletalks Ubud",lat:-8.51092,lng:115.25895,cat:"cafe",walk:"비스마 약 2분 · 카자네 약 6분",km:"",note:"★ 4.7 · 잘란 비스마의 인기 커피·브런치 카페",url:"https://www.google.com/maps/search/?api=1&query=Littletalks+Ubud",r:"4.7",key:1},
+  {n:"Pistachio Restaurant",lat:-8.50935,lng:115.25895,cat:"food",walk:"비스마 약 5분 · 카자네 약 8분",km:"",note:"★ 4.9 · 리뷰 2,000+ · 잘란 비스마 인기 레스토랑",url:"https://www.google.com/maps/search/?api=1&query=Pistachio+Restaurant+Ubud",r:"4.9",key:1},
+  {n:"Warung Gauri",lat:-8.51045,lng:115.25915,cat:"food",walk:"비스마 약 4분 · 카자네 약 7분",km:"",note:"★ 4.6 · 리뷰 2,000+ · 발리·인도네시아 로컬 맛집",url:"https://www.google.com/maps/search/?api=1&query=Warung+Gauri+Ubud",r:"4.6",key:1},
+  {n:"Ferro Grill & Bar",lat:-8.51195,lng:115.25872,cat:"food",walk:"비스마 약 1분 · 카자네 약 5분",km:"",note:"비스마 에이트 옆 그릴 레스토랑",url:"https://www.google.com/maps/search/?api=1&query=Ferro+Grill+Bar+Ubud",r:"",key:1},
+  {n:"Starbucks Ubud",lat:-8.50685,lng:115.26225,cat:"cafe",walk:"카자네 약 12분 · 비스마 약 16분",km:"",note:"★ 4.0 · 리뷰 300+ · 우붓 왕궁·연꽃 사원 산책과 함께",url:"https://www.google.com/maps/search/?api=1&query=Starbucks+Ubud+Jalan+Raya",r:"4.0",key:1},
+  {n:"IkatBatik",lat:-8.5124,lng:115.2609,cat:"shop",walk:"카자네 약 3분 · 비스마 약 7분",km:"",note:"★ 4.8 · 리뷰 150+ · 발리 바틱·패브릭 쇼핑",url:"https://www.google.com/maps/search/?api=1&query=IkatBatik+Ubud",r:"4.8",key:1},
+  {n:"Flock Boutique",lat:-8.51025,lng:115.25885,cat:"shop",walk:"비스마 약 3분 · 카자네 약 7분",km:"",note:"잘란 비스마의 의류·라이프스타일 부티크",url:"https://www.google.com/maps/search/?api=1&query=Flock+Boutique+Ubud",r:"",key:1},
+  {n:"Gautama Grove",lat:-8.5101,lng:115.25872,cat:"shop",walk:"비스마 약 3분 · 카자네 약 7분",km:"",note:"잘란 비스마 인근 인기 소품·의류 숍",url:"https://www.google.com/maps/search/?api=1&query=Gautama+Grove+Ubud",r:"",key:1}
   {n:"Watercress Cafe Ubud",lat:-8.51235,lng:115.26072,cat:"food",walk:"도보 약 2분",km:"약 0.2km",note:"카자네 무아 바로 인근의 브런치·카페",url:"https://www.google.com/maps/search/?api=1&query=Watercress+Cafe+Ubud",r:"",key:1},
   {n:"Donna",lat:-8.51278,lng:115.26048,cat:"food",walk:"도보 약 2분",km:"약 0.2km",note:"몽키 포레스트 로드의 레스토랑",url:"https://www.google.com/maps/search/?api=1&query=Donna+Ubud+Bali",r:"",key:1},
   {n:"Tukies Coconut Shop",lat:-8.51205,lng:115.2609,cat:"cafe",walk:"도보 약 3분",km:"약 0.3km",note:"코코넛 아이스크림·디저트",url:"https://www.google.com/maps/search/?api=1&query=Tukies+Coconut+Shop+Ubud",r:"4.7",key:1},
@@ -612,8 +626,8 @@ const POIS = [
 
 const WALK_ROUTE = [[-8.511656,115.258131],[-8.511671,115.258304],[-8.511539,115.258293],[-8.511496,115.258293],[-8.511449,115.258292],[-8.51129,115.258281],[-8.51127,115.258277],[-8.511034,115.258279],[-8.510998,115.25828],[-8.510879,115.258296],[-8.510815,115.258311],[-8.510647,115.25835],[-8.510572,115.258372],[-8.510294,115.258472],[-8.510159,115.258526],[-8.510106,115.258544],[-8.510083,115.258549],[-8.510028,115.25856],[-8.509927,115.258573],[-8.50984,115.258579],[-8.509683,115.258637],[-8.509643,115.25865],[-8.509626,115.258659],[-8.509574,115.258687],[-8.50953,115.258711],[-8.509273,115.258742],[-8.509153,115.258781],[-8.509057,115.258829],[-8.509017,115.258855],[-8.508971,115.258875],[-8.50882,115.258921],[-8.508608,115.258986],[-8.508476,115.259011],[-8.508333,115.259029],[-8.508143,115.259046],[-8.508039,115.259055],[-8.508017,115.259057],[-8.507887,115.259067],[-8.507611,115.259045],[-8.507464,115.259039],[-8.507398,115.259049],[-8.507383,115.25905],[-8.507213,115.259067],[-8.506898,115.259091],[-8.506754,115.259107],[-8.50659,115.259125],[-8.506419,115.259144],[-8.505655,115.259234],[-8.505541,115.259268],[-8.505604,115.259437],[-8.505855,115.260108],[-8.505882,115.260171],[-8.505896,115.260207],[-8.505953,115.26034],[-8.506062,115.260597],[-8.506073,115.26062],[-8.506086,115.260654],[-8.506257,115.261048],[-8.506386,115.261328],[-8.506481,115.261547],[-8.506844,115.262409],[-8.506872,115.262476],[-8.507044,115.262869]];
 
-const COLORS = {stay:"#1b1f1c", food:"#c8573d", cafe:"#a9822a", shop:"#6f51a0", sight:"#2f6f9e"};
-const LABEL = {stay:"숙", food:"맛", cafe:"카", shop:"샵", sight:"명"};
+const COLORS = {stay:"#1b1f1c", food:"#c8573d", cafe:"#a9822a", shop:"#6f51a0", sight:"#2f6f9e", spa:"#087f8c"};
+const LABEL = {stay:"숙", food:"맛", cafe:"카", shop:"샵", sight:"명", spa:"마"};
 
 const map = L.map('map', {scrollWheelZoom:false, zoomControl:true, minZoom:14, maxZoom:17, zoomSnap:.5}).setView([-8.5109, 115.2602], 14.8);
 L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
@@ -623,8 +637,8 @@ L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
 
 // 비교 지도는 숙소·상점 핀 중심으로 표시 (특정 호텔 기준의 경로선은 생략)
 
-const SHORT = {stay:'숙', food:'맛', cafe:'카', shop:'샵', sight:'명'};
-const layerGroups = {stay:[], food:[], cafe:[], shop:[], sight:[]};
+const SHORT = {stay:'숙', food:'맛', cafe:'카', shop:'샵', sight:'명', spa:'마'};
+const layerGroups = {stay:[], food:[], cafe:[], shop:[], sight:[], spa:[]};
 POIS.forEach(p => {
   const key = p.key === 1;
   const kind = p.cat === 'stay' ? 's' : (key ? 'key' : 'dot');
