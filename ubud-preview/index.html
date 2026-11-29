@@ -400,7 +400,6 @@
 
     <div class="maphead">
       <div class="legend">
-        <span><i class="lw"></i>도보 동선 (왕궁·아트 마켓)</span>
         <span><i class="cd" style="background:#1b1f1c"></i>숙소</span>
         <span><i class="cd" style="background:#c8573d"></i>맛집</span>
         <span><i class="cd" style="background:#a9822a"></i>카페</span>
@@ -418,7 +417,7 @@
     </div>
 
     <div id="map"></div>
-    <p class="mapnote">지도는 두 숙소를 함께 비교하도록 카자네 무아와 비스마 에이트 사이를 중심으로 다시 잡았습니다. 카자네 무아 주변의 몽키 포레스트 로드 상점·카페(워터크레스, 도나, 투키스, 발리 티키, 보헤)와 우붓 중심 쇼핑 골목도 표시했습니다. 신규 주변 상점 핀의 도보 시간·위치는 주소와 지도 검색을 바탕으로 한 대략값이며, 실제 출입구 기준 경로와 다를 수 있습니다.</p>
+    <p class="mapnote">카자네 무아를 지도 중심으로 두고, 비스마 에이트까지 함께 보이도록 조정했습니다. 카자네 인근 몽키 포레스트 로드의 카페·맛집·기념품 숍과 왕궁·아트 마켓·고타마 쇼핑 골목을 핀으로 추가했습니다. 신규 상점의 도보 시간은 위치 기반 대략값이며 실제 출입구·보행 경로에 따라 달라질 수 있습니다.</p>
 
     <table class="rt">
       <tr><th>구간</th><th>거리</th><th>시간</th></tr>
@@ -588,9 +587,7 @@ L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
 }).addTo(map);
 
 
-// 도보 동선(점선) — 비스마 에이트 → 사라스와띠 → 왕궁 → 아트 마켓
-L.polyline(WALK_ROUTE, {color:'#ffffff', weight:7, opacity:.95, lineCap:'round'}).addTo(map);
-L.polyline(WALK_ROUTE, {color:'#1f5f4a', weight:3.8, opacity:1, dashArray:'7 6', lineCap:'round'}).addTo(map);
+// 비교 지도는 숙소·상점 핀 중심으로 표시 (특정 호텔 기준의 경로선은 생략)
 
 const SHORT = {stay:'숙', food:'맛', cafe:'카', shop:'샵', sight:'명'};
 const layerGroups = {stay:[], food:[], cafe:[], shop:[], sight:[]};
