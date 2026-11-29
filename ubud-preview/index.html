@@ -395,8 +395,8 @@
   </section>
 
   <section>
-    <h2><span class="bar"></span>지도 — 숙소에서 걸어서 몇 분?</h2>
-    <p class="sec-sub">핀을 누르면 도보 시간과 구글 지도 링크가 열립니다</p>
+    <h2><span class="bar"></span>지도 — 두 숙소와 카자네 주변 상점</h2>
+    <p class="sec-sub">카자네 무아를 중심에 두고 비스마 에이트와 주변 상점·카페까지 한 화면에서 비교</p>
 
     <div class="maphead">
       <div class="legend">
@@ -418,13 +418,16 @@
     </div>
 
     <div id="map"></div>
-    <p class="mapnote">경로선은 OpenStreetMap 도보 경로(비스마 에이트 → 사라스와띠 → 왕궁 → 아트 마켓 1.1km), 핀의 거리·시간은 구글 지도 조회값입니다. Ubud 중심은 일방통행이 많아 차로 돌면 오히려 멀어지니, 시내는 걸어서 다니는 쪽이 빠릅니다.</p>
+    <p class="mapnote">지도는 두 숙소를 함께 비교하도록 카자네 무아와 비스마 에이트 사이를 중심으로 다시 잡았습니다. 카자네 무아 주변의 몽키 포레스트 로드 상점·카페(워터크레스, 도나, 투키스, 발리 티키, 보헤)와 우붓 중심 쇼핑 골목도 표시했습니다. 신규 주변 상점 핀의 도보 시간·위치는 주소와 지도 검색을 바탕으로 한 대략값이며, 실제 출입구 기준 경로와 다를 수 있습니다.</p>
 
     <table class="rt">
       <tr><th>구간</th><th>거리</th><th>시간</th></tr>
+      <tr><td>카자네 무아 → Watercress / Donna</td><td>약 0.2km</td><td class="n">도보 약 2분</td></tr>
+      <tr><td>카자네 무아 → Tukies / Bali Teaky</td><td>약 0.3km</td><td class="n">도보 약 3분</td></tr>
+      <tr><td>카자네 무아 → 우붓 왕궁·아트 마켓</td><td>약 0.8km</td><td class="n">도보 약 9–10분</td></tr>
       <tr><td>비스마 에이트 → 사라스와띠 사원</td><td>0.9km</td><td class="n">도보 13분</td></tr>
-      <tr><td>→ 우붓 왕궁</td><td>누적 1.1km</td><td class="n">도보 16분</td></tr>
-      <tr><td>→ 우붓 아트 마켓</td><td>누적 1.1km</td><td class="n">도보 16분</td></tr>
+      <tr><td>비스마 에이트 → 우붓 왕궁</td><td>1.1km</td><td class="n">도보 16분</td></tr>
+      <tr><td>비스마 에이트 → 우붓 아트 마켓</td><td>1.1km</td><td class="n">도보 16분</td></tr>
       <tr><td>비스마 에이트 → 몽키 포레스트</td><td>1.3km</td><td class="n">도보 17분</td></tr>
       <tr><td>비스마 에이트 → 캄푸한 릿지 워크</td><td>1.1km</td><td class="n">도보 16분</td></tr>
       <tr><td>비스마 에이트 → 빈탕 슈퍼마켓 <span class="sm">(차)</span></td><td>2.0km</td><td class="n">차 8분</td></tr>
@@ -434,7 +437,7 @@
   <details>
     <summary>부록 — 주변 맛집·카페·사원 전체 / 상세 비용<span class="arw">▾</span></summary>
     <div class="inner">
-      <h4 class="cat-h" style="margin-top:12px">📍 비스마 에이트 기준 도보·차량 시간</h4>
+      <h4 class="cat-h" style="margin-top:12px">📍 카자네 무아·비스마 에이트 기준 도보·차량 시간</h4>
 <h4 class="cat-h"><span class="dot stay"></span>숙소</h4>
       <a class="poi" href="https://maps.google.com/?cid=4246196900186184181" target="_blank" rel="noopener">
         <div class="poi-main"><span class="poi-name">비스마 에이트 우붓</span><span class="poi-note">★ 4.8 · 가든 스위트 54㎡ · 정글뷰 온수 인피니티풀 08:00–19:00 · Copper Kitchen</span></div>
@@ -548,7 +551,15 @@
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <script>
 const POIS = [
-  {n:"비스마 에이트 우붓",lat:-8.511584,lng:115.258064,cat:"stay",walk:"숙소",km:"",note:"가든 스위트 54㎡ · 정글뷰 온수 인피니티풀 08:00–19:00 · Copper Kitchen",url:"https://maps.google.com/?cid=4246196900186184181",r:"4.8",key:1},
+  {n:"카자네 무아 (KajaNe Mua)",lat:-8.51264,lng:115.26077,cat:"stay",walk:"숙소",km:"",note:"비교 숙소 · Jl. Monkey Forest No.20 · 왕궁·아트마켓 도보권",url:"https://www.google.com/maps/search/?api=1&query=KajaNe+Mua+Ubud+Bali",r:"",key:1},
+  {n:"비스마 에이트 우붓",lat:-8.511584,lng:115.258064,cat:"stay",walk:"숙소",km:"",note:"비교 숙소 · 가든 스위트 54㎡ · 정글뷰 인피니티풀",url:"https://maps.google.com/?cid=4246196900186184181",r:"4.8",key:1},
+  {n:"Watercress Cafe Ubud",lat:-8.51235,lng:115.26072,cat:"food",walk:"도보 약 2분",km:"약 0.2km",note:"카자네 무아 바로 인근의 브런치·카페",url:"https://www.google.com/maps/search/?api=1&query=Watercress+Cafe+Ubud",r:"",key:1},
+  {n:"Donna",lat:-8.51278,lng:115.26048,cat:"food",walk:"도보 약 2분",km:"약 0.2km",note:"몽키 포레스트 로드의 레스토랑",url:"https://www.google.com/maps/search/?api=1&query=Donna+Ubud+Bali",r:"",key:1},
+  {n:"Tukies Coconut Shop",lat:-8.51205,lng:115.2609,cat:"cafe",walk:"도보 약 3분",km:"약 0.3km",note:"코코넛 아이스크림·디저트",url:"https://www.google.com/maps/search/?api=1&query=Tukies+Coconut+Shop+Ubud",r:"4.7",key:1},
+  {n:"Bali Teaky",lat:-8.51228,lng:115.26035,cat:"shop",walk:"도보 약 3분",km:"약 0.3km",note:"티크 우드 식기·주방 소품 숍",url:"https://www.google.com/maps/search/?api=1&query=Bali+Teaky+Ubud",r:"5.0",key:1},
+  {n:"Bohe Bali Perfumery",lat:-8.51178,lng:115.26062,cat:"shop",walk:"도보 약 4분",km:"약 0.3km",note:"나만의 향수 블렌딩 체험·향수 숍",url:"https://www.google.com/maps/search/?api=1&query=Bohe+Bali+Perfumery+Ubud+Monkey+Forest",r:"5.0",key:1},
+  {n:"Utama Spice",lat:-8.5161,lng:115.2605,cat:"shop",walk:"도보 약 7분",km:"약 0.5km",note:"발리 로컬 바디케어·아로마 제품",url:"https://www.google.com/maps/search/?api=1&query=Utama+Spice+Ubud+Monkey+Forest",r:"4.7",key:1},
+  {n:"Jl. Goutama 쇼핑·카페 골목",lat:-8.5075,lng:115.2635,cat:"shop",walk:"도보 약 9분",km:"약 0.7km",note:"작은 부티크·기념품 숍·식당이 이어지는 산책 골목",url:"https://www.google.com/maps/search/?api=1&query=Jalan+Goutama+Ubud",r:"",key:1},
   {n:"Copper Kitchen, Bar & Rooftop",lat:-8.511542,lng:115.25795,cat:"food",walk:"도보 1분",km:"0.1km",note:"숙소 안 루프탑. 조식·저녁 모두 여기서 (07:00–23:00)",url:"https://maps.google.com/?cid=62431011317922493",r:"4.6",key:1},
   {n:"CHORA Mediterranean Restaurant & Bar",lat:-8.511756,lng:115.258498,cat:"food",walk:"도보 1분",km:"0.1km",note:"바로 옆 지중해식. 도착일 점심에 편해요 (08:00–23:00)",url:"https://maps.google.com/?cid=6507086497346369560",r:"4.9",key:0},
   {n:"sun de bisma",lat:-8.508698,lng:115.259078,cat:"food",walk:"도보 5분",km:"0.4km",note:"잘란 비스마 안. 아이와 저녁 무난 (07:30–22:00)",url:"https://maps.google.com/?cid=3309830908959301810",r:"4.7",key:0},
@@ -571,7 +582,7 @@ const WALK_ROUTE = [[-8.511656,115.258131],[-8.511671,115.258304],[-8.511539,115
 const COLORS = {stay:"#1b1f1c", food:"#c8573d", cafe:"#a9822a", shop:"#6f51a0", sight:"#2f6f9e"};
 const LABEL = {stay:"숙", food:"맛", cafe:"카", shop:"샵", sight:"명"};
 
-const map = L.map('map', {scrollWheelZoom:false, zoomControl:true, minZoom:14, maxZoom:17, zoomSnap:.5}).setView([-8.5128, 115.2604], 14.5);
+const map = L.map('map', {scrollWheelZoom:false, zoomControl:true, minZoom:14, maxZoom:17, zoomSnap:.5}).setView([-8.5109, 115.2602], 14.8);
 L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
   maxZoom: 18, minZoom: 13, attribution: '&copy; OpenStreetMap'
 }).addTo(map);
