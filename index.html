@@ -1342,7 +1342,7 @@ POIS.forEach(p => {
     iconSize: [26, 26], iconAnchor: [13, 13]
   });
   const timeTxt = p.km ? `${p.walk} · ${p.km}` : p.walk;
-  const m = L.marker([p.lat, p.lng], {icon, riseOnHover:true})
+  const m = L.marker([p.lat, p.lng], {icon, riseOnHover:true, zIndexOffset: p.cat === 'stay' ? 1000 : 0})
     .bindPopup(`<div class="pp"><h6>${p.n}</h6><div class="meta">${timeTxt}${p.r ? ' · ★ ' + p.r : ''}</div><p>${p.note}</p><a href="${p.url}" target="_blank" rel="noopener">구글 지도에서 보기 →</a></div>`, {closeButton:true, maxWidth:230});
   layerGroups[p.cat].push(m);
   m.addTo(map);
