@@ -791,6 +791,18 @@ svg.leaflet-image-layer.leaflet-interactive path {
   .pp p{margin:0 0 7px;font-size:12px;color:#4c544d}
   .pp a{font-size:11.5px;font-weight:800;color:#1f5f4a;text-decoration:underline}
   .mapnote{font-size:11px;color:var(--muted);margin:8px 0 0;line-height:1.5}
+  /* 바다 접근성 */
+  .beachbar{border:1px solid #d3e2ea;border-radius:14px;background:#fff;overflow:hidden;margin:12px 0 0}
+  .beachbar .bh{display:flex;align-items:center;gap:6px;padding:9px 12px;background:#eef4f7;font-size:11.5px;font-weight:800;color:#275f86}
+  .beachbar .bh span{font-weight:600;color:#5c7791;font-size:10.5px}
+  .beachbar .bb{display:flex;align-items:center;gap:10px;padding:10px 12px;border-top:1px solid #eef1ee}
+  .beachbar .bp{flex:none;width:24px;height:24px;border-radius:50%;background:#1b1f1c;color:#fff;font-size:10.5px;font-weight:800;display:grid;place-items:center;box-shadow:0 0 0 1px #d8d1c3}
+  .beachbar .bn{flex:1;min-width:0}
+  .beachbar .bn b{display:block;font-size:12.5px;font-weight:800;letter-spacing:-.01em}
+  .beachbar .bn span{display:block;font-size:11px;color:var(--muted);line-height:1.45;margin-top:1px}
+  .beachbar .bw{flex:none;text-align:right;white-space:nowrap}
+  .beachbar .bw b{display:block;font-size:12.5px;font-weight:800;color:#275f86}
+  .beachbar .bw span{display:block;font-size:10.5px;font-weight:700;color:var(--muted);margin-top:1px}
 
   table.rt{width:100%;border-collapse:collapse;margin-top:12px;font-size:12px;background:#fff;border-radius:14px;overflow:hidden}
   table.rt th,table.rt td{padding:9px 10px;text-align:left;border-bottom:1px solid #f0ebe0}
@@ -852,6 +864,7 @@ svg.leaflet-image-layer.leaflet-interactive path {
   table.ct td b{color:var(--green)}
   table.ct td.ok{color:#17513d;font-weight:700}
   table.ct td.no{color:#a8412c;font-weight:700}
+  table.ct td .sm{display:block;font-size:10px;font-weight:600;color:var(--muted);line-height:1.35;margin-top:1px}
   table.ct tr:last-child td{border-bottom:none}
   @media (max-width:520px){
     table.ct{font-size:10.5px}
@@ -872,7 +885,7 @@ svg.leaflet-image-layer.leaflet-interactive path {
   <div class="txt">
     <div class="eyebrow">2026.12.25 – 12.27 · 스미냑 2박 · 후보 3곳</div>
     <h1>스미냑 2박<br><em>3곳</em> 한눈 비교</h1>
-    <p>코트야드(유지 중) · 우마 삽나 · 더 카야나. 2박 총액과 취소 조건, 문 앞 도보 동선까지 한 페이지에.</p>
+    <p>코트야드(유지 중) · 우마 삽나 · 더 카야나. 2박 총액과 취소 조건, 문 앞 도보 동선과 바다까지 거리까지 한 페이지에.</p>
   </div>
 </header>
 
@@ -883,6 +896,7 @@ svg.leaflet-image-layer.leaflet-interactive path {
     <span class="chip">코트야드 조식 무료(플래티넘)</span>
     <span class="chip">개인 풀 vs 호텔 풀</span>
     <span class="chip">12/11 23:59 무료취소</span>
+    <span class="chip">🌊 바다 최단 코트야드 0.65km</span>
   </div>
 
   <section>
@@ -906,7 +920,8 @@ svg.leaflet-image-layer.leaflet-interactive path {
       <tr><td>조식</td><td class="ok">플래티넘 혜택 무료</td><td>결제 화면 확인</td><td>3인 포함</td></tr>
       <tr><td>형태</td><td>호텔 룸</td><td>풀빌라 145㎡</td><td>풀빌라 180㎡</td></tr>
       <tr><td>풀</td><td>공용</td><td>전용 풀</td><td>3×4m 플런지</td></tr>
-      <tr><td>가까운 도보</td><td>해변 5분</td><td>까유 아야 9분</td><td>포테이토 헤드 7분</td></tr>
+      <tr><td>🌊 바다</td><td class="ok">더블식스 8~9분<span class="sm">0.6~0.7km · 셔틀 3분</span></td><td>스미냑 16~19분<span class="sm">1.1~1.4km · 그랩 5분</span></td><td class="ok">쁘띠뜬겟 9분<span class="sm">0.7km</span></td></tr>
+      <tr><td>가까운 상권</td><td>까유 아야 23분<span class="sm">1.6km</span></td><td>까유 아야 9분<span class="sm">0.6km</span></td><td>포테이토 헤드 7분<span class="sm">0.5km</span></td></tr>
     </table>
     <p class="note">더 카야나는 12/06 09:50 트립닷컴, 우마 삽나 460,000원은 11/29 09:40 아고다 앱가입니다. 같은 날 재조회에서 우마 삽나는 아고다 602,158원·트립닷컴 659,263원(환불 불가)이었어요.</p>
 
@@ -1001,7 +1016,7 @@ svg.leaflet-image-layer.leaflet-interactive path {
         지금 잡고 있는 <b>코트야드 스미냑 2박 484,900원</b>(12/11 23:59까지 무료취소)보다
         <b>24,900원(약 2.5만 원) 더 저렴</b>해요. 객실 하나 값에 호텔 객실이 아니라 <b>문 닫으면 우리만 쓰는 풀빌라 한 채</b>,
         문 앞 드루파디 상권(도보 1분)에서 까유 아야 메인거리로 이어지는 도보 여행권입니다. 까유 아야 초입까지 도보 9분(0.6km).
-        조식은 코트야드도 플래티넘 혜택으로 무료라, 실제로 갈리는 건 <b>해변 도보 5분 호텔 리조트냐 / 개인 풀빌라냐</b>입니다.<br>
+        조식은 코트야드도 플래티넘 혜택으로 무료라, 실제로 갈리는 건 <b>해변 도보 8~9분(셔틀 3분) 호텔 리조트냐 / 개인 풀빌라냐</b>입니다.<br>
         단, 12/06 09:50 재조회에서는 아고다 602,158원·트립닷컴 659,263원이라 <b>46만 원이 지금도 잡히는지는 결제 화면에서 확인</b>이 필요해요.
       </div>
 
@@ -1109,7 +1124,7 @@ svg.leaflet-image-layer.leaflet-interactive path {
         <span><i class="cd" style="background:#c8573d"></i>맛집</span>
         <span><i class="cd" style="background:#a9822a"></i>카페</span>
         <span><i class="cd" style="background:#6f51a0"></i>쇼핑</span>
-        <span><i class="cd" style="background:#2f6f9e"></i>비치</span>
+        <span><i class="cd" style="background:#2f6f9e"></i>비치·해변</span>
       </div>
     </div>
     <div class="filters" id="filters">
@@ -1122,7 +1137,14 @@ svg.leaflet-image-layer.leaflet-interactive path {
     </div>
 
     <div id="map"></div>
-    <p class="mapnote">지도·경로선은 OpenStreetMap 실제 도보 경로, 시간은 구글 지도 조회값입니다. 지름길로 바로 걸으면 KU DE TA까지 1.1km·15분, 까유 아야를 따라 걸으면 1.8km·약 24분입니다. 경로선은 우마 삽나 기준이고, 더 카야나에서 포테이토 헤드는 도보 7분(0.5km) · 스미냑 빌리지까지 16분(1.1km)입니다. '카야나 기준'으로 적힌 핀은 더 카야나에서 잰 도보 시간입니다.</p>
+    <p class="mapnote">지도·경로선은 OpenStreetMap 실제 도보 경로, 시간은 구글 지도 조회값입니다. 지름길로 바로 걸으면 KU DE TA까지 1.1km·15분, 까유 아야를 따라 걸으면 1.8km·약 24분입니다. 경로선은 우마 삽나 기준이고, 더 카야나에서 포테이토 헤드는 도보 7분(0.5km) · 스미냑 빌리지까지 16분(1.1km)입니다. '카야나 기준'으로 적힌 핀은 더 카야나에서 잰 도보 시간입니다. 해변 핀(`해`)은 실제 모래 위 좌표에 찍었고, 숙소별 바다까지 시간은 아래 3파전 비교표와 같습니다.</p>
+
+    <div class="beachbar">
+      <div class="bh">🌊 바다까지 — 숙소별 도보 <span>2026-12-06 구글 지도 경로 조회</span></div>
+      <div class="bb"><span class="bp">코</span><div class="bn"><b>더블식스 비치 · 라 플란차</b><span>빈백 비치바·선셋 · 슬리퍼 신고 산책, 호텔 셔틀 3분</span></div><div class="bw"><b>도보 8~9분</b><span>0.6~0.7km</span></div></div>
+      <div class="bb"><span class="bp">우</span><div class="bn"><b>스미냑 비치</b><span>노을·모래놀이 · 더울 땐 그랩 5분</span></div><div class="bw"><b>도보 16~19분</b><span>1.1~1.4km</span></div></div>
+      <div class="bb"><span class="bp">카</span><div class="bn"><b>쁘띠뜬겟 비치</b><span>포테이토 헤드 옆 해변 · 노을 산책</span></div><div class="bw"><b>도보 9분</b><span>0.7km</span></div></div>
+    </div>
 
     <table class="rt">
       <tr><th>구간</th><th>거리</th><th>시간</th></tr>
@@ -1132,6 +1154,9 @@ svg.leaflet-image-layer.leaflet-interactive path {
       <tr><td>우마 삽나 → 포테이토 헤드 <span class="sm">(그랩)</span></td><td>2.9km</td><td class="n">차 10~12분</td></tr>
       <tr><td>더 카야나 → 포테이토 헤드</td><td>0.5km</td><td class="n">도보 7분</td></tr>
       <tr><td>더 카야나 → 스미냑 빌리지·까유 아야</td><td>1.1km</td><td class="n">도보 16분 <span class="sm">더울 땐 그랩 5분</span></td></tr>
+      <tr><td>🌊 코트야드 → 더블식스 비치 <span class="sm">(라 플란차)</span></td><td>0.6~0.7km</td><td class="n">도보 8~9분 <span class="sm">셔틀 3분</span></td></tr>
+      <tr><td>🌊 더 카야나 → 쁘띠뜬겟 비치</td><td>0.7km</td><td class="n">도보 9분</td></tr>
+      <tr><td>🌊 우마 삽나 → 스미냑 비치</td><td>1.1~1.4km</td><td class="n">도보 16~19분 <span class="sm">그랩 5분</span></td></tr>
     </table>
   </section>
 
@@ -1241,6 +1266,14 @@ svg.leaflet-image-layer.leaflet-interactive path {
         <div class="poi-main"><span class="poi-name">Seminyak Beach</span><span class="poi-note">★ 4.5 · 노을 · 모래놀이</span></div>
         <div class="poi-time"><b>도보 19분</b><span>1.4km</span></div>
       </a>
+      <a class="poi" href="https://maps.google.com/?cid=14599624040330802134" target="_blank" rel="noopener">
+        <div class="poi-main"><span class="poi-name">더블식스 비치 · 라 플란차</span><span class="poi-note">★ 4.5 · 빈백 비치바·선셋. 코트야드에서 가장 가까운 바다</span></div>
+        <div class="poi-time"><b>도보 8~9분</b><span>코트야드 기준 0.6~0.7km</span></div>
+      </a>
+      <a class="poi" href="https://maps.google.com/?cid=8644649307385118919" target="_blank" rel="noopener">
+        <div class="poi-main"><span class="poi-name">쁘띠뜬겟 비치</span><span class="poi-note">★ 4.5 · 포테이토 헤드 옆 해변 · 노을 산책</span></div>
+        <div class="poi-time"><b>도보 9분</b><span>더 카야나 기준 0.7km</span></div>
+      </a>
 
       <h4 class="cat-h" style="margin-top:20px">💳 상세 비용 <span class="sm" style="font-weight:600;color:#6b736c">세금·봉사료 포함 원화 병기</span></h4>
       <table class="cost">
@@ -1289,9 +1322,11 @@ svg.leaflet-image-layer.leaflet-interactive path {
 //# sourceMappingURL=leaflet.js.map</script>
 <script>
 const POIS = [
-  {n:"우마 삽나 세미냑",lat:-8.685698,lng:115.1641061,cat:"stay",short:"우",walk:"숙소",km:"",note:"1베드룸 프라이빗 풀빌라 · 26채 단지 · 2박 460,000원 · 환불 불가",url:"https://maps.google.com/?cid=14328228207202072517",r:"4.8",key:1},
-  {n:"더 카야나 스미냑",lat:-8.67779,lng:115.1537645,cat:"stay",short:"카",walk:"숙소",km:"",note:"인티메이트 180㎡ · 2박 563,240원 · 3인 조식 · 12/11 무료취소 · 포테이토 헤드 도보 7분",url:"https://maps.google.com/?cid=7096921528071855745",r:"4.6",key:0},
-  {n:"코트야드 스미냑 (유지 중)",lat:-8.6919082,lng:115.1622101,cat:"stay",short:"코",walk:"숙소",km:"",note:"호텔 룸 · 2박 484,900원 · 플래티넘 조식 무료 · 12/11 23:59까지 무료취소",url:"https://maps.google.com/?cid=13854009789390306699",r:"4.6",key:0},
+  {n:"우마 삽나 세미냑",lat:-8.685698,lng:115.1641061,cat:"stay",short:"우",walk:"숙소",km:"",note:"1베드룸 프라이빗 풀빌라 · 26채 단지 · 2박 460,000원 · 환불 불가 · 🌊 스미냑 비치 도보 16~19분", url:"https://maps.google.com/?cid=14328228207202072517",r:"4.8",key:1},
+  {n:"더 카야나 스미냑",lat:-8.67779,lng:115.1537645,cat:"stay",short:"카",walk:"숙소",km:"",note:"인티메이트 180㎡ · 2박 563,240원 · 3인 조식 · 12/11 무료취소 · 포테이토 헤드 도보 7분 · 🌊 쁘띠뜬겟 비치 도보 9분", url:"https://maps.google.com/?cid=7096921528071855745",r:"4.6",key:0},
+  {n:"코트야드 스미냑 (유지 중)",lat:-8.6919082,lng:115.1622101,cat:"stay",short:"코",walk:"숙소",km:"",note:"호텔 룸 · 2박 484,900원 · 플래티넘 조식 무료 · 12/11 23:59까지 무료취소 · 🌊 더블식스 비치 도보 8~9분",url:"https://maps.google.com/?cid=13854009789390306699",r:"4.6",key:0},
+  {n:"더블식스 비치 · 라 플란차",lat:-8.6945,lng:115.1598,cat:"sight",short:"해",walk:"도보 8~9분",km:"코트야드 0.65km",note:"빈백 비치바·선셋 명소 · 코트야드에서 도보 8~9분(0.6~0.7km)·해변 셔틀 3분 · 우마 삽나에서는 그랩 5분",url:"https://maps.google.com/?cid=14599624040330802134",r:"4.5",key:1},
+  {n:"쁘띠뜬겟 비치",lat:-8.6824,lng:115.151,cat:"sight",short:"해",walk:"도보 9분",km:"카야나 0.7km",note:"포테이토 헤드 옆 해변 · 더 카야나에서 도보 9분(0.7km) · 노을 산책",url:"https://maps.google.com/?cid=8644649307385118919",r:"4.5",key:1},
   {n:"The Fat Turtle",lat:-8.6786566,lng:115.1537628,cat:"food",walk:"도보 2분",km:"0.1km",note:"카야나 기준 · Jl. Petitenget 브런치·커피",url:"https://maps.google.com/?cid=17579094839966350190",r:"4.7",key:0},
   {n:"Cafe Organic Seminyak",lat:-8.6779194,lng:115.1540472,cat:"cafe",walk:"도보 1분",km:"",note:"카야나 기준 · 유기농 브런치, 아이와 아침",url:"https://maps.google.com/?cid=2846560449895674975",r:"4.3",key:0},
   {n:"nüde Cafe",lat:-8.6746067,lng:115.1567355,cat:"cafe",walk:"도보 8분",km:"0.6km",note:"카야나 기준 · 카페·리조트웨어 부티크, Jl. Petitenget",url:"https://maps.google.com/?cid=17544025964677878035",r:"4.9",key:0},
@@ -1337,7 +1372,7 @@ const layerGroups = {stay:[], food:[], cafe:[], shop:[], sight:[]};
 POIS.forEach(p => {
   const key = p.key === 1;
   const kind = p.cat === 'stay' ? 's' : (key ? 'key' : 'dot');
-  const inner = p.cat === 'stay' ? (p.short || '숙') : (key ? SHORT[p.cat] : '');
+  const inner = p.cat === 'stay' ? (p.short || '숙') : (key ? (p.short || SHORT[p.cat]) : '');
   const icon = L.divIcon({
     className: '',
     html: `<div class="pinwrap" style="width:26px;height:26px"><div class="pin ${p.cat} ${kind}">${inner}</div></div>`,
