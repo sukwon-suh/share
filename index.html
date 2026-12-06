@@ -1325,8 +1325,8 @@ const POIS = [
   {n:"우마 삽나 세미냑",lat:-8.685698,lng:115.1641061,cat:"stay",short:"우",walk:"숙소",km:"",note:"1베드룸 프라이빗 풀빌라 · 26채 단지 · 2박 460,000원 · 환불 불가 · 🌊 스미냑 비치 도보 16~19분", url:"https://maps.google.com/?cid=14328228207202072517",r:"4.8",key:1},
   {n:"더 카야나 스미냑",lat:-8.67779,lng:115.1537645,cat:"stay",short:"카",walk:"숙소",km:"",note:"인티메이트 180㎡ · 2박 563,240원 · 3인 조식 · 12/11 무료취소 · 포테이토 헤드 도보 7분 · 🌊 쁘띠뜬겟 비치 도보 9분", url:"https://maps.google.com/?cid=7096921528071855745",r:"4.6",key:0},
   {n:"코트야드 스미냑 (유지 중)",lat:-8.6919082,lng:115.1622101,cat:"stay",short:"코",walk:"숙소",km:"",note:"호텔 룸 · 2박 484,900원 · 플래티넘 조식 무료 · 12/11 23:59까지 무료취소 · 🌊 더블식스 비치 도보 8~9분",url:"https://maps.google.com/?cid=13854009789390306699",r:"4.6",key:0},
-  {n:"더블식스 비치 · 라 플란차",lat:-8.6945,lng:115.1598,cat:"sight",short:"해",walk:"도보 8~9분",km:"코트야드 0.65km",note:"빈백 비치바·선셋 명소 · 코트야드에서 도보 8~9분(0.6~0.7km)·해변 셔틀 3분 · 우마 삽나에서는 그랩 5분",url:"https://maps.google.com/?cid=14599624040330802134",r:"4.5",key:1},
-  {n:"쁘띠뜬겟 비치",lat:-8.6824,lng:115.151,cat:"sight",short:"해",walk:"도보 9분",km:"카야나 0.7km",note:"포테이토 헤드 옆 해변 · 더 카야나에서 도보 9분(0.7km) · 노을 산책",url:"https://maps.google.com/?cid=8644649307385118919",r:"4.5",key:1},
+  {n:"더블식스 비치 · 라 플란차",lat:-8.6945,lng:115.1598,cat:"sight",short:"해",big:1,walk:"도보 8~9분",km:"코트야드 0.65km",note:"빈백 비치바·선셋 명소 · 코트야드에서 도보 8~9분(0.6~0.7km)·해변 셔틀 3분 · 우마 삽나에서는 그랩 5분",url:"https://maps.google.com/?cid=14599624040330802134",r:"4.5",key:1},
+  {n:"쁘띠뜬겟 비치",lat:-8.6824,lng:115.151,cat:"sight",short:"해",big:1,walk:"도보 9분",km:"카야나 0.7km",note:"포테이토 헤드 옆 해변 · 더 카야나에서 도보 9분(0.7km) · 노을 산책",url:"https://maps.google.com/?cid=8644649307385118919",r:"4.5",key:1},
   {n:"The Fat Turtle",lat:-8.6786566,lng:115.1537628,cat:"food",walk:"도보 2분",km:"0.1km",note:"카야나 기준 · Jl. Petitenget 브런치·커피",url:"https://maps.google.com/?cid=17579094839966350190",r:"4.7",key:0},
   {n:"Cafe Organic Seminyak",lat:-8.6779194,lng:115.1540472,cat:"cafe",walk:"도보 1분",km:"",note:"카야나 기준 · 유기농 브런치, 아이와 아침",url:"https://maps.google.com/?cid=2846560449895674975",r:"4.3",key:0},
   {n:"nüde Cafe",lat:-8.6746067,lng:115.1567355,cat:"cafe",walk:"도보 8분",km:"0.6km",note:"카야나 기준 · 카페·리조트웨어 부티크, Jl. Petitenget",url:"https://maps.google.com/?cid=17544025964677878035",r:"4.9",key:0},
@@ -1371,7 +1371,7 @@ const SHORT = {stay:'숙', food:'맛', cafe:'카', shop:'샵', sight:'비'};
 const layerGroups = {stay:[], food:[], cafe:[], shop:[], sight:[]};
 POIS.forEach(p => {
   const key = p.key === 1;
-  const kind = p.cat === 'stay' ? 's' : (key ? 'key' : 'dot');
+  const kind = (p.cat === 'stay' || p.big) ? 's' : (key ? 'key' : 'dot');
   const inner = p.cat === 'stay' ? (p.short || '숙') : (key ? (p.short || SHORT[p.cat]) : '');
   const icon = L.divIcon({
     className: '',
