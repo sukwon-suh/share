@@ -1319,7 +1319,7 @@ const DRIVE_ROUTE = [[-8.685922, 115.164155], [-8.685889, 115.164311], [-8.68579
 const COLORS = {stay:"#1b1f1c", food:"#c8573d", cafe:"#a9822a", shop:"#6f51a0", sight:"#2f6f9e"};
 const LABEL = {stay:"숙", food:"맛", cafe:"카", shop:"샵", sight:"비"};
 
-const map = L.map('map', {scrollWheelZoom:false, zoomControl:true, minZoom:14, maxZoom:17, zoomSnap:.5}).setView([-8.6852, 115.1570], 14.5);
+const map = L.map('map', {scrollWheelZoom:false, zoomControl:true, minZoom:13, maxZoom:17, zoomSnap:.5}).setView([-8.6826, 115.1572], 14.5);
 L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
   maxZoom: 18, minZoom: 13, attribution: '&copy; OpenStreetMap'
 }).addTo(map);
@@ -1330,7 +1330,6 @@ L.polyline(DRIVE_ROUTE, {color:'#c8573d', weight:2.4, opacity:.62, lineCap:'roun
 L.polyline(WALK_ROUTE, {color:'#ffffff', weight:7, opacity:.95, lineCap:'round'}).addTo(map);
 L.polyline(WALK_ROUTE, {color:'#1f5f4a', weight:3.8, opacity:1, dashArray:'7 6', lineCap:'round'}).addTo(map);
 
-if (window.innerWidth >= 640) map.setZoom(15);
 const SHORT = {stay:'숙', food:'맛', cafe:'카', shop:'샵', sight:'비'};
 const layerGroups = {stay:[], food:[], cafe:[], shop:[], sight:[]};
 POIS.forEach(p => {
