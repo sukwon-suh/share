@@ -853,6 +853,13 @@ svg.leaflet-image-layer.leaflet-interactive path {
   table.ct td.ok{color:#17513d;font-weight:700}
   table.ct td.no{color:#a8412c;font-weight:700}
   table.ct tr:last-child td{border-bottom:none}
+  @media (max-width:520px){
+    table.ct{font-size:10.5px}
+    table.ct th,table.ct td{padding:7px 5px}
+    .brow{grid-template-columns:104px 1fr auto}
+    .brow .bl{font-size:11px}
+    .brow b{font-size:11px}
+  }
   @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
@@ -955,6 +962,8 @@ svg.leaflet-image-layer.leaflet-interactive path {
         <p>Jl. Petitenget No.99. 포테이토 헤드 도보 7분(0.5km) · 스미냑 빌리지·까유 아야 도보 16분(1.1km) · KU DE TA 도보 16분(1.2km). 12/26 Sun Lawn 일정이 가장 가까운 자리입니다.</p></div></div>
       <div class="pt"><div class="ic">👧</div><div><h5>자녀 — 작아도 개인 풀</h5>
         <p>인티메이트는 3×4m 플런지 풀, 디럭스는 7×4m. 침대가 퀸 1개라 셋이 함께 자기엔 다소 좁고 엑스트라베드는 유료입니다.</p></div></div>
+      <div class="pt"><div class="ic">🛍</div><div><h5>동선 — Jl. Petitenget에서 까유 아야까지</h5>
+        <p>숙소 앞 <b>Jl. Petitenget</b>에서 <b>Jl. Kayu Aya</b>로 이어지는 길에 The Fat Turtle · Cafe Organic · nüde · KYND · Pison Coffee 같은 카페와 리조트웨어 부티크가 늘어서 구경거리가 많습니다. 다만 인도가 좁거나 끊긴 구간, 주차된 오토바이가 있어 <b>포테이토 헤드(도보 5~7분)는 걷기 좋고</b>, 까유 아야(1.1km · 도보 16분)는 덥거나 자녀가 피곤할 때 <b>그랩 5분</b>이 편해요.</p></div></div>
     </div>
 
     <div class="decide">
@@ -1110,7 +1119,7 @@ svg.leaflet-image-layer.leaflet-interactive path {
     </div>
 
     <div id="map"></div>
-    <p class="mapnote">지도·경로선은 OpenStreetMap 실제 도보 경로, 시간은 구글 지도 조회값입니다. 지름길로 바로 걸으면 KU DE TA까지 1.1km·15분, 까유 아야를 따라 걸으면 1.8km·약 24분입니다. 경로선은 우마 삽나 기준이고, 더 카야나에서 포테이토 헤드는 도보 7분(0.5km) · 스미냑 빌리지까지 16분(1.1km)입니다.</p>
+    <p class="mapnote">지도·경로선은 OpenStreetMap 실제 도보 경로, 시간은 구글 지도 조회값입니다. 지름길로 바로 걸으면 KU DE TA까지 1.1km·15분, 까유 아야를 따라 걸으면 1.8km·약 24분입니다. 경로선은 우마 삽나 기준이고, 더 카야나에서 포테이토 헤드는 도보 7분(0.5km) · 스미냑 빌리지까지 16분(1.1km)입니다. '카야나 기준'으로 적힌 핀은 더 카야나에서 잰 도보 시간입니다.</p>
 
     <table class="rt">
       <tr><th>구간</th><th>거리</th><th>시간</th></tr>
@@ -1119,7 +1128,7 @@ svg.leaflet-image-layer.leaflet-interactive path {
       <tr><td>→ KU DE TA · 스미냑 비치</td><td>누적 1.8km</td><td class="n">누적 24분</td></tr>
       <tr><td>우마 삽나 → 포테이토 헤드 <span class="sm">(그랩)</span></td><td>2.9km</td><td class="n">차 10~12분</td></tr>
       <tr><td>더 카야나 → 포테이토 헤드</td><td>0.5km</td><td class="n">도보 7분</td></tr>
-      <tr><td>더 카야나 → 스미냑 빌리지·까유 아야</td><td>1.1km</td><td class="n">도보 16분</td></tr>
+      <tr><td>더 카야나 → 스미냑 빌리지·까유 아야</td><td>1.1km</td><td class="n">도보 16분 <span class="sm">더울 땐 그랩 5분</span></td></tr>
     </table>
   </section>
 
@@ -1139,6 +1148,27 @@ svg.leaflet-image-layer.leaflet-interactive path {
       <a class="poi" href="https://maps.google.com/?cid=13854009789390306699" target="_blank" rel="noopener">
         <div class="poi-main"><span class="poi-name">코트야드 스미냑 (유지 중)</span><span class="poi-note">★ 4.6 · 호텔 룸 · 조식 불포함 · 12/11 무료취소</span></div>
         <div class="poi-time"><b>484,900원</b><span>2박 · 세금 포함</span></div>
+      </a>
+<h4 class="cat-h"><span class="dot cafe"></span>더 카야나 앞 Jl. Petitenget 상권 <span class="sm" style="font-weight:600;color:#6b736c">도보 시간은 더 카야나 기준</span></h4>
+      <a class="poi" href="https://maps.google.com/?cid=17579094839966350190" target="_blank" rel="noopener">
+        <div class="poi-main"><span class="poi-name">The Fat Turtle</span><span class="poi-note">★ 4.7 · 브런치·커피. 숙소 바로 앞</span></div>
+        <div class="poi-time"><b>도보 2분</b><span>0.1km</span></div>
+      </a>
+      <a class="poi" href="https://maps.google.com/?cid=2846560449895674975" target="_blank" rel="noopener">
+        <div class="poi-main"><span class="poi-name">Cafe Organic Seminyak</span><span class="poi-note">★ 4.3 · 유기농 브런치. 아이와 아침으로 무난</span></div>
+        <div class="poi-time"><b>도보 1분</b><span>바로 옆</span></div>
+      </a>
+      <a class="poi" href="https://maps.google.com/?cid=17544025964677878035" target="_blank" rel="noopener">
+        <div class="poi-main"><span class="poi-name">nüde Cafe</span><span class="poi-note">★ 4.9 · 카페 + 리조트웨어 부티크, 구경하기 좋음</span></div>
+        <div class="poi-time"><b>도보 8분</b><span>0.6km</span></div>
+      </a>
+      <a class="poi" href="https://maps.google.com/?cid=5355198130982132825" target="_blank" rel="noopener">
+        <div class="poi-main"><span class="poi-name">KYND Community</span><span class="poi-note">★ 4.6 · 핑크 인테리어 브런치. 낮엔 웨이팅</span></div>
+        <div class="poi-time"><b>도보 8분</b><span>0.6km</span></div>
+      </a>
+      <a class="poi" href="https://maps.google.com/?cid=13408836101596238148" target="_blank" rel="noopener">
+        <div class="poi-main"><span class="poi-name">Pison, Petitenget</span><span class="poi-note">★ 4.6 · 스페셜티 커피. 까유 아야 가는 길에</span></div>
+        <div class="poi-time"><b>도보 15분</b><span>1.0km</span></div>
       </a>
 <h4 class="cat-h"><span class="dot food"></span>맛집</h4>
       <a class="poi" href="https://maps.google.com/?cid=4879029888728220241" target="_blank" rel="noopener">
@@ -1259,6 +1289,11 @@ const POIS = [
   {n:"우마 삽나 세미냑",lat:-8.685698,lng:115.1641061,cat:"stay",short:"우",walk:"숙소",km:"",note:"1베드룸 프라이빗 풀빌라 · 26채 단지 · 2박 460,000원 · 환불 불가",url:"https://maps.google.com/?cid=14328228207202072517",r:"4.8",key:1},
   {n:"더 카야나 스미냑",lat:-8.67779,lng:115.1537645,cat:"stay",short:"카",walk:"숙소",km:"",note:"인티메이트 180㎡ · 2박 563,240원 · 3인 조식 · 12/11 무료취소 · 포테이토 헤드 도보 7분",url:"https://maps.google.com/?cid=7096921528071855745",r:"4.6",key:0},
   {n:"코트야드 스미냑 (유지 중)",lat:-8.6919082,lng:115.1622101,cat:"stay",short:"코",walk:"숙소",km:"",note:"호텔 룸 · 2박 484,900원 · 조식 불포함 · 12/11 23:59까지 무료취소",url:"https://maps.google.com/?cid=13854009789390306699",r:"4.6",key:0},
+  {n:"The Fat Turtle",lat:-8.6786566,lng:115.1537628,cat:"food",walk:"도보 2분",km:"0.1km",note:"카야나 기준 · Jl. Petitenget 브런치·커피",url:"https://maps.google.com/?cid=17579094839966350190",r:"4.7",key:0},
+  {n:"Cafe Organic Seminyak",lat:-8.6779194,lng:115.1540472,cat:"cafe",walk:"도보 1분",km:"",note:"카야나 기준 · 유기농 브런치, 아이와 아침",url:"https://maps.google.com/?cid=2846560449895674975",r:"4.3",key:0},
+  {n:"nüde Cafe",lat:-8.6746067,lng:115.1567355,cat:"cafe",walk:"도보 8분",km:"0.6km",note:"카야나 기준 · 카페·리조트웨어 부티크, Jl. Petitenget",url:"https://maps.google.com/?cid=17544025964677878035",r:"4.9",key:0},
+  {n:"KYND Community",lat:-8.674806,lng:115.1567252,cat:"cafe",walk:"도보 8분",km:"0.6km",note:"카야나 기준 · 핑크 인테리어 브런치, 낮엔 붐빔",url:"https://maps.google.com/?cid=5355198130982132825",r:"4.6",key:0},
+  {n:"Pison, Petitenget",lat:-8.6726601,lng:115.160101,cat:"cafe",walk:"도보 15분",km:"1.0km",note:"카야나 기준 · Jl. Petitenget 스페셜티 커피",url:"https://maps.google.com/?cid=13408836101596238148",r:"4.6",key:0},
   {n:"Kilo Kitchen Bali",lat:-8.6859496,lng:115.1646784,cat:"food",walk:"도보 1분",km:"0.1km",note:"단지 내 레스토랑. 조식·룸서비스도 여기서 (07:00–23:00)",url:"https://maps.google.com/?cid=4879029888728220241",r:"4.7",key:0},
   {n:"Glo Salon and Beauty",lat:-8.6828623,lng:115.1644557,cat:"shop",walk:"도보 5분",km:"0.4km",note:"자녀 머리 땋기(브레이딩). 크리스마스엔 예약 권장",url:"https://maps.google.com/?cid=933528548835354574",r:"4.8",key:0},
   {n:"Coco Supermarket",lat:-8.6835849,lng:115.1629226,cat:"shop",walk:"도보 6분",km:"0.4km",note:"기저귀·생수·과일 등 아이 물품 보충",url:"https://maps.google.com/?cid=14549086395063992709",r:"4.2",key:0},
