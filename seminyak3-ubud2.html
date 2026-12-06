@@ -905,6 +905,18 @@ svg.leaflet-image-layer.leaflet-interactive path {
   .warn b{color:#a8412c}
   .warn ul{margin:6px 0 0;padding-left:17px}
   .warn li{margin-bottom:4px}
+  /* 실속 / 업그레이드 트랙 */
+  .subhd{display:flex;align-items:center;gap:7px;margin:15px 2px 8px;font-size:12.5px;font-weight:800;color:#1d231f;line-height:1.35}
+  .subhd .k{flex:none;font-size:10px;font-weight:800;padding:3px 8px;border-radius:999px;background:#e8f0e3;color:#3f5a33}
+  .subhd .k.up{background:#fdf0e9;color:#a8412c}
+  .subhd em{font-style:normal;font-size:10.5px;font-weight:600;color:var(--muted)}
+  .cmap.eco .ct i{background:#7a9b5e}
+  .cmap.eco .cl{color:#40573a}
+  .cmap.eco .cv{color:#4d6b3f}
+  .cand .num.pill{width:auto;height:20px;padding:0 8px;border-radius:999px;font-size:10px;letter-spacing:0;margin-top:4px}
+  .cand .num.eco{background:#7a9b5e}
+  .split .s .t i.p1{background:#1f5f4a}
+  .split .s .t i.p2{background:#c8573d}
   footer{margin:26px 0 0;text-align:center;font-size:10.5px;color:#9a9e97;line-height:1.7}
   @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
@@ -918,7 +930,7 @@ svg.leaflet-image-layer.leaflet-interactive path {
   <div class="txt">
     <div class="eyebrow">2026.12.24 – 12.30 · 스미냑 3박 + 우붓 2박</div>
     <h1>스미냑 3박 + 우붓 2박<br><em>한눈 비교</em></h1>
-    <p>더 카야나 3박 + 우붓 2박(미정). 기존 2박+3박과 같은 5박에서 총액이 얼마나 달라지는지, 7×4m 개인 풀과 포테이토 헤드 도보 동선, 우붓 후보 3곳까지 한 페이지에.</p>
+    <p>더 카야나 3박 68만 + 우붓 2박(미정). 우붓을 실속으로 잡으면 5박 <b>96만 원대</b>, 업그레이드로 잡으면 <b>126만~131만 원</b> — 7×4m 개인 풀과 포테이토 헤드 동선, 우붓 후보 5곳까지 한 페이지에.</p>
   </div>
 </header>
 
@@ -930,11 +942,12 @@ svg.leaflet-image-layer.leaflet-interactive path {
 
   <div class="chips">
     <span class="chip on">기존안 5박 88.8만</span>
-    <span class="chip">새 안 126.7만~148.9만</span>
-    <span class="chip">차액 +38만~60만</span>
+    <span class="chip">카야나 3박 68만대</span>
+    <span class="chip">우붓 2박 28만~62.9만</span>
+    <span class="chip">새 안 96만~131만</span>
+    <span class="chip">차액 +8만~42만</span>
     <span class="chip">포테이토 헤드 도보 5~7분</span>
     <span class="chip">🏊 7×4m 개인 풀</span>
-    <span class="chip">우붓 2박 미정</span>
     <span class="chip">12/11 · 12/14 무료취소</span>
     <span class="chip">만 5세 동반</span>
   </div>
@@ -960,7 +973,7 @@ svg.leaflet-image-layer.leaflet-interactive path {
       </div>
 
       <div class="card abcard">
-        <div class="abhd"><span class="abtag b">검토안 B</span><h3>스미냑 3박 + 우붓 2박</h3><span class="tot">126.7만<small>부터</small></span></div>
+        <div class="abhd"><span class="abtag b">검토안 B</span><h3>스미냑 3박 + 우붓 2박</h3><span class="tot">96만<small>부터</small></span></div>
         <div class="nights">
           <div class="air">12/24<span class="d">공항</span></div>
           <div class="sm">12/25<span class="d">카야나</span></div>
@@ -970,12 +983,12 @@ svg.leaflet-image-layer.leaflet-interactive path {
           <div class="ub">12/29<span class="d">우붓 2박</span></div>
           <div class="out">12/30<span class="d">콘래드</span></div>
         </div>
-        <div class="nightlbl"><span>더 카야나 3박 68만 원대~</span><span>우붓 2박 57.9만~62.9만</span></div>
-        <p class="abnote">더 카야나 3박(12/25~28) + 우붓 2박(12/28~30, 후보 3곳). 12/24 공항 1박과 12/30 콘래드 체크인은 두 안이 같아서 비교에서 뺐습니다.</p>
+        <div class="nightlbl"><span>더 카야나 3박 68만 원대~</span><span>우붓 2박 28만~62.9만 (미정)</span></div>
+        <p class="abnote">더 카야나 3박(12/25~28) + 우붓 2박(12/28~30, 후보 5곳). 우붓을 실속(28~30만)으로 잡으면 <b>96~98만</b>, 업그레이드(57.9~62.9만)로 잡으면 <b>126~131만</b>입니다. 12/24 공항 1박과 12/30 콘래드 체크인은 두 안이 같아 비교에서 뺐습니다.</p>
       </div>
     </div>
 
-    <p class="note">두 안 모두 <b>12/25~30 5박</b>이고, 12/24 공항 1박·12/30~ 콘래드는 공통입니다. 달라지는 건 <b>스미냑에서 하루 더, 우붓에서 하루 덜</b> — 총 박수는 같습니다.</p>
+    <p class="note">두 안 모두 <b>12/25~30 5박</b>이고, 12/24 공항 1박·12/30~ 콘래드는 공통입니다. 달라지는 건 <b>스미냑에서 하루 더, 우붓에서 하루 덜</b> — 총 박수는 같습니다. 우붓 2박은 <b>실속 28만 원대부터 업그레이드 62.9만 원까지</b> 열려 있어서, 5박 합계도 그 선택에 따라 갈립니다.</p>
   </section>
 
   <section>
@@ -1076,16 +1089,47 @@ svg.leaflet-image-layer.leaflet-interactive path {
 
   <section>
     <h2><span class="bar"></span>Part 2 · 우붓 2박 (12/28~30 · 미정)</h2>
-    <p class="sec-sub">3곳 후보 · 2박 총액 세후 · 성인 2 + 만 5세 1 · 3인 조식 기준</p>
+    <p class="sec-sub">12/28~30 2박 · 실속 28~35만 / 업그레이드 57.9~62.9만 · 세후 · 성인 2 + 만 5세 1</p>
 
+    <div class="subhd"><span class="k">실속</span>우붓 2박 28~35만 <em>· 시내 도보권 · 공용 풀</em></div>
+    <div class="cwrap">
+      <div class="cmap eco best"><span class="cl">우붓 빌리지 호텔<em>시내 3성 · 2박 28만대</em></span><div class="ct"><i style="width:33.0%"></i></div><span class="cv">약 28.8만</span></div>
+      <div class="cmap eco"><span class="cl">카자네 풀뷰 재예약<em>2박이 다시 열릴 경우</em></span><div class="ct"><i style="width:34.4%"></i></div><span class="cv">약 30만</span></div>
+      <div class="cmap eco"><span class="cl">시내 실속형 상단<em>조식 포함 4성으로 잡을 때</em></span><div class="ct"><i style="width:40.1%"></i></div><span class="cv">35만</span></div>
+      <p class="cap">실속은 대부분 <b>공용 수영장(비온수)</b>입니다. 2박 28~35만 원이면 기존 카자네 3박(40.4만)보다 <b>5만~12만 원 적게</b> 듭니다. 막대 눈금은 두 차트 공통(오른쪽 업그레이드 87.3만 = 100%)입니다.</p>
+    </div>
+
+    <div class="subhd"><span class="k up">업그레이드</span>우붓 2박 57.9~62.9만 <em>· 3인 조식 · 리조트 풀</em></div>
     <div class="cwrap">
       <div class="cmap best"><span class="cl">② 코마네카 스위트<em>69㎡ · 환불불가 · 3인 조식</em></span><div class="ct"><i style="width:66.3%"></i></div><span class="cv">57.9만</span></div>
       <div class="cmap"><span class="cl">② 코마네카<em>취소 시 12만 위약</em></span><div class="ct"><i style="width:68.9%"></i></div><span class="cv">60.2만</span></div>
       <div class="cmap"><span class="cl">① 비스마 가든 스위트<em>54㎡ · 12/14 무료취소</em></span><div class="ct"><i style="width:72.0%"></i></div><span class="cv">62.9만</span></div>
       <div class="cmap"><span class="cl">③ 카자네 1BR 풀빌라<em>기존 풀뷰 매진 · 잔여 객실</em></span><div class="ct"><i style="width:84.8%"></i></div><span class="cv">74.1만~</span></div>
       <div class="cmap"><span class="cl">② 코마네카 무료취소<em>12/14까지 무료</em></span><div class="ct"><i style="width:100%"></i></div><span class="cv">87.3만</span></div>
-      <p class="cap">2박 총액(세후). 기존 카자네 무아 3박 40.4만과 나란히 보면, <b>하루 줄인 2박이 오히려 17.5만~22.5만 더 비쌉니다</b> — 3박 연박 특가(1박 13.5만)가 2박에는 적용되지 않기 때문입니다.</p>
+      <p class="cap">2박 총액(세후). 같은 2박이라도 <b>실속 28만과 업그레이드 62.9만 사이에 34만 원</b>이 벌어집니다. 업그레이드는 기존 카자네 3박(40.4만)보다 <b>17.5만~22.5만 비싸고</b>, 그 값을 3인 조식·온수 풀·리조트 시설로 봅니다.</p>
     </div>
+
+    <div class="cand">
+      <div class="chd"><span class="num pill eco">실속</span><div><h4>우붓 빌리지 호텔</h4><p class="hsub">Ubud Village Hotel · Jl. Monkey Forest · 시내 도보권</p></div><div class="big"><b>28만대</b><span>2박 · 공용 풀</span></div></div>
+      <div class="rows">
+        <div class="row"><span class="k">가격</span><span class="v"><b>2박 28만 원대</b> — 시내 3성 시세(12-04~05 조회 기준). 2박 요율은 결제 화면에서 재확인</span></div>
+        <div class="row"><span class="k">풀</span><span class="v">공용 수영장 · <b>비온수</b>라 12월 우붓 아침·저녁에는 차게 느껴질 수 있음</span></div>
+        <div class="row"><span class="k">위치</span><span class="v">몽키 포레스트·우붓 왕궁 도보권 · 시내 식당·카페를 걸어서</span></div>
+        <div class="row"><span class="k">판단</span><span class="v"><b>예산이 먼저</b>면 여기. 개인 풀·온수는 포기하고 총액을 <b>96만 원대</b>로 내립니다</span></div>
+      </div>
+    </div>
+
+    <div class="cand">
+      <div class="chd"><span class="num pill eco">실속</span><div><h4>카자네 무아 풀뷰 2박 재예약</h4><p class="hsub">Kajane Mua · 기존 3박 40.4만(풀뷰 디럭스 50㎡)</p></div><div class="big"><b>약 30만</b><span>2박 · 재고 대기</span></div></div>
+      <div class="rows">
+        <div class="row"><span class="k">조건</span><span class="v">기존 <b>3박을 12/26 00:59 전에 취소</b>하면 12/28~30 2박이 다시 열릴 수 있습니다. 지금은 풀뷰 디럭스 2박 연박이 <b>매진</b>이라 가능성에 달려 있음</span></div>
+        <div class="row"><span class="k">가격</span><span class="v"><b>약 30만 원대</b> — 3박 연박 특가(1박 13.5만)가 2박에 그대로 적용된다는 보장은 없음</span></div>
+        <div class="row"><span class="k">장점</span><span class="v">이미 방·조식을 확인한 곳이고, 열리면 <b>실속 중 가장 편한 선택</b></span></div>
+        <div class="row"><span class="k">판단</span><span class="v">열리면 여기, 안 열리면 우붓 빌리지 호텔. <b>취소가 먼저라 순서를 지켜야</b> 합니다</span></div>
+      </div>
+    </div>
+
+    <div class="subhd"><span class="k up">업그레이드</span>3인 조식 · 리조트 풀 <em>· 57.9~62.9만</em></div>
 
     <div class="cand">
       <div class="chd"><span class="num">①</span><div><h4>비스마 에이트</h4><p class="hsub">Bisma Eight · Garden Suite 54㎡ · Jl. Bisma No.68</p></div><div class="big"><b>62.9만</b><span>2박 · 3인 조식</span></div></div>
@@ -1117,62 +1161,57 @@ svg.leaflet-image-layer.leaflet-interactive path {
     </div>
 
     <div class="decide">
-      <span class="t">🧭 우붓 2박, 무엇을 보느냐로 갈립니다</span>
-      <b>아이 물놀이·온수</b>면 ① 비스마(62.9만, 12/14 무료취소), <b>최저가·위치</b>면 ② 코마네카(57.9만, 환불불가), <b>예약을 묶지 않으려면</b> ① 비스마가 낫습니다. 카자네 3박을 취소하고 2박을 다시 잡는 건 <b>재고·요율이 다시 열린다는 보장이 없어</b> 마지막 선택지로 두세요.
+      <span class="t">🧭 우붓 2박, 두 갈래로 갈립니다</span>
+      <b>총액을 아끼려면 실속</b> — 카자네 풀뷰 2박이 다시 열리면 약 30만, 안 열리면 우붓 빌리지 호텔 28만대입니다. <b>아이 물놀이·온수·3인 조식을 챙기려면 업그레이드</b> — 비스마 62.9만(12/14 무료취소) 또는 코마네카 57.9만(환불불가)입니다. 같은 2박에서 <b>34만 원</b>이 벌어지니, 우붓에서 무엇을 포기할지가 기준입니다.
     </div>
   </section>
 
   <section>
-    <h2><span class="bar"></span>Part 3 · 5박 합산 — 얼마가 더 드나</h2>
-    <p class="sec-sub">12/25~30 5박 · 12/24 공항 1박 제외 · 기존안 88.8만 기준</p>
+    <h2><span class="bar"></span>Part 3 · 5박 합산 — 96만~131만</h2>
+    <p class="sec-sub">12/25~30 5박 · 12/24 공항 1박 제외 · 기존안 88.8만 기준 · 우붓 2박을 어디로 잡느냐로 갈림</p>
 
     <div class="cwrap">
-      <div class="cmap a"><span class="cl">기존안<em>코트야드 2 + 카자네 3</em></span><div class="ct"><i style="width:59.2%"></i><span class="ref" style="left:59.2%"><span style="top:-15px">88.8만</span></span></div><span class="cv">88.8만</span></div>
-      <div class="cmap best"><span class="cl">카야나 특가 + 코마네카<em>디럭스 68만대 + 57.9</em></span><div class="ct"><i style="width:84.0%"></i><span class="ref" style="left:59.2%"></span></div><span class="cv">약 126만</span></div>
-      <div class="cmap"><span class="cl">카야나 특가 + 비스마<em>디럭스 68만대 + 62.9</em></span><div class="ct"><i style="width:87.3%"></i><span class="ref" style="left:59.2%"></span></div><span class="cv">약 131만</span></div>
-      <div class="cmap"><span class="cl">카야나 인티 + 코마네카<em>티켓 68.9 + 57.9</em></span><div class="ct"><i style="width:84.5%"></i><span class="ref" style="left:59.2%"></span></div><span class="cv">126.7만</span></div>
-      <div class="cmap"><span class="cl">카야나 인티 + 비스마<em>티켓 68.9 + 62.9</em></span><div class="ct"><i style="width:87.8%"></i><span class="ref" style="left:59.2%"></span></div><span class="cv">131.7만</span></div>
-      <div class="cmap"><span class="cl">카야나 인티 + 코마네카<em>트립 86.0 + 60.2</em></span><div class="ct"><i style="width:97.5%"></i><span class="ref" style="left:59.2%"></span></div><span class="cv">146.2만</span></div>
-      <div class="cmap"><span class="cl">카야나 인티 + 비스마<em>트립 86.0 + 62.9</em></span><div class="ct"><i style="width:99.3%"></i><span class="ref" style="left:59.2%"></span></div><span class="cv">148.9만</span></div>
-      <p class="cap">점선이 기존안 88.8만. 새 안은 <b>126.7만~148.9만</b>으로 <b>+37.9만~+60.0만 원</b>, 디럭스 68만 원대 특가를 적용하면 <b>약 126만~131만 원</b>입니다.</p>
+      <div class="cmap a"><span class="cl">기존안<em>코트야드 2 + 카자네 3</em></span><div class="ct"><i style="width:67.8%"></i><span class="ref" style="left:67.8%"><span style="top:-15px">88.8만</span></span></div><span class="cv">88.8만</span></div>
+      <div class="cmap eco best"><span class="cl">실속<em>카야나 68만대 + 우붓 28.8~35만</em></span><div class="ct"><i style="width:78.6%"></i><span class="ref" style="left:67.8%"></span></div><span class="cv">96.8~103만</span></div>
+      <div class="cmap"><span class="cl">업그레이드<em>카야나 68만대 + 코마네카·비스마 57.9~62.9만</em></span><div class="ct"><i style="width:100%"></i><span class="ref" style="left:67.8%"></span></div><span class="cv">126~131만</span></div>
+      <p class="cap">점선이 기존안 88.8만. <b>실속은 96.8만~103만(+8~14만)</b>, <b>업그레이드는 126만~131만(+37~42만)</b>입니다. 스미냑 하루가 늘어난 몫(+19.5만)을 우붓에서 실속으로 잡아 되돌리는 구조입니다.</p>
     </div>
 
     <table class="cost" style="margin-top:14px">
-      <tr><th>5박 조합</th><th>스미냑</th><th>우붓</th><th class="r">합계</th><th class="r">차액</th></tr>
+      <tr><th>5박 조합</th><th>스미냑 3박</th><th>우붓 2박</th><th class="r">합계</th><th class="r">차액</th></tr>
       <tr><td><b>기존안</b> 코트야드 + 카자네</td><td>48.5</td><td>40.4</td><td class="r"><b>88.8만</b></td><td class="r">—</td></tr>
-      <tr><td>카야나 디럭스 특가 + 코마네카</td><td>68만대</td><td>57.9</td><td class="r"><b>약 126만</b></td><td class="r">+37.2</td></tr>
-      <tr><td>카야나 디럭스 특가 + 비스마</td><td>68만대</td><td>62.9</td><td class="r"><b>약 131만</b></td><td class="r">+42.2</td></tr>
-      <tr><td>카야나 인티메이트(티켓) + 코마네카</td><td>68.9</td><td>57.9</td><td class="r"><b>126.7만</b></td><td class="r">+37.9</td></tr>
-      <tr><td>카야나 인티메이트(티켓) + 비스마</td><td>68.9</td><td>62.9</td><td class="r"><b>131.7만</b></td><td class="r">+42.9</td></tr>
-      <tr><td>카야나 인티메이트(트립) + 코마네카 <span class="sm">12만 위약</span></td><td>86.0</td><td>60.2</td><td class="r">146.2만</td><td class="r">+57.4</td></tr>
-      <tr><td>카야나 인티메이트(트립) + 비스마 <span class="sm">12/14 무료취소</span></td><td>86.0</td><td>62.9</td><td class="r">148.9만</td><td class="r">+60.0</td></tr>
-      <tr><td>카야나 인티메이트(트립) + 코마네카 <span class="sm">12/14 무료취소</span></td><td>86.0</td><td>87.3</td><td class="r">173.3만</td><td class="r">+84.5</td></tr>
+      <tr><td>카야나 + <b>우붓 빌리지 호텔</b> <span class="sm">실속</span></td><td>68만대</td><td>28.8</td><td class="r"><b>약 96.8만</b></td><td class="r">+8.0</td></tr>
+      <tr><td>카야나 + <b>카자네 풀뷰 2박 재예약</b> <span class="sm">실속</span></td><td>68만대</td><td>약 30</td><td class="r"><b>약 98만</b></td><td class="r">+9.2</td></tr>
+      <tr><td>카야나 + 시내 실속형 상단(35만)</td><td>68만대</td><td>35</td><td class="r"><b>약 103만</b></td><td class="r">+14.2</td></tr>
+      <tr><td>카야나 + 코마네카 <span class="sm">업그레이드 · 환불불가</span></td><td>68만대</td><td>57.9</td><td class="r">약 126만</td><td class="r">+37.2</td></tr>
+      <tr><td>카야나 + 비스마 <span class="sm">업그레이드 · 12/14 무료취소</span></td><td>68만대</td><td>62.9</td><td class="r">약 131만</td><td class="r">+42.2</td></tr>
+      <tr><td>카야나 인티메이트(티켓) + 비스마</td><td>68.9</td><td>62.9</td><td class="r">131.8만</td><td class="r">+43.0</td></tr>
+      <tr><td>카야나(트립 86.0) + 비스마 <span class="sm">둘 다 무료취소</span></td><td>86.0</td><td>62.9</td><td class="r">148.9만</td><td class="r">+60.0</td></tr>
     </table>
-    <p class="note">단위 만 원(반올림). 기존안 실제 합계 888,460원 = 88.8만. 세금·봉사료 포함, 성인 2 + 만 5세 1. 카야나 ‘디럭스 특가 68만 원대’는 티켓닷컴 회원 화면 기준이며, 정확한 총액이 다르면 그 값으로 다시 계산하면 됩니다.</p>
+    <p class="note">단위 만 원(반올림). 기존안 실제 합계 888,460원 = 88.8만. 세금·봉사료 포함, 성인 2 + 만 5세 1. 카야나 ‘디럭스 특가 68만 원대’는 티켓닷컴 회원 화면 기준, 우붓 실속 28~35만은 12-04~05 시세 기준입니다. 결제 화면 총액과 다르면 그 값으로 다시 계산하면 됩니다.</p>
 
     <div class="card nxt" style="margin-top:12px">
-      <p><b>📊 차액은 어디서 생기나</b></p>
+      <p><b>📊 5박이 어디에 쓰이나 — 스미냑 3박 + 우붓 2박</b></p>
       <div class="split">
-        <div class="s"><span class="n">기존 5박</span><div class="t"><i class="base" style="width:59%"></i></div><span class="v" style="color:#6b736c">88.8만</span></div>
-        <div class="s"><span class="n">+ 스미냑 1박</span><div class="t"><i class="base" style="width:59%"></i><i class="up" style="width:13%"></i></div><span class="v">+19.5~20.4</span></div>
-        <div class="s"><span class="n">+ 우붓 재예약</span><div class="t"><i class="base" style="width:72%"></i><i class="up" style="width:12%"></i></div><span class="v">+17.5~22.5</span></div>
-        <div class="s"><span class="n">새 안 합계</span><div class="t"><i class="base" style="width:84%"></i></div><span class="v" style="color:#1f5f4a">126.7만</span></div>
-        <p class="cap">스미냑: 2박 48.5만 → 3박 68만 원대(1박 늘어 +19.5~20.4만) · 우붓: 3박 40.4만 → 2박 57.9~62.9만(1박 줄었는데 +17.5~22.5만)</p>
+        <div class="s"><span class="n">기존안</span><div class="t"><i class="p1" style="width:37.0%"></i><i class="p2" style="width:30.8%"></i></div><span class="v" style="color:#3e463f">88.8만</span></div>
+        <div class="s"><span class="n">실속</span><div class="t"><i class="p1" style="width:51.9%"></i><i class="p2" style="width:22.0%"></i></div><span class="v" style="color:#1f5f4a">96.8만</span></div>
+        <div class="s"><span class="n">업그레이드</span><div class="t"><i class="p1" style="width:51.9%"></i><i class="p2" style="width:44.2%"></i></div><span class="v" style="color:#a8412c">126만</span></div>
+        <p class="cap"><b style="color:#1f5f4a">▮ 스미냑 3박</b> 68만 + <b style="color:#c8573d">▮ 우붓 2박</b> 28.8만 / 57.9만 (기존안만 스미냑 48.5 + 우붓 40.4)</p>
       </div>
       <div class="delta" style="margin-top:10px">
-        <b>우붓이 하루 줄었는데 더 비싼 이유</b> — 기존 카자네 3박은 1박 13.5만 원짜리 연박 특가였습니다. 2박짜리 새 예약에는 그 요율이 적용되지 않아 1박 29만~31.5만 원으로 뛰어요. <b>차액의 절반은 우붓 쪽에서 생깁니다.</b>
+        <b>스미냑 3박은 +19.5만, 우붓을 실속으로 잡으면 −11.6만</b> — 스미냑에서 하루 더 쓰는 값을 우붓 2박(28.8만)에서 되돌려 받아, 총액은 <b>96.7만 원</b>으로 <b>8만 원만</b> 늘어납니다. 업그레이드를 고르면 우붓에서 되돌리는 몫이 없어 차액이 <b>37만~42만</b>으로 커집니다.
       </div>
     </div>
 
     <div class="sum">
-      <div class="r"><div class="n">최저가 새 안<em>카야나 디럭스 68만대 + 코마네카 57.9만(환불불가)</em></div><div class="v">약 126만<span>+37.2만</span></div></div>
-      <div class="r"><div class="n">균형안<em>카야나 인티메이트 68.9만(환불불가) + 비스마 62.9만(12/14 무료취소)</em></div><div class="v">131.7만<span>+42.9만</span></div></div>
-      <div class="r"><div class="n">안전안<em>카야나 트립 86.0만(12/11 무료) + 비스마 62.9만(12/14 무료)</em></div><div class="v">148.9만<span>+60.0만</span></div></div>
+      <div class="r"><div class="n">실속<em>카야나 68만대 + 우붓 28.8만(우붓 빌리지 호텔)</em></div><div class="v">96.8만<span>+8.0만</span></div></div>
+      <div class="r"><div class="n">실속+<em>카야나 68만대 + 우붓 30~35만(카자네 풀뷰 재예약·시내 4성)</em></div><div class="v">98~103만<span>+9~14만</span></div></div>
+      <div class="r"><div class="n">업그레이드<em>카야나 68만대 + 코마네카 57.9만(환불불가) / 비스마 62.9만(12/14 무료취소)</em></div><div class="v">126~131만<span>+37~42만</span></div></div>
     </div>
 
     <div class="decide">
       <span class="t">✅ 정리 — 이렇게 정하면 됩니다</span>
-      포테이토 헤드를 하루 더 쓰고 <b>7×4m 개인 풀</b>이 목적이면 카야나 3박이 맞습니다. 예산을 가장 아끼면 <b>디럭스 특가 + 코마네카 환불불가(약 126만)</b>, 취소 가능성을 남기려면 <b>비스마(12/14 무료)</b>를 붙이세요. 반대로 <b>차액 38만 원이 부담</b>이면 기존 88.8만(코트야드+카자네)이 여전히 가장 쌉니다.
+      포테이토 헤드를 하루 더 쓰고 <b>7×4m 개인 풀</b>이 목적이면 카야나 3박이 맞습니다. 우붓 2박을 <b>실속(28~30만)</b>으로 잡으면 총 <b>96~98만 원</b>이라 기존 88.8만에서 <b>+8~9만</b>만 늘어납니다. 온수 인피니티 풀과 3인 조식까지 원하면 <b>비스마 62.9만</b>을 붙여 <b>약 131만</b>이 되고, 그 차액 <b>약 34만 원</b>은 “우붓에서 아이가 물놀이를 제대로 하는 값”으로 보면 됩니다. 예산이 가장 중요하면 기존 88.8만(코트야드+카자네)이 여전히 가장 쌉니다.
     </div>
   </section>
 
@@ -1190,11 +1229,12 @@ svg.leaflet-image-layer.leaflet-interactive path {
     </div>
     <div class="maptabs">
       <button class="act" id="tab-sem" type="button">스미냑 · 카야나</button>
-      <button id="tab-ubu" type="button">우붓 · 후보 3곳</button>
+      <button id="tab-ubu" type="button">우붓 · 업그레이드 3곳</button>
     </div>
     <div id="map"></div>
     <p class="mapnote" id="mapnote">스미냑 — 더 카야나에서 데사 포테이토 헤드까지 도보 5~7분(약 0.5km), 까유 아야·스미냑 스퀘어까지 도보 16~17분(1.2km·그랩 5분).</p>
     <p class="mapnote"><b>숙소 핀</b> — 카 더 카야나 · 코 코트야드 · ① 비스마 · ② 코마네카 · ③ 카자네 / 포 데사 포테이토 헤드 · 까 까유 아야 · 해 해변</p>
+    <p class="mapnote">우붓 지도에는 업그레이드 3곳만 올렸습니다. 실속 후보(우붓 빌리지 호텔 등)도 같은 시내 도보권이라 위치 감은 이 지도와 비슷합니다.</p>
     <p class="mapnote">거리는 2026-12-06 구글 지도 도보 경로 조회값입니다. 지도·타일: OpenStreetMap.</p>
   </section>
 
@@ -1237,7 +1277,7 @@ svg.leaflet-image-layer.leaflet-interactive path {
       <ul class="tl">
         <li><span class="tm">09:00</span><div class="bd"><b>조식 · 마지막 물놀이</b><span>짐은 전날 밤에 미리 싸두기</span></div></li>
         <li><span class="tm">11:00</span><div class="bd"><b>체크아웃 → 우붓 이동</b><span>차 1시간 30분~2시간 · 정체 피해 오전 출발</span></div></li>
-        <li><span class="tm">15:00</span><div class="bd"><b>우붓 체크인</b><span>비스마 또는 코마네카 · 짐 풀고 시내 산책</span></div></li>
+        <li><span class="tm">15:00</span><div class="bd"><b>우붓 체크인</b><span>비스마·코마네카 또는 우붓 빌리지 호텔 · 짐 풀고 시내 산책</span></div></li>
         <li class="hl"><span class="tm">18:30</span><div class="bd"><b>우붓 왕궁 근처 저녁</b><span>전통춤 공연은 당일 표 확인</span></div></li>
       </ul>
     </div>
@@ -1245,7 +1285,7 @@ svg.leaflet-image-layer.leaflet-interactive path {
     <div class="card day">
       <div class="hd"><span class="dnum">12/29</span><h3>화 · 우붓 하루</h3><span class="dsub">온수풀 + 시내</span></div>
       <ul class="tl">
-        <li><span class="tm">08:00</span><div class="bd"><b>조식 · 인피니티 풀</b><span>비스마는 수온이 따뜻하다는 평이 많아요</span></div></li>
+        <li><span class="tm">08:00</span><div class="bd"><b>조식 · 수영장</b><span>비스마·코마네카면 인피니티 풀, 실속이면 조식 뒤 시내 산책</span></div></li>
         <li class="hl"><span class="tm">10:00</span><div class="bd"><b>몽키 포레스트</b><span>이른 시간이 덜 붐빔 · 아이와 천천히</span></div></li>
         <li><span class="tm">14:00</span><div class="bd"><b>우붓 시내 · 카페 · 마사지</b><span>낮잠 뒤 가볍게</span></div></li>
         <li><span class="tm">19:00</span><div class="bd"><b>숙소 저녁 · 짐 정리</b><span>다음 날 콘래드 이동</span></div></li>
@@ -1272,6 +1312,7 @@ svg.leaflet-image-layer.leaflet-interactive path {
         <tr><td><b>비스마 에이트</b></td><td>3인 조식 · 무료취소</td><td class="r"><b>12/14 23:59</b></td></tr>
         <tr><td><b>코마네카</b> 무료 요율</td><td>12/14까지 무료 (87.3만)</td><td class="r"><b>12/14</b></td></tr>
         <tr><td><b>카자네 무아</b> (기존 3박)</td><td>무료취소 · 유지/취소 결정</td><td class="r"><b>12/26 00:59</b></td></tr>
+        <tr><td><b>우붓 빌리지 호텔</b> (실속)</td><td>2박 28만대 · 공용 풀(비온수)</td><td class="r">12/28~30 재고</td></tr>
         <tr><td><b>카야나</b> 티켓닷컴 특가</td><td>환불불가 · 잔여 1실</td><td class="r">재고 소진 시</td></tr>
       </table>
 
@@ -1280,7 +1321,8 @@ svg.leaflet-image-layer.leaflet-interactive path {
         <ul>
           <li><b>티켓닷컴 68만 원대</b> — 회원 로그인·프로모션 가격입니다. 결제 직전 화면의 <b>세금 포함 총액</b>과 <b>조식 2인/3인</b>을 확인하세요.</li>
           <li><b>환불불가</b> — 카야나 티켓 요율은 취소·변경이 안 됩니다. 가족 확인이 끝난 뒤 결제하세요.</li>
-          <li><b>카자네 취소 리스크</b> — 3박을 취소해도 12/28~30 2박이 같은 단가로 다시 열린다는 보장이 없습니다.</li>
+          <li><b>카자네 취소 리스크</b> — 3박을 취소해도 12/28~30 2박이 같은 단가로 다시 열린다는 보장이 없습니다. 2박이 열리지 않으면 실속은 우붓 빌리지 호텔 등 시내 숙소로 잡습니다.</li>
+          <li><b>실속 우붓</b> — 시내 실속형은 대부분 <b>공용 풀(비온수)</b>이고 조식이 2인일 수 있습니다. 3인 조식·수온을 확인하고 총액으로 견주세요.</li>
           <li><b>침대</b> — 카야나는 퀸 1개, 엑스트라베드는 유료. 셋이 자기 좁으면 미리 요청하세요.</li>
           <li><b>12/24 공항 1박</b> — 두 안 공통이라 이 비교에서 뺐습니다. 별도로 유지·변경합니다.</li>
         </ul>
@@ -1289,8 +1331,8 @@ svg.leaflet-image-layer.leaflet-interactive path {
   </details>
 
   <footer>
-    카야나 3박 + 우붓 2박 비교 · 2026-12-06 15:35 KST 조회 기준 · 성인 2 + 만 5세 자녀 1 · 세금·봉사료 포함 원화<br>
-    금액: 티켓닷컴·트립닷컴 조회가, 시간·거리: 구글 지도, 워크인 규칙: 데사 포테이토 헤드 공지 기준. 현장에서 달라질 수 있습니다.<br>
+    카야나 3박 + 우붓 2박 비교 · 금액 조회 2026-12-06 15:35 KST · 구성 정리 16:55 KST · 성인 2 + 만 5세 자녀 1 · 세금·봉사료 포함 원화<br>
+    금액: 티켓닷컴·트립닷컴 조회가, 우붓 실속형 시세는 12-04~05 조회 기준 · 시간·거리: 구글 지도, 워크인 규칙: 데사 포테이토 헤드 공지 기준. 현장에서 달라질 수 있습니다.<br>
     객실 사진은 예약 사이트 제공 이미지입니다.
   </footer>
 </div>
