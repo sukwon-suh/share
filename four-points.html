@@ -921,6 +921,12 @@ svg.leaflet-image-layer.leaflet-interactive path {
   @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 <style>
+  /* 데스크톱: 히어로 텍스트를 본문 폭에 맞춤 */
+  @media (min-width:820px){
+    .hero .txt{max-width:792px;margin:0 auto;padding:26px 16px 0}
+    .hero img{max-height:440px}
+  }
+
   /* 셔틀·그랩 범례 */
   .rl{display:inline-block;width:18px;vertical-align:middle;margin-right:6px}
   .rl .sh{display:block;border-top:3px dashed #1f5f4a}
@@ -1214,13 +1220,15 @@ L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
 }).addTo(map);
 
 const H = [HOTEL.lat, HOTEL.lng];
-const BEACH = [PLACES[1].lat, PLACES[1].lng];
-const SQUARE = [PLACES[2].lat, PLACES[2].lng];
-const PH = [PLACES[0].lat, PLACES[0].lng];
 
-L.polyline([H, J, [-8.6790,115.1540], [-8.6814,115.1521], BEACH], {color:"#1f5f4a", weight:3, dashArray:"7,6", opacity:.85}).addTo(map);
-L.polyline([H, J, [-8.6792,115.1562], [-8.6816,115.1566], SQUARE], {color:"#1f5f4a", weight:3, dashArray:"7,6", opacity:.85}).addTo(map);
-L.polyline([H, J, [-8.6791,115.1538], PH], {color:"#c8573d", weight:3, dashArray:"2,5", opacity:.9}).addTo(map);
+// 실제 도로 형상(OSRM 경로)을 단순화한 좌표
+const R_BEACH = [[-8.67494,115.15286],[-8.67468,115.15385],[-8.67458,115.15546],[-8.67418,115.1569],[-8.6764,115.1567],[-8.6771,115.15411],[-8.67875,115.15358],[-8.68016,115.15357],[-8.68066,115.15281],[-8.68219,115.15277],[-8.68241,115.1517],[-8.6822,115.15161],[-8.6823579,115.150964]];
+const R_SQUARE = [[-8.67494,115.15286],[-8.67468,115.15385],[-8.67458,115.15546],[-8.67418,115.1569],[-8.6764,115.1567],[-8.67718,115.15406],[-8.67875,115.15358],[-8.68016,115.15357],[-8.68064,115.15282],[-8.68147,115.15272],[-8.68219,115.15277],[-8.68234,115.15297],[-8.6824,115.15503],[-8.68278,115.15747],[-8.68341,115.15737],[-8.68343,115.15704],[-8.6835334,115.1570486]];
+const R_GRAB = [[-8.67494,115.15286],[-8.67468,115.15385],[-8.67458,115.15546],[-8.67418,115.1569],[-8.67635,115.15673],[-8.6771,115.15411],[-8.67895,115.15355],[-8.67922,115.15144],[-8.67882,115.15134],[-8.67875,115.1506],[-8.6794353,115.1499342]];
+
+L.polyline(R_BEACH, {color:"#1f5f4a", weight:3, dashArray:"7,6", opacity:.85}).addTo(map);
+L.polyline(R_SQUARE, {color:"#1f5f4a", weight:3, dashArray:"7,6", opacity:.7}).addTo(map);
+L.polyline(R_GRAB, {color:"#c8573d", weight:3, dashArray:"2,5", opacity:.9}).addTo(map);
 
 gPlaces.addTo(map);
 const bounds = L.latLngBounds([[HOTEL.lat, HOTEL.lng], [SQUARE[0], SQUARE[1]], [BEACH[0], BEACH[1]], [PH[0], PH[1]]]);
