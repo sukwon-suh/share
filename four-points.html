@@ -1079,7 +1079,7 @@ svg.leaflet-image-layer.leaflet-interactive path {
 
   <section>
     <h2><span class="bar"></span>이동 — 무료 셔틀과 그랩</h2>
-    <p class="sec-sub">호텔이 골목 안쪽이라, 나가는 길이 이 숙소의 유일한 약점입니다. 셔틀이 그걸 메웁니다.</p>
+    <p class="sec-sub">호텔이 골목 안쪽이라, 나가는 길이 이 숙소의 유일한 약점입니다. 낮에는 무료 셔틀, 그 밖에는 그랩으로 메웁니다.</p>
 
     <div class="card" style="padding:14px 14px 10px">
       <div class="maphead">
@@ -1092,20 +1092,26 @@ svg.leaflet-image-layer.leaflet-interactive path {
         </div>
       </div>
       <div id="map"></div>
-      <p class="mapnote" id="mapnote">숙소에서 쁘띠탕겟 비치까지 1.7km · 차 7분, 스미냑 스퀘어까지 2.3km · 차 8분. 두 곳 모두 호텔 무료 셔틀이 다닙니다.</p>
+      <p class="mapnote" id="mapnote">숙소에서 쁘띠탕겟 비치까지 1.7km · 차 7분, 스미냑 스퀘어까지 2.3km · 차 8분. 두 곳 모두 호텔 무료 셔틀이 다닙니다(09:00~18:00 · 하루 3회).</p>
       <p class="mapnote">지도 위 선은 실제 도로를 단순화해 그린 안내선입니다. 정확한 경로는 지도를 눌러 확인하세요.</p>
     </div>
 
     <table class="rt">
       <tr><th>목적지</th><th>거리</th><th>도보</th><th>차</th><th>무료 셔틀</th></tr>
       <tr><td><b>큰길 Jl. Petitenget</b><span class="sm"><br>브런치 카페·레스토랑·샵</span></td><td>0.5km</td><td>7~8분</td><td>2분</td><td>—</td></tr>
-      <tr><td><b>쁘띠탕겟 비치</b><span class="sm"><br>포테이토 헤드 옆 해변</span></td><td>1.7km</td><td>24분</td><td>7분</td><td class="n">매일</td></tr>
+      <tr><td><b>쁘띠탕겟 비치</b><span class="sm"><br>포테이토 헤드 옆 해변</span></td><td>1.7km</td><td>24분</td><td>7분</td><td class="n">09~18시 · 3회</td></tr>
       <tr><td><b>포테이토 헤드</b><span class="sm"><br>비치 클럽</span></td><td>1.6km</td><td>22분</td><td>7분</td><td>비치 하차 후 도보 4~5분</td></tr>
-      <tr><td><b>스미냑 스퀘어</b><span class="sm"><br>쇼핑몰·먹자골목</span></td><td>2.3km</td><td>31분</td><td>8분</td><td class="n">매일</td></tr>
+      <tr><td><b>스미냑 스퀘어</b><span class="sm"><br>쇼핑몰·먹자골목</span></td><td>2.3km</td><td>31분</td><td>8분</td><td class="n">09~18시 · 3회</td></tr>
     </table>
 
     <div class="card nxt" style="margin-top:12px">
-      <p><b>🚐 무료 셔틀 — 매일 두 곳</b></p>
+      <p><b>🚐 무료 셔틀 — 09:00~18:00 · 하루 3회</b></p>
+      <table class="cost">
+        <tr><th>운행</th><th class="r">내용</th></tr>
+        <tr><td>시간</td><td class="r">09:00 ~ 18:00</td></tr>
+        <tr><td>횟수</td><td class="r">하루 3회 · 대략 3~4시간 간격</td></tr>
+        <tr><td>복귀 편</td><td class="r">정기 운행 없음</td></tr>
+      </table>
       <table class="cost">
         <tr><th>노선</th><th>정차 지점</th><th class="r">소요</th></tr>
         <tr><td><b>스미냑 스퀘어</b></td><td>쇼핑몰·먹자골목 중심</td><td class="r">차 8분</td></tr>
@@ -1113,18 +1119,20 @@ svg.leaflet-image-layer.leaflet-interactive path {
       </table>
       <div class="flags">
         <span class="flag f-green">투숙객 무료</span>
-        <span class="flag f-amber">낮 시간대 정해진 시각 · 하루 여러 회</span>
-        <span class="flag f-gray">프런트에서 자리 예약</span>
+        <span class="flag f-amber">09:00~18:00 · 하루 3회</span>
+        <span class="flag f-gray">프런트에서 시간표 확인·사전 예약</span>
+        <span class="flag f-amber">복귀 편 없음 — 돌아올 땐 그랩</span>
         <span class="flag f-gray">공항 이동은 별도</span>
       </div>
       <div class="delta">
-        <b>'수시로 부르는 셔틀'은 아닙니다.</b> 낮 시간대에 정해진 시각에 출발하고, 프런트에서 자리를 미리 잡아 두는 방식이에요. 투숙객 후기에는 하루 세 번 운행·시각이 조금씩 달라진다는 이야기가 있고, <b>돌아오는 편은 그날 이용객에 따라 달라질 수 있습니다</b>. 그래서 <b>갈 때는 셔틀, 돌아올 때는 그랩</b>이 가장 확실합니다.
+        <b>낮에만, 하루 세 번입니다.</b> 09:00~18:00 사이 정해진 시각에 출발하고(대략 3~4시간 간격), 정확한 시각표는 공개되어 있지 않아 <b>체크인 때 프런트에서 시간표를 받아 미리 자리를 예약</b>해야 합니다. 저녁·야간 운행은 없어요.
+        그리고 이 셔틀은 <b>원칙적으로 편도(드랍) 중심</b>입니다. 다음 편이 마침 그 지점으로 갈 때만 빈자리에 태워 주는 구조라 <b>정기 복귀 셔틀은 없습니다</b>. 그래서 <b>갈 때는 셔틀, 돌아올 때·저녁 이동은 그랩(5~7분, 2,000~3,000원대)</b>이 가장 확실합니다.
       </div>
     </div>
 
     <div class="card nxt" style="margin-top:10px">
       <p><b>🚕 그랩 — 골목 밖은 이게 편합니다</b></p>
-      <p style="margin-top:6px">1.6~2.3km 거리면 <b>5~8분 · 약 2,000원대</b>(앱 최소 요금)입니다. 아이와 함께면 셔틀 시간을 기다리는 것보다 그랩이 빠를 때가 많아요. 밤에 골목을 걸어 들어올 때도 그랩을 쓰시는 쪽이 낫습니다.</p>
+      <p style="margin-top:6px">1.6~2.3km 거리면 <b>5~7분 · 2,000~3,000원대</b>입니다. 셔틀 복귀 편이 없으니 돌아올 때는 이게 기본이고, 아이와 함께면 셔틀 시간을 기다리는 것보다 그랩이 빠를 때가 많아요. 밤에 골목을 걸어 들어올 때도 그랩을 쓰시는 쪽이 낫습니다.</p>
     </div>
   </section>
 
@@ -1146,17 +1154,17 @@ svg.leaflet-image-layer.leaflet-interactive path {
       <ul class="tl">
         <li><span class="tm">09:30</span><div class="bd"><b>조식 (3인 무료)</b><span>느긋하게, 서두를 이유 없음</span></div></li>
         <li><span class="tm">10:30</span><div class="bd"><b>수영장</b><span>오전이 가장 한적</span></div></li>
-        <li><span class="tm">12:30</span><div class="bd"><b>무료 셔틀 → 스미냑 스퀘어</b><span>점심·쇼핑·먹자골목 (차 8분)</span></div></li>
+        <li><span class="tm">12:30</span><div class="bd"><b>무료 셔틀 → 스미냑 스퀘어</b><span>점심·쇼핑·먹자골목 (차 8분) · 돌아올 땐 그랩</span></div></li>
         <li class="hl"><span class="tm">16:30</span><div class="bd"><b>그랩 → 포테이토 헤드</b><span>노을 · 16:00~18:30은 1인 약 1.4만 원 커버차지(음료 1잔 교환)</span></div></li>
         <li><span class="tm">19:30</span><div class="bd"><b>저녁</b><span>Jl. Petitenget 일대 또는 호텔 루프탑 바</span></div></li>
       </ul>
     </div>
 
     <div class="card day">
-      <div class="hd"><span class="dnum">12/26 토</span><h3>비치 산책 + 숙소에서 하루</h3><span class="dsub">셔틀 + 도보</span></div>
+      <div class="hd"><span class="dnum">12/26 토</span><h3>비치 산책 + 숙소에서 하루</h3><span class="dsub">셔틀 + 그랩</span></div>
       <ul class="tl">
         <li><span class="tm">09:30</span><div class="bd"><b>조식</b><span>—</span></div></li>
-        <li><span class="tm">10:30</span><div class="bd"><b>무료 셔틀 → 쁘띠탕겟 비치</b><span>해변 산책 (차 7분)</span></div></li>
+        <li><span class="tm">10:30</span><div class="bd"><b>무료 셔틀 → 쁘띠탕겟 비치</b><span>해변 산책 (차 7분) · 돌아올 땐 그랩</span></div></li>
         <li><span class="tm">12:30</span><div class="bd"><b>점심</b><span>큰길 쪽 카페·레스토랑</span></div></li>
         <li><span class="tm">14:00</span><div class="bd"><b>수영장 · 스파</b><span>숙소에서 쉬는 오후</span></div></li>
         <li class="hl"><span class="tm">17:30</span><div class="bd"><b>루프탑 바에서 노을</b><span>아이 잠들기 전 짧게</span></div></li>
@@ -1178,7 +1186,7 @@ svg.leaflet-image-layer.leaflet-interactive path {
     <div class="inner">
       <p class="note"><b>요금</b> — 2026-12-08 조회 기준입니다. 기업할인가 3박 약 45만 원·2박 약 30만 원, 같은 날 트립닷컴 일반가 3박 64.3만 원, 공항 1박(페어필드 사우스 꾸따) 6.5만 원, 코트야드 2박 484,900원(12/11까지 무료취소), 카자네 무아 3박 403,560원. 성인 2 + 만 5세 1, 세금·봉사료 포함 원화 환산 값이고, 요금은 조회 시점에 따라 달라집니다.</p>
       <p class="note"><b>거리·시간</b> — 2026-12-08 지도 경로 조회 값입니다. 도보 시간은 인도 사정과 횡단보도에 따라 달라지고, 차량 시간은 교통 상황에 따라 달라집니다.</p>
-      <p class="note"><b>무료 셔틀</b> — 호텔 공식 안내의 '매일 스미냑 스퀘어·쁘띠탕겟 비치 셔틀'을 근거로 했습니다. 정확한 출발 시각표는 공개되어 있지 않아 <b>체크인 때 프런트에서 시간과 예약 방법을 확인</b>하셔야 합니다. 투숙객 후기에는 하루 3회·시각이 일정치 않다는 언급이 있습니다.</p>
+      <p class="note"><b>무료 셔틀</b> — 호텔 셔틀 안내로 확인한 내용입니다. 운행은 <b>09:00~18:00</b>, <b>하루 3회</b> 정해진 시각 출발(대략 3~4시간 간격)이고, 정확한 시각표는 공개되어 있지 않아 <b>체크인 때 프런트에서 시간표를 받고 미리 예약</b>해야 합니다. 저녁·야간 운행은 없으며, <b>복귀는 정기 편이 아니라 다음 편이 그 지점으로 갈 때만 탑승</b>할 수 있어 돌아올 때는 그랩을 권합니다.</p>
       <p class="note"><b>사진</b> — 예약 사이트의 호텔 공식 사진이며, 위치정보(EXIF)는 제거했습니다.</p>
       <p class="note"><b>확인할 것</b> — 취소 조건, 조식 3인 적용, 스위트 업그레이드 재고, 공항 이동(호텔 픽업은 별도·문의 또는 그랩).</p>
       <p class="note"><b>정리 순서</b> — ① 컨펌 ② 기업할인가로 12/24~27 3박 예약 ③ 12/24 공항 1박(페어필드)은 예약하지 않음 ④ 코트야드 12/25~27(48.5만 원)은 12/11까지 무료취소로 정리.</p>
