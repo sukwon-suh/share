@@ -1193,8 +1193,6 @@ const PLACES = [
   {n:"스미냑 스퀘어",lat:-8.6835334,lng:115.1570486,cat:"shop",short:"쇼",walk:"무료 셔틀 · 차 8분",key:1,r:"4.2",note:"쇼핑몰·먹자골목 중심 · 무료 셔틀 정차 · 도보 31분"},
   {n:"큰길 Jl. Petitenget",lat:-8.6752,lng:115.1566,cat:"cafe",short:"길",walk:"도보 7~8분",key:1,note:"호텔 골목에서 0.5km · 브런치 카페·레스토랑·샵이 이어집니다"}
 ];
-const J = [-8.67470,115.15690];
-
 const COLORS = {stay:"#1b1f1c", food:"#c8573d", cafe:"#a9822a", shop:"#6f51a0", sight:"#2f6f9e"};
 
 function addPin(p, group){
@@ -1231,7 +1229,7 @@ L.polyline(R_SQUARE, {color:"#1f5f4a", weight:3, dashArray:"7,6", opacity:.7}).a
 L.polyline(R_GRAB, {color:"#c8573d", weight:3, dashArray:"2,5", opacity:.9}).addTo(map);
 
 gPlaces.addTo(map);
-const bounds = L.latLngBounds([[HOTEL.lat, HOTEL.lng], [SQUARE[0], SQUARE[1]], [BEACH[0], BEACH[1]], [PH[0], PH[1]]]);
+const bounds = L.latLngBounds([[HOTEL.lat, HOTEL.lng], ...PLACES.map(p => [p.lat, p.lng])]);
 map.fitBounds(bounds, {padding:[42,42], maxZoom:15});
 </script>
 </body>
