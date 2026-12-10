@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>발리 가족여행 2026 — 확정 일정 + 우붓 마지막 선택</title>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
 <style>
   :root{
     --sand:#faf6ef; --card:#fff; --ink:#1d231f; --muted:#6b736c; --line:#e8e0d3;
@@ -89,6 +90,18 @@
   .maplinks{margin:10px 0 0;padding-left:19px;font-size:13px}
   .maplinks li{margin:5px 0}
   .maplinks a{color:var(--green);font-weight:700;text-decoration:underline}
+  #ubudmap{height:420px;border-radius:14px;z-index:1}
+  .leaflet-container img{max-width:none !important;max-height:none !important}
+  .leaflet-popup-content{font-size:13px;line-height:1.55;margin:10px 12px}
+  .leaflet-popup-content b{font-size:14px}
+  .leaflet-popup-content a{color:#1f5f4a;font-weight:700}
+  .mk{width:26px;height:26px;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:800;font-size:13px;border:2px solid #fff;box-shadow:0 1px 5px rgba(0,0,0,.4)}
+  .mk-hotel{background:#1f5f4a}
+  .mk-land{background:#a9822a}
+  .mk-shop{background:#2f6f9e}
+  .legend{display:flex;flex-wrap:wrap;gap:12px;font-size:12.5px;color:#414a43;margin-top:10px}
+  .legend span{display:inline-flex;align-items:center;gap:5px}
+  .legend i{width:12px;height:12px;border-radius:50%;display:inline-block;flex:none}
 </style>
 </head>
 <body>
@@ -316,9 +329,14 @@
 
   <section>
     <h2><span class="bar"></span>우붓 호텔 위치 지도</h2>
-    <p class="sec-sub">대부분 몽키포레스트 로드·하노만·비스마 일대에 모여 있습니다. 지도를 눌러 확대하거나, 아래 링크로 각 호텔 위치를 확인하세요.</p>
+    <p class="sec-sub">핀을 눌러보세요. 초록 숫자는 숙소 후보, 금색 별은 명소, 파랑 M은 마트입니다. 드래그·확대할 수 있습니다.</p>
     <div class="card" style="padding:0;overflow:hidden">
-      <iframe src="https://maps.google.com/maps?q=Sacred%20Monkey%20Forest%20Sanctuary%2C%20Ubud%2C%20Bali&amp;z=14&amp;ie=UTF8&amp;iwloc=&amp;output=embed" style="width:100%;height:320px;border:0;display:block" loading="lazy" title="우붓 지도"></iframe>
+      <div id="ubudmap"></div>
+    </div>
+    <div class="legend">
+      <span><i style="background:#1f5f4a"></i>숙소 후보 (숫자 = 페이지 후보 순서)</span>
+      <span><i style="background:#a9822a"></i>명소</span>
+      <span><i style="background:#2f6f9e"></i>마트·상점</span>
     </div>
     <ul class="maplinks">
       <li><b>알라야</b> — Jl. Hanoman · <a href="https://www.google.com/maps/search/?api=1&amp;query=Alaya+Resort+Ubud">지도에서 보기</a></li>
@@ -358,5 +376,36 @@
   </div>
 </div>
 
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script>
+(function(){
+  var map = L.map('ubudmap').fitBounds([[-8.5266,115.2526],[-8.5,115.2779]], {padding:[24,24]});
+  L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {maxZoom:19, attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'}).addTo(map);
+  function icon(cls, label){
+    return L.divIcon({className:'', html:'<div class="mk '+cls+'">'+label+'</div>', iconSize:[26,26], iconAnchor:[13,13], popupAnchor:[0,-14]});
+  }
+  var places = [
+    {c:'mk-hotel', l:'1', n:'알라야 리조트 우붓', la:-8.51732, lo:115.26374, i:'72.0만 · 디럭스룸 · 조식 포함 · 환불 불가'},
+    {c:'mk-hotel', l:'2', n:'코마네카 앳 몽키 포리스트', la:-8.51255, lo:115.26102, i:'82.5만 · 리버 스위트 · 조식 별도(약 12만) · 환불 불가'},
+    {c:'mk-hotel', l:'3', n:'비스마 에이트', la:-8.51153, lo:115.25802, i:'125.7만 · 가든 스위트 54㎡ · 조식 포함 · 12/12까지 무료취소'},
+    {c:'mk-hotel', l:'4', n:'카자네 무아 (지금 예약)', la:-8.51257, lo:115.26081, i:'40.4만 · 디럭스 풀뷰 · 12/26까지 무료취소'},
+    {c:'mk-hotel', l:'5', n:'코마네카 앳 라사 사양', la:-8.51328, lo:115.26032, i:'59.5만 · 디럭스룸 65㎡ · 환불 불가 · 조식 표기 상충'},
+    {c:'mk-hotel', l:'6', n:'우붓 빌리지 호텔', la:-8.51224, lo:115.260939, i:'41.9만 · 프리미어 디럭스 · 키즈풀 · 조식 포함 · 환불 불가'},
+    {c:'mk-hotel', l:'7', n:'마야 우붓 리조트 & 스파', la:-8.51203, lo:115.27785, i:'146.4만 · 헤븐리 풀빌라(버틀러) · 키즈풀+키즈클럽 · 환불 불가'},
+    {c:'mk-hotel', l:'8', n:'우붓 빌리지 리조트 & 스파', la:-8.526602, lo:115.261554, i:'92.5만 · 가든 풀빌라 284㎡ · 키즈 구역 · 조식 포함 · 환불 불가'},
+    {c:'mk-hotel', l:'9', n:'코마네카 앳 비스마', la:-8.51251, lo:115.25733, i:'164.5만 · 스위트 · 2인 조식 포함 · 환불 불가 · 예산 초과'},
+    {c:'mk-land', l:'✦', n:'우붓 왕궁', la:-8.50667, lo:115.26265, i:'왕궁·전통춤 공연'},
+    {c:'mk-land', l:'✦', n:'우붓 아트마켓', la:-8.50709, lo:115.26256, i:'기념품·직물 시장'},
+    {c:'mk-land', l:'✦', n:'사라스와티 사원', la:-8.50605, lo:115.26077, i:'연꽃 연못 사원'},
+    {c:'mk-land', l:'✦', n:'몽키 포레스트', la:-8.51845, lo:115.2589, i:'원숭이 보호구역·사원'},
+    {c:'mk-shop', l:'M', n:'빈탕 슈퍼마켓', la:-8.49999, lo:115.25264, i:'대형 마트 · 생필품·간식'},
+    {c:'mk-shop', l:'M', n:'페피토 마켓 안동', la:-8.504157, lo:115.271531, i:'슈퍼마켓 · 07:00–23:00'}
+  ];
+  places.forEach(function(p){
+    var m = L.marker([p.la, p.lo], {icon: icon(p.c, p.l)}).addTo(map);
+    m.bindPopup('<b>'+p.n+'</b><br>'+p.i+'<br><a href="https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(p.n+' Ubud')+'" target="_blank" rel="noopener">구글 지도에서 보기</a>');
+  });
+})();
+</script>
 </body>
 </html>
