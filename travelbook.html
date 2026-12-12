@@ -675,8 +675,8 @@ window.addEventListener('resize', () => { if (mapO) mapO.invalidateSize(); if (m
   var SPOTS=[
     ["스미냑 스퀘어",-8.6839,115.1570],["글로 살롱",-8.6865,115.1605],
     ["Smart Salon",-8.6848,115.1582],["Carla House (흥정 땋기)",-8.6825,115.1558],
-    ["Warung Nia (저녁 1순위)",-8.6833,115.1565],["Biasa",-8.6818,115.1548],
-    ["Magali Pascal",-8.6812,115.1542],["스미냑 빌리지",-8.6805,115.1535],
+    ["★ Warung Nia (필수·저녁 1순위)",-8.6833,115.1565],["Biasa",-8.6818,115.1548],
+    ["★ Magali Pascal (필수)",-8.6812,115.1542],["★ 스미냑 빌리지 (필수)",-8.6805,115.1535],
     ["Drifter Surf Shop",-8.6798,115.1528],["빈땅 마켓",-8.6900,115.1640],
     ["Mama San",-8.6750,115.1700],["La Lucciola",-8.6820,115.1490],
     ["Merah Putih",-8.6790,115.1520]
@@ -687,7 +687,7 @@ window.addEventListener('resize', () => { if (mapO) mapO.invalidateSize(); if (m
       orig(id);
       if(id==='d1225' && window.mapD){
         SPOTS.forEach(function(s){
-          L.circleMarker([s[1],s[2]],{radius:6,color:'#b3541e',weight:2,fillColor:'#f2a65a',fillOpacity:.9})
+          L.circleMarker([s[1],s[2]],{radius:(s[0].indexOf('★')===0?9:6),color:(s[0].indexOf('★')===0?'#c2185b':'#b3541e'),weight:2,fillColor:'#f2a65a',fillOpacity:.9})
            .addTo(mapD).bindTooltip(s[0],{permanent:false,direction:'top'});
         });
       }
