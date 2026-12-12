@@ -59,6 +59,7 @@ button{font:inherit;color:inherit}
 .sechead{display:flex;align-items:baseline;gap:9px;margin:26px 0 12px}
 .sechead h2{margin:0;font-size:16.5px;letter-spacing:-.01em}
 .sechead .n{font-size:11px;color:var(--muted);font-weight:600}
+@media (max-width:620px){.sechead{flex-direction:column;align-items:flex-start;gap:1px}.sechead .n{font-size:10.5px}}
 
 /* route ribbon */
 .ribbon{display:flex;align-items:stretch;gap:0;overflow-x:auto;padding:2px 2px 12px;scrollbar-width:none}
@@ -570,7 +571,7 @@ function paintOverview(){
   if (mapO){ mapO.invalidateSize(); return; }
   mapO = L.map('map-overview', {scrollWheelZoom:false, zoomControl:true}).setView([-8.68,115.19], 11);
   L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {maxZoom:19, attribution:'© OpenStreetMap'}).addTo(mapO);
-  const order = ['airport','fairfield','montigo','tanahlot','kajane','tegenungan','conrad','bali_collection','nusa_dua_beach','ubud_palace','monkey_forest','tegallalang','potato_head','kudeta'];
+  const order = ['airport','fairfield','montigo','tanahlot','kajane','tegenungan','conrad','bali_collection','nusa_dua_beach','ubud_palace','tegallalang','potato_head'];
   const lodgeNo = {fairfield:'1', montigo:'2', kajane:'3', conrad:'4'};
   const line = [];
   ['airport','fairfield','montigo','tanahlot','kajane','tegenungan','conrad','airport'].forEach(k=>{
@@ -624,7 +625,6 @@ function openBlock(di, i){
     <div class="sheet-body">
       <div class="kicker"><span class="type" style="background:${c}">${D.typeKo[b.type] || b.type}</span><span class="time">${day.label} ${b.t}–${b.e}</span></div>
       <h3>${b.title}</h3>
-      ${p ? `<div class="place">${p.name}${p.sub ? ' · ' + p.sub : ''}</div>` : ''}
       ${desc ? `<p class="desc">${desc}</p>` : ''}
       ${rows.join('')}
       ${tip ? `<div class="tip"><b>자녀와 함께</b>${tip}</div>` : ''}
