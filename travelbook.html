@@ -215,9 +215,9 @@ body.day-mode .hero{display:none}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 
 .blk{position:relative;overflow:hidden;isolation:isolate}
-.blk::before{content:"";position:absolute;inset:-6px;background-image:var(--bg,none);background-size:cover;background-position:center;opacity:.20;filter:blur(1.5px) saturate(1.1);z-index:-2}
-.blk::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(255,255,255,.82),rgba(255,255,255,.55) 55%,rgba(255,255,255,.25));z-index:-1}
-.blk .bt,.blk .bn,.blk .bs{text-shadow:0 1px 0 rgba(255,255,255,.7)}
+.blk::before{content:"";position:absolute;inset:-6px;background-image:var(--bg,none);background-size:cover;background-position:center;opacity:.32;filter:blur(1px) saturate(1.15);z-index:-2}
+.blk::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(255,255,255,.80),rgba(255,255,255,.52) 55%,rgba(255,255,255,.18));z-index:-1}
+.blk .bt,.blk .bn,.blk .bs{text-shadow:0 1px 0 rgba(255,255,255,.75)}
 </style>
 </head>
 <body>
@@ -669,17 +669,5 @@ const startTab = $$('.tab').some(t => t.dataset.tab === hash) ? hash : 'overview
 show(startTab);
 window.addEventListener('resize', () => { if (mapO) mapO.invalidateSize(); if (mapD) mapD.invalidateSize(); });
 </script>
-
-<script>
-(function(){
-  var U=function(id){return "url(https://images.unsplash.com/photo-"+id+"?auto=format&fit=crop&w=640&q=60)"};
-  var M={"✈️":U("1436491865332-7a61a109cc05"),"🏨":U("1566073771259-6a8506099945"),"🏖":U("1507525428034-b723cf961d3e"),"🍽":U("1504674900247-0877df9cc836"),"🍳":U("1533089860892-a7c6f0a88666"),"💆":U("1544161515-4ab6ce6db874"),"🛍":U("1441986300917-64674bd600d8"),"🚗":U("1449965408869-eaa3f722e40d"),"🏊":U("1571896349842-33c89424de2d"),"🐒":U("1540573133985-87b6da6d54a9"),"🎭":U("1514525253161-7a46d19cd819"),"🤿":U("1544551763-46a013bb70d5"),"🌅":U("1495616811223-4d98c6e9c869"),"🛕":U("1537996194471-e657df975ab4"),"🧒":U("1503454537195-1dcabb73ffb9"),"🌴":U("1537996194471-e657df975ab4")};
-  document.querySelectorAll('.blk').forEach(function(b){
-    var t=b.querySelector('.bt'); if(!t) return;
-    var e=t.textContent.trim().split(' ')[0];
-    if(M[e]) b.style.setProperty('--bg', M[e]);
-  });
-})();
-</script>
-</body>
+<script>(function(){var P={"icn": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/0b/%EC%9D%B8%EC%B2%9C%EA%B3%B5%ED%95%ADT2_%EC%B2%B4%ED%81%AC%EC%9D%B8E_2024_01.jpg/960px-%EC%9D%B8%EC%B2%9C%EA%B3%B5%ED%95%ADT2_%EC%B2%B4%ED%81%AC%EC%9D%B8E_2024_01.jpg", "airport": "https://upload.wikimedia.org/wikipedia/en/thumb/8/8e/Exterior_of_Ngurah_Rai_International_Airport_in_2014.jpg/1280px-Exterior_of_Ngurah_Rai_International_Airport_in_2014.jpg", "fairfield": "https://www.cfmedia.vfmleonardo.com/imageRepo/7/0/154/941/353/fi-dpssk-fi-dpssk-exterior-18641_Classic-Hor_O.jpg", "montigo": "https://static.thehoneycombers.com/wp-content/uploads/sites/2/2017/03/Montigo-Resort-Seminyak-Tiigo-Pool-with-stripe-towels.jpg", "kudeta": "https://static.thehoneycombers.com/wp-content/uploads/sites/4/2018/01/KuDeTa024.jpg", "terra_spa": "https://assets.cdn.filesafe.space/ft9fJmflKZ1PdGa4APr5/media/692d4a9eaaad91609c090340.webp", "kilo": "https://i0.wp.com/kilo-collective.com/wp-content/uploads/2023/10/Carpaccio3.jpg?w=800&ssl=1", "glo_salon": "https://www.glospabali.com/wp-content/uploads/2024/02/bali-hair-salon.jpg", "potato_head": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4e/Desa_Potato_Head_Suites.jpg/960px-Desa_Potato_Head_Suites.jpg", "petitenget_beach": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f4/Seminyak_Beach_at_sunset.jpg/960px-Seminyak_Beach_at_sunset.jpg", "kajane": "https://kajane.com/wp-content/uploads/2020/01/pool-kajane-mua.jpg", "ubud_palace": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/82/Puri_Saren_Agung_%2833172644978%29.jpg/960px-Puri_Saren_Agung_%2833172644978%29.jpg", "monkey_forest": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/36/Sacred_Monkey_Forest_Sanctuary_%2849818583783%29.jpg/960px-Sacred_Monkey_Forest_Sanctuary_%2849818583783%29.jpg", "tegallalang": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/42/Tegalalang_Rice_Terrace_-_Subak_Ceking_on_Bali_03.jpg/960px-Tegalalang_Rice_Terrace_-_Subak_Ceking_on_Bali_03.jpg", "conrad": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/04/Outdoor_pool_%282941409354%29.jpg/960px-Outdoor_pool_%282941409354%29.jpg", "nusa_dua_beach": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0e/Pantai_Nusa_Dua_Bali.jpg/960px-Pantai_Nusa_Dua_Bali.jpg", "bali_collection": "https://www.bali-collection.com/img/home_1.jpg", "melasti": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/07/Pantai_Melasti%2C_Bali.jpg/1280px-Pantai_Melasti%2C_Bali.jpg", "uluwatu": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/fa/Pura_Luhur_Ukuwatu_Temple_on_a_steep_cliff_70m._above_the_Indian_ocean_%2816268088084%29.jpg/1280px-Pura_Luhur_Ukuwatu_Temple_on_a_steep_cliff_70m._above_the_Indian_ocean_%2816268088084%29.jpg", "jimbaran": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/92/Sunset_cocktails_at_Jimbaran_Beach.JPG/1280px-Sunset_cocktails_at_Jimbaran_Beach.JPG", "sanur_port": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/5a/Sanur_Port_SF0001.jpg/1280px-Sanur_Port_SF0001.jpg", "lembongan": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/13/Nusa_Lembongan_-_aqua_waters_of_Mushroom_Bay.jpg/1280px-Nusa_Lembongan_-_aqua_waters_of_Mushroom_Bay.jpg", "kayu_aya": "https://cdn.sanity.io/images/t9te26p7/production/db559ef28f053abf7f6b9e911a8865dec6d37f5a-1920x1280.webp?w=1000"};document.querySelectorAll('.blk').forEach(function(b){try{var d=D.days[+b.dataset.day],blk=d&&d.blocks[+b.dataset.i];var u=blk&&P[blk.place];if(u)b.style.setProperty('--bg','url('+u+')');}catch(e){}});})();</script></body>
 </html>
