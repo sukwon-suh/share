@@ -589,11 +589,14 @@ function paintOverview(){
   mapO.fitBounds(L.latLngBounds(line).pad(.10), {maxZoom:12});
   setTimeout(()=>mapO.invalidateSize(), 60);
 }
+let mapDayId = null;
 function paintDay(id){
   const d = D.days.find(x => x.id === id); if (!d) return;
+  if (mapD && mapDayId !== id){ mapD.remove(); mapD = null; }
   if (!mapD){
     mapD = L.map('map-' + id, {scrollWheelZoom:false}).setView([-8.68,115.19], 11);
     L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {maxZoom:19, attribution:'© OpenStreetMap'}).addTo(mapD);
+    mapDayId = id;
   } else {
     mapD.eachLayer(l => { if (!(l instanceof L.TileLayer)) mapD.removeLayer(l); });
   }
@@ -604,8 +607,9 @@ function paintDay(id){
     const label = p.kind === 'lodge' ? '●' : '';
     L.marker([p.lat, p.lng], {icon: pin(p.kind, label)}).addTo(mapD).bindPopup(popup(p));
   });
-  mapD.fitBounds(L.latLngBounds(pts).pad(.22), {maxZoom:14});
-  setTimeout(()=>mapD.invalidateSize(), 60);
+  const fit = () => { mapD.invalidateSize(); if (pts.length) mapD.fitBounds(L.latLngBounds(pts).pad(.22), {maxZoom:14}); };
+  requestAnimationFrame(fit);
+  setTimeout(fit, 120);
 }
 
 /* sheet */
