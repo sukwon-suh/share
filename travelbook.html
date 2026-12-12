@@ -40,6 +40,7 @@ button{font:inherit;color:inherit}
 
 /* hero */
 .hero{position:relative;overflow:hidden;background:#20261f;margin-bottom:18px}
+body.day-mode .hero{display:none}
 .hero img{width:100%;height:clamp(260px,46vw,420px);object-fit:cover;opacity:.92}
 .hero .veil{position:absolute;inset:0;background:linear-gradient(180deg,rgba(15,20,16,.15) 0%,rgba(15,20,16,.55) 58%,rgba(15,20,16,.88) 100%)}
 .hero .hx{position:absolute;left:0;right:0;bottom:0;max-width:900px;margin:0 auto;padding:0 20px 22px;color:#fff}
@@ -550,6 +551,7 @@ const TYPE_C = {flight:'#2f6f9e',move:'#a9822a',stay:'#1f5f4a',meal:'#c8573d',si
 
 /* tabs */
 function show(id){
+  document.body.classList.toggle('day-mode', id !== 'overview');
   $$('.view').forEach(v => v.hidden = (v.id !== id));
   $$('.view').forEach(v => v.classList.toggle('on', v.id === id));
   $$('.tab').forEach(t => t.classList.toggle('active', t.dataset.tab === id));
