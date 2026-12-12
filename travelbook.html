@@ -673,13 +673,14 @@ window.addEventListener('resize', () => { if (mapO) mapO.invalidateSize(); if (m
 <script>
 (function(){
   var SPOTS=[
-    ["스미냑 스퀘어",-8.6839,115.1570],["글로 살롱",-8.6865,115.1605],
-    ["Smart Salon",-8.6848,115.1582],["Carla House (흥정 땋기)",-8.6825,115.1558],
-    ["★ Warung Nia (필수·저녁 1순위)",-8.6833,115.1565],["Biasa",-8.6818,115.1548],
-    ["★ Magali Pascal (필수)",-8.6812,115.1542],["★ 스미냑 빌리지 (필수)",-8.6805,115.1535],
-    ["Drifter Surf Shop",-8.6798,115.1528],["빈땅 마켓",-8.6900,115.1640],
-    ["Mama San",-8.6750,115.1700],["La Lucciola",-8.6820,115.1490],
-    ["Merah Putih",-8.6790,115.1520]
+    ["스미냑 스퀘어",-8.6839,115.1570,"shop"],["글로 살롱",-8.6865,115.1605,"shop"],
+    ["Smart Salon",-8.6848,115.1582,"shop"],["Carla House (흥정 땋기)",-8.6825,115.1558,"shop"],
+    ["★ Warung Nia (필수·저녁 1순위)",-8.6833,115.1565,"food"],["Biasa",-8.6818,115.1548,"cloth"],
+    ["★ Magali Pascal (필수)",-8.6812,115.1542,"cloth"],["Erika Peña (엄마·딸 커플룩)",-8.6808,115.1539,"cloth"],
+    ["Puspita (가성비 원피스)",-8.6855,115.1590,"cloth"],["Bamboo Blonde",-8.6830,115.1560,"cloth"],
+    ["★ 스미냑 빌리지 (필수)",-8.6805,115.1535,"shop"],["Drifter Surf Shop",-8.6798,115.1528,"cloth"],
+    ["빈땅 마켓",-8.6900,115.1640,"shop"],["Mama San",-8.6750,115.1700,"food"],
+    ["La Lucciola",-8.6820,115.1490,"food"],["Merah Putih",-8.6790,115.1520,"food"]
   ];
   var orig=window.paintDay;
   if(typeof orig==='function'){
@@ -687,7 +688,7 @@ window.addEventListener('resize', () => { if (mapO) mapO.invalidateSize(); if (m
       orig(id);
       if(id==='d1225' && window.mapD){
         SPOTS.forEach(function(s){
-          L.circleMarker([s[1],s[2]],{radius:(s[0].indexOf('★')===0?9:6),color:(s[0].indexOf('★')===0?'#c2185b':'#b3541e'),weight:2,fillColor:'#f2a65a',fillOpacity:.9})
+          L.circleMarker([s[1],s[2]],{radius:(s[0].indexOf('★')===0?9:6),color:(s[0].indexOf('★')===0?'#c2185b':'#b3541e'),weight:2,fillColor:({food:'#e4572e',cloth:'#7b2d8b',shop:'#2a9d8f'}[s[3]]||'#f2a65a'),fillOpacity:.9})
            .addTo(mapD).bindTooltip(s[0],{permanent:false,direction:'top'});
         });
       }
