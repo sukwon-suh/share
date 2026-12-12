@@ -1,7 +1,17 @@
 <!doctype html><html lang="ko"><head><meta charset="utf-8"><title>QA preview</title>
-<style>body{margin:0;background:#888;font-family:sans-serif;display:flex;gap:20px;padding:16px}
-figure{margin:0;background:#fff}figcaption{font-size:12px;padding:4px}
-iframe{border:0;display:block;background:#fff}</style></head><body>
-<figure><figcaption>mobile 390</figcaption><iframe src="travelbook.html" width="390" height="844"></iframe></figure>
-<figure><figcaption>tablet 768</figcaption><iframe src="travelbook.html" width="768" height="844"></iframe></figure>
-</body></html>
+<style>body{margin:0;background:#777;font-family:sans-serif}iframe{border:0;display:block;background:#fff}</style></head><body>
+<iframe id="f" src="travelbook.html" width="390" height="844"></iframe>
+<script>
+const p = new URLSearchParams(location.search);
+const f = document.getElementById('f');
+if (p.get('w')) { f.width = p.get('w'); }
+if (p.get('h')) { f.height = p.get('h'); }
+f.addEventListener('load', () => {
+  const d = f.contentDocument, w = f.contentWindow;
+  if (p.get('tab')) d.querySelector('.tab[data-tab="' + p.get('tab') + '"]').click();
+  setTimeout(() => {
+    if (p.get('y')) w.scrollTo(0, +p.get('y'));
+    if (p.get('click')) { const el = d.querySelector(p.get('click')); if (el) el.click(); }
+  }, 400);
+});
+</script></body></html>
