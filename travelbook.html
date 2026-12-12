@@ -1,0 +1,660 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#faf6ef">
+<title>발리 11박 가족 여행북 · 2026.12.24 — 2027.01.05 · 성인 2 + 자녀(만 5세)</title>
+<meta name="description" content="2026.12.24–2027.01.05 발리 11박 가족 여행 일정·숙소·이동·지도">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<style>
+:root{
+  --sand:#faf6ef; --card:#ffffff; --ink:#1d231f; --muted:#6b736c; --line:#e8e0d3;
+  --green:#1f5f4a; --green-soft:#e9f2ec; --coral:#c8573d; --coral-soft:#fdeee9;
+  --gold:#a9822a; --gold-soft:#fbf3dd; --blue:#2f6f9e; --blue-soft:#eaf3f9;
+  --purple:#7a5ea8; --purple-soft:#f1ecf8; --teal:#2f8f9e;
+  --r:16px; --shadow:0 10px 30px rgba(29,35,31,.07);
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{margin:0;background:var(--sand);color:var(--ink);line-height:1.6;
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Apple SD Gothic Neo","Noto Sans KR","맑은 고딕",sans-serif;
+  word-break:keep-all;-webkit-font-smoothing:antialiased}
+img{max-width:100%;display:block}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit}
+.wrap{max-width:900px;margin:0 auto;padding:0 16px 56px}
+
+/* top bar */
+.top{position:sticky;top:0;z-index:600;background:rgba(250,246,239,.94);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.top-in{max-width:900px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;padding:10px 16px 8px}
+.brand{display:flex;align-items:center;gap:8px;font-weight:800;font-size:15px;letter-spacing:-.01em}
+.brand .dot{width:8px;height:8px;border-radius:50%;background:var(--coral)}
+.dday{font-size:12px;font-weight:700;color:var(--green);background:var(--green-soft);border:1px solid #cfe3d7;padding:4px 10px;border-radius:999px;white-space:nowrap}
+.tabs{max-width:900px;margin:0 auto;display:flex;gap:6px;overflow-x:auto;padding:0 12px 9px;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tab{flex:0 0 auto;border:1px solid var(--line);background:#fff;border-radius:999px;padding:6px 13px;font-size:13px;font-weight:700;color:#4a524b;cursor:pointer;transition:.15s}
+.tab em{font-style:normal;font-size:10px;color:var(--muted);margin-left:4px}
+.tab.active{background:var(--ink);border-color:var(--ink);color:#fff}
+.tab.active em{color:#cfd4cf}
+
+/* hero */
+.hero{position:relative;overflow:hidden;background:#20261f;margin-bottom:18px}
+.hero img{width:100%;height:clamp(260px,46vw,420px);object-fit:cover;opacity:.92}
+.hero .veil{position:absolute;inset:0;background:linear-gradient(180deg,rgba(15,20,16,.15) 0%,rgba(15,20,16,.55) 58%,rgba(15,20,16,.88) 100%)}
+.hero .hx{position:absolute;left:0;right:0;bottom:0;max-width:900px;margin:0 auto;padding:0 20px 22px;color:#fff}
+.hero .kicker{display:inline-block;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:#d9e5dc;border:1px solid rgba(255,255,255,.35);border-radius:999px;padding:3px 10px;margin-bottom:10px}
+.hero h1{margin:0 0 6px;font-size:clamp(23px,4.2vw,34px);line-height:1.25;letter-spacing:-.02em;font-weight:800}
+.hero .dates{font-size:14px;color:#e6eee8;font-variant-numeric:tabular-nums}
+.hero .herochips{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.hero .herochips span{font-size:11.5px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.22);border-radius:999px;padding:4px 10px;backdrop-filter:blur(3px)}
+
+/* stat row */
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:0 0 22px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:11px 10px;text-align:center}
+.stat b{display:block;font-size:18px;letter-spacing:-.02em}
+.stat span{font-size:10.5px;color:var(--muted)}
+
+/* section head */
+.sechead{display:flex;align-items:baseline;gap:9px;margin:26px 0 12px}
+.sechead h2{margin:0;font-size:16.5px;letter-spacing:-.01em}
+.sechead .n{font-size:11px;color:var(--muted);font-weight:600}
+
+/* route ribbon */
+.ribbon{display:flex;align-items:stretch;gap:0;overflow-x:auto;padding:2px 2px 12px;scrollbar-width:none}
+.ribbon::-webkit-scrollbar{display:none}
+.stop{position:relative;flex:0 0 168px;display:flex;flex-direction:column;gap:0;background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden;cursor:pointer;text-align:left;padding:0}
+.stop-photo{display:block;height:84px;overflow:hidden}
+.stop-photo img{width:100%;height:100%;object-fit:cover}
+.stop-no{position:absolute;top:8px;left:8px;width:22px;height:22px;border-radius:50%;background:var(--green);color:#fff;font-size:11px;font-weight:800;display:grid;place-items:center;border:2px solid #fff}
+.stop-txt{display:flex;flex-direction:column;padding:8px 10px 10px;gap:1px}
+.stop-txt b{font-size:13.5px}
+.stop-txt small{font-size:11px;color:var(--muted)}
+.stop-arrow{flex:0 0 42px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;color:var(--muted)}
+.stop-arrow i{position:relative;display:block;width:26px;height:0;border-top:2px dashed #c9c0b1}
+.stop-arrow i::after{content:"";position:absolute;right:-1px;top:-4px;width:6px;height:6px;border-top:2px solid #c9c0b1;border-right:2px solid #c9c0b1;transform:rotate(45deg)}
+.stop-arrow small{font-size:9.5px;white-space:nowrap}
+
+/* map */
+.mapcard{background:#fff;border:1px solid var(--line);border-radius:var(--r);overflow:hidden;box-shadow:var(--shadow);margin-bottom:16px}
+.map{height:330px;width:100%;background:#eef2ee}
+.maplegend{display:flex;flex-wrap:wrap;gap:10px;padding:8px 12px;font-size:10.5px;color:var(--muted);border-top:1px solid var(--line)}
+.maplegend span{display:inline-flex;align-items:center;gap:5px}
+.maplegend i{width:9px;height:9px;border-radius:50%;display:inline-block}
+.maplegend i.line{width:14px;height:0;border-top:2px dashed var(--gold);border-radius:0}
+.leaflet-container{font:inherit}
+.pin{width:24px;height:24px;border-radius:50% 50% 50% 4px;transform:rotate(-45deg);border:2px solid #fff;box-shadow:0 2px 6px rgba(0,0,0,.28);display:grid;place-items:center}
+.pin span{transform:rotate(45deg);font-size:10px;font-weight:800;color:#fff;line-height:1}
+.pin.lodge{width:26px;height:26px;background:var(--green)}
+.pin.sight{background:var(--purple)}
+.pin.food{background:var(--coral)}
+.pin.beach,.pin.airport{background:var(--blue)}
+.pin.shop{background:var(--gold)}
+.pin.spa{background:#9a6b8f}
+.mpop{font-size:12px;line-height:1.5}
+.mpop b{display:block;font-size:13px;margin-bottom:2px}
+.mpop a{color:var(--blue);font-weight:700}
+
+/* stay cards */
+.staycard{background:#fff;border:1px solid var(--line);border-radius:var(--r);overflow:hidden;margin-bottom:12px;box-shadow:var(--shadow)}
+.staystrip{display:grid;grid-template-columns:1.6fr 1fr 1fr;gap:2px;height:150px;background:#e7e2d7}
+.staystrip img{width:100%;height:100%;object-fit:cover}
+.staybody{padding:13px 15px 14px}
+.staytop{display:flex;align-items:center;gap:8px;margin-bottom:5px}
+.chip{font-size:10px;font-weight:800;padding:2px 8px;border-radius:999px;border:1px solid}
+.chip.ok{color:var(--green);background:var(--green-soft);border-color:#cfe3d7}
+.chip.hold{color:var(--gold);background:var(--gold-soft);border-color:#ecdcb5}
+.chip.wait{color:var(--coral);background:var(--coral-soft);border-color:#f3cec4}
+.staydates{font-size:11px;color:var(--muted);font-weight:600}
+.staybody h3{margin:0;font-size:15.5px;letter-spacing:-.01em}
+.staybody .sub{margin:1px 0 8px;font-size:11.5px;color:var(--muted)}
+.facts{margin:0 0 10px;padding-left:0;list-style:none;display:flex;flex-wrap:wrap;gap:5px}
+.facts li{font-size:11px;background:var(--sand);border:1px solid var(--line);border-radius:8px;padding:3px 8px;color:#414a42}
+.stayfoot{display:flex;align-items:center;justify-content:space-between;border-top:1px dashed var(--line);padding-top:9px}
+.stayfoot b{font-size:13px;color:var(--green)}
+.gbtn{font-size:11.5px;font-weight:700;border:1px solid var(--line);border-radius:999px;padding:4px 11px;background:#fff;color:#404a42}
+
+/* flights */
+.flightcard{background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin-bottom:9px;display:grid;grid-template-columns:56px 1fr;gap:2px 10px;align-items:center}
+.fl-kind{grid-row:span 2;font-size:11px;font-weight:800;color:#fff;background:var(--blue);border-radius:9px;text-align:center;padding:7px 0}
+.fl-main{display:flex;align-items:baseline;gap:9px;flex-wrap:wrap}
+.fl-main b{font-size:14.5px}
+.fl-main span{font-size:13px;font-variant-numeric:tabular-nums}
+.fl-sub{grid-column:2;font-size:11.5px;color:var(--muted)}
+.fl-note{grid-column:2;font-size:11px;color:var(--gold);background:var(--gold-soft);border-radius:7px;padding:3px 8px;margin-top:3px;justify-self:start}
+
+/* move table */
+.movetable{width:100%;border-collapse:collapse;background:#fff;border:1px solid var(--line);border-radius:12px;overflow:hidden;font-size:12.5px}
+.movetable th,.movetable td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:left}
+.movetable th{font-size:10.5px;color:var(--muted);font-weight:700;background:#fbf8f2}
+.movetable tr:last-child td{border-bottom:0}
+.movetable .num{font-variant-numeric:tabular-nums;color:#3f4841;white-space:nowrap}
+
+/* checklist */
+.chk{display:grid;grid-template-columns:52px 1fr;gap:10px;padding:9px 0;border-bottom:1px dashed var(--line);font-size:12.5px}
+.chk:last-child{border-bottom:0}
+.chk span{font-size:10.5px;font-weight:800;color:var(--green);background:var(--green-soft);border-radius:7px;text-align:center;padding:3px 0;height:fit-content}
+.chk p{margin:0;color:#39423b}
+
+/* day view */
+.dayhead{margin:18px 0 14px}
+.dh-left{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:4px}
+.dh-date{font-size:26px;font-weight:800;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.dh-dow{font-size:12px;color:var(--muted)}
+.dh-theme{font-size:10.5px;font-weight:800;color:var(--coral);background:var(--coral-soft);border:1px solid #f3cec4;border-radius:999px;padding:2px 8px}
+.dayhead h2{margin:2px 0 6px;font-size:17px;letter-spacing:-.015em}
+.dh-base{font-size:12px;color:var(--green);font-weight:700}
+.hls{display:flex;flex-wrap:wrap;gap:5px;margin-top:9px}
+.hlchip{font-size:11px;background:#fff;border:1px solid var(--line);border-radius:999px;padding:3px 9px;color:#4b534c}
+
+/* timeline grid */
+.tgrid{display:grid;grid-template-columns:56px minmax(0,1fr);grid-auto-rows:74px;column-gap:0;background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:8px 8px 8px 0;box-shadow:var(--shadow);overflow:hidden}
+.hcell{grid-column:1;font-size:10.5px;color:#9aa19a;text-align:right;padding:4px 9px 0 0;font-variant-numeric:tabular-nums;border-right:1px solid var(--line)}
+.blk{grid-column:2;margin:4px 0 4px 10px;border-radius:11px;padding:7px 11px;background:#fdfcf9;border:1px solid var(--line);border-left:4px solid var(--c);cursor:pointer;text-align:left;display:flex;flex-direction:column;gap:1px;overflow:hidden;transition:.14s;min-width:0}
+.blk:hover{background:#fff;box-shadow:0 6px 16px rgba(29,35,31,.09);transform:translateY(-1px)}
+.blk .bt{font-size:10px;color:var(--muted);font-variant-numeric:tabular-nums;font-weight:700;letter-spacing:.01em}
+.blk .bn{font-size:13.5px;font-weight:700;line-height:1.32;letter-spacing:-.01em;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.blk .bs{font-size:10.5px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.blk.short .bs{display:none}
+.blk.short .bn{font-size:12.5px;-webkit-line-clamp:1}
+.daynote{margin-top:14px;background:var(--gold-soft);border:1px solid #eee0bc;border-radius:14px;padding:12px 14px}
+.daynote b{font-size:11.5px;color:var(--gold);letter-spacing:.02em}
+.daynote p{margin:3px 0 0;font-size:12.5px;color:#4c4535}
+.daynav{display:flex;justify-content:space-between;gap:8px;margin-top:16px}
+.ghost{background:#fff;border:1px solid var(--line);border-radius:999px;padding:8px 16px;font-size:12.5px;font-weight:700;cursor:pointer}
+
+/* sheet */
+.sheet{position:fixed;inset:0;z-index:900;display:none}
+.sheet.open{display:block}
+.sheet .bd{position:absolute;inset:0;background:rgba(18,22,18,.55);backdrop-filter:blur(2px)}
+.sheet-in{position:absolute;left:50%;bottom:0;transform:translateX(-50%);width:min(720px,100%);max-height:88vh;overflow:auto;background:var(--card);border-radius:20px 20px 0 0;box-shadow:0 -10px 40px rgba(0,0,0,.25);animation:up .22s ease-out}
+@keyframes up{from{transform:translate(-50%,16px);opacity:.6}to{transform:translate(-50%,0);opacity:1}}
+.sheet .x{position:absolute;top:10px;right:10px;z-index:3;width:34px;height:34px;border-radius:50%;border:0;background:rgba(20,24,20,.55);color:#fff;font-size:18px;cursor:pointer;display:grid;place-items:center}
+.sheet-photo{display:flex;gap:2px;overflow-x:auto;scroll-snap-type:x mandatory;background:#eee9df;scrollbar-width:none}
+.sheet-photo::-webkit-scrollbar{display:none}
+.sheet-photo img{height:210px;width:auto;min-width:70%;object-fit:cover;scroll-snap-align:center;flex:0 0 auto}
+.sheet-body{padding:15px 18px 26px}
+.sheet .kicker{display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin-bottom:7px}
+.sheet .kicker .type{font-size:10.5px;font-weight:800;color:#fff;border-radius:999px;padding:2px 9px}
+.sheet .kicker .time{font-size:12px;font-weight:700;color:var(--muted);font-variant-numeric:tabular-nums}
+.sheet h3{margin:0 0 3px;font-size:19px;letter-spacing:-.02em}
+.sheet .place{font-size:12px;color:var(--muted);margin-bottom:12px}
+.sheet p.desc{margin:0 0 12px;font-size:13.5px;color:#333b34}
+.sheet .row{display:flex;gap:8px;font-size:12.5px;padding:7px 0;border-top:1px dashed var(--line)}
+.sheet .row b{flex:0 0 46px;color:var(--muted);font-size:11px;font-weight:700;padding-top:2px}
+.sheet .tip{background:var(--green-soft);border:1px solid #d3e6da;border-radius:12px;padding:10px 12px;font-size:12.5px;color:#245041;margin-top:10px}
+.sheet .tip b{display:block;font-size:10.5px;color:var(--green);margin-bottom:2px;letter-spacing:.04em}
+.sheet .acts{display:flex;gap:8px;margin-top:14px;flex-wrap:wrap}
+.sheet .acts a{flex:1 1 130px;text-align:center;font-size:12.5px;font-weight:700;padding:10px 12px;border-radius:11px;border:1px solid var(--line);background:#fff}
+.sheet .acts a.primary{background:var(--green);border-color:var(--green);color:#fff}
+
+/* footer */
+.foot{margin-top:34px;border-top:1px solid var(--line);padding-top:16px;font-size:11px;color:var(--muted);line-height:1.7}
+.foot h4{margin:0 0 6px;font-size:11.5px;color:#4b534c;letter-spacing:.03em}
+.foot ul{margin:0 0 12px;padding-left:16px}
+.foot li{margin:1px 0}
+
+@media (min-width:760px){
+  .wrap{padding-bottom:72px}
+  .stats{gap:12px}
+  .stat b{font-size:21px}
+  .map{height:380px}
+  .tgrid{grid-auto-rows:80px}
+  .staystrip{height:190px}
+  .sheet-in{border-radius:20px;bottom:auto;top:50%;transform:translate(-50%,-50%);max-height:86vh;animation:none}
+  .sheet-photo img{height:280px}
+  .blk .bn{font-size:14px}
+}
+@media (max-width:400px){
+  .stats{grid-template-columns:repeat(2,1fr)}
+  .staystrip{height:126px}
+  .tgrid{grid-auto-rows:70px}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="top-in">
+    <div class="brand"><span class="dot"></span>발리 11박 여행북</div>
+    <div class="dday" id="dday">D-12</div>
+  </div>
+  <nav class="tabs" aria-label="날짜별 일정"><button class="tab active" data-tab="overview" type="button">전체</button><button class="tab" data-tab="d1224" type="button">12/24<em>목</em></button><button class="tab" data-tab="d1225" type="button">12/25<em>금</em></button><button class="tab" data-tab="d1226" type="button">12/26<em>토</em></button><button class="tab" data-tab="d1227" type="button">12/27<em>일</em></button><button class="tab" data-tab="d1228" type="button">12/28<em>월</em></button><button class="tab" data-tab="d1229" type="button">12/29<em>화</em></button><button class="tab" data-tab="d1230" type="button">12/30<em>수</em></button><button class="tab" data-tab="d1231" type="button">12/31<em>목</em></button><button class="tab" data-tab="d0101" type="button">1/1<em>금</em></button><button class="tab" data-tab="d0102" type="button">1/2<em>토</em></button><button class="tab" data-tab="d0103" type="button">1/3<em>일</em></button><button class="tab" data-tab="d0104" type="button">1/4<em>월</em></button></nav>
+</header>
+
+<section class="hero">
+  <img src="assets/travelbook/tanahlot-2.jpg" alt="따나롯 사원의 바다 풍경" fetchpriority="high">
+  <div class="veil"></div>
+  <div class="hx">
+    <span class="kicker">Bali · Family Trip</span>
+    <h1>발리 11박 가족 여행북</h1>
+    <div class="dates">2026.12.24 목 — 2027.01.05 화 · 성인 2 + 자녀 (만 5세)</div>
+    <div class="herochips"><span>11박 12일</span><span>숙소 4곳</span><span>장거리 이동 3회</span><span>항공 2편</span></div>
+  </div>
+</section>
+
+<main class="wrap">
+  <section class="view on" id="overview">
+    <div class="stats">
+      <div class="stat"><b>11박</b><span>12일 일정</span></div>
+      <div class="stat"><b>4곳</b><span>쿠타·스미냑·우붓·누사두아</span></div>
+      <div class="stat"><b>3회</b><span>숙소 이동</span></div>
+      <div class="stat"><b>1/4</b><span>귀국일 · 기념일</span></div>
+    </div>
+
+    <div class="sechead"><h2>한눈에 보는 루트</h2><span class="n">숙소를 누르면 그날 일정으로 이동</span></div>
+    <div class="ribbon">
+      <button class="stop" type="button" data-jump="d1224">
+        <span class="stop-photo"><img src="assets/travelbook/ff-exterior.jpg" alt="페어필드 바이 메리어트 발리 쿠타 선셋 로드" loading="lazy"></span>
+        <span class="stop-no">1</span>
+        <span class="stop-txt"><b>쿠타</b><small>12/24 · 1박</small></span>
+      </button><span class="stop-arrow"><i></i><small>차 26분</small></span>
+      <button class="stop" type="button" data-jump="d1225">
+        <span class="stop-photo"><img src="assets/travelbook/montigo-1.jpg" alt="몬티고 리조트 스미냑" loading="lazy"></span>
+        <span class="stop-no">2</span>
+        <span class="stop-txt"><b>스미냑</b><small>12/25–27 · 2박</small></span>
+      </button><span class="stop-arrow"><i></i><small>차 71분</small></span>
+      <button class="stop" type="button" data-jump="d1227">
+        <span class="stop-photo"><img src="assets/travelbook/kajane-1.jpg" alt="카자네 무아 우붓" loading="lazy"></span>
+        <span class="stop-no">3</span>
+        <span class="stop-txt"><b>우붓</b><small>12/27–30 · 3박</small></span>
+      </button><span class="stop-arrow"><i></i><small>차 67분</small></span>
+      <button class="stop" type="button" data-jump="d1230">
+        <span class="stop-photo"><img src="assets/travelbook/conrad-1.jpg" alt="콘래드 발리" loading="lazy"></span>
+        <span class="stop-no">4</span>
+        <span class="stop-txt"><b>누사두아</b><small>12/30–1/4 · 5박</small></span>
+      </button></div>
+
+    <div class="sechead"><h2>전체 동선 지도</h2><span class="n">공항 → 쿠타 → 스미냑 → 따나롯 → 우붓 → 폭포 → 누사두아 → 공항</span></div>
+    <div class="mapcard"><div class="map" id="map-overview"></div><div class="maplegend"><span><i style="background:#1f5f4a"></i>숙소</span><span><i style="background:#7a5ea8"></i>관광</span><span><i style="background:#c8573d"></i>식사·이벤트</span><span><i style="background:#2f6f9e"></i>해변·항공</span><span><i class="line"></i>이동 동선</span></div></div>
+
+    <div class="sechead"><h2>항공</h2></div>
+    
+    <article class="flightcard">
+      <div class="fl-kind">출국</div>
+      <div class="fl-main"><b>KE433</b><span>인천 17:50 → 발리 23:55</span></div>
+      <div class="fl-sub">대한항공 · 비행 6시간 5분 · 라운지 16:00</div>
+      <div class="fl-note">도착이 자정 직전이라 호텔 체크인은 01:15 전후</div>
+    </article>
+    <article class="flightcard">
+      <div class="fl-kind">귀국</div>
+      <div class="fl-main"><b>7C5304</b><span>발리 23:05 → 인천 1/5 07:10</span></div>
+      <div class="fl-sub">제주항공 · 비행 7시간 5분</div>
+      <div class="fl-note">체크아웃 후 저녁까지 리조트에서 시간을 보냅니다</div>
+    </article>
+
+    <div class="sechead"><h2>숙소 4곳</h2><span class="n">사진은 공식·실제 객실 사진</span></div>
+    
+    <article class="staycard">
+      <div class="staystrip"><img src="assets/travelbook/ff-exterior.jpg" alt="페어필드 바이 메리어트 발리 쿠타 선셋 로드" loading="lazy"><img src="assets/travelbook/ff-pool.jpg" alt="페어필드 바이 메리어트 발리 쿠타 선셋 로드" loading="lazy"><img src="assets/travelbook/ff-room.jpg" alt="페어필드 바이 메리어트 발리 쿠타 선셋 로드" loading="lazy"></div>
+      <div class="staybody">
+        <div class="staytop"><span class="chip wait">잠정</span><span class="staydates">12/24–25 · 1박</span></div>
+        <h3>페어필드 바이 메리어트 발리 쿠타 선셋 로드</h3>
+        <p class="sub">Abianbase, Kuta</p>
+        <ul class="facts"><li>체크인 15:00 / 체크아웃 12:00</li><li>공항 6.4km · 차 12분</li><li>조식 뷔페 · 야외 수영장</li></ul>
+        <div class="stayfoot"><b>1박 · 요금 확인 필요</b><a class="gbtn" href="https://www.google.com/maps/search/?api=1&query=-8.71585,115.184178" target="_blank" rel="noopener">구글맵</a></div>
+      </div>
+    </article>
+    <article class="staycard">
+      <div class="staystrip"><img src="assets/travelbook/montigo-1.jpg" alt="몬티고 리조트 스미냑" loading="lazy"><img src="assets/travelbook/montigo-2.jpg" alt="몬티고 리조트 스미냑" loading="lazy"><img src="assets/travelbook/montigo-3.jpg" alt="몬티고 리조트 스미냑" loading="lazy"></div>
+      <div class="staybody">
+        <div class="staytop"><span class="chip ok">확정</span><span class="staydates">12/25–27 · 2박</span></div>
+        <h3>몬티고 리조트 스미냑</h3>
+        <p class="sub">Petitenget, Seminyak</p>
+        <ul class="facts"><li>발코니 스위트 63㎡ · 성인 2 + 자녀</li><li>조식 포함 · 전액 결제(환불 불가)</li><li>메인 풀 24시간 · 키즈클럽 09:00~21:00</li></ul>
+        <div class="stayfoot"><b>2박 311,114원 · 아고다(12/10)</b><a class="gbtn" href="https://www.google.com/maps/search/?api=1&query=-8.6791651,115.1531138" target="_blank" rel="noopener">구글맵</a></div>
+      </div>
+    </article>
+    <article class="staycard">
+      <div class="staystrip"><img src="assets/travelbook/kajane-1.jpg" alt="카자네 무아 우붓" loading="lazy"><img src="assets/travelbook/kajane-2.jpg" alt="카자네 무아 우붓" loading="lazy"><img src="assets/travelbook/kajane-3.jpg" alt="카자네 무아 우붓" loading="lazy"></div>
+      <div class="staybody">
+        <div class="staytop"><span class="chip hold">보유</span><span class="staydates">12/27–30 · 3박</span></div>
+        <h3>카자네 무아 우붓</h3>
+        <p class="sub">Jl. Monkey Forest, Ubud</p>
+        <ul class="facts"><li>풀뷰 디럭스 50㎡</li><li>무료취소 ~12/26 00:59 (KST)</li><li>왕궁 도보 10분 · 몽키 포레스트 도보 13분</li></ul>
+        <div class="stayfoot"><b>3박 403,560원 · 트립닷컴(12/11)</b><a class="gbtn" href="https://www.google.com/maps/search/?api=1&query=-8.5125191,115.2608563" target="_blank" rel="noopener">구글맵</a></div>
+      </div>
+    </article>
+    <article class="staycard">
+      <div class="staystrip"><img src="assets/travelbook/conrad-1.jpg" alt="콘래드 발리" loading="lazy"><img src="assets/travelbook/conrad-2.jpg" alt="콘래드 발리" loading="lazy"><img src="assets/travelbook/conrad-3.jpg" alt="콘래드 발리" loading="lazy"></div>
+      <div class="staybody">
+        <div class="staytop"><span class="chip ok">확정</span><span class="staydates">12/30–1/4 · 5박</span></div>
+        <h3>콘래드 발리</h3>
+        <p class="sub">Tanjung, Benoa · Nusa Dua</p>
+        <ul class="facts"><li>디럭스 트윈 리조트 룸 · 성인 2 + 어린이 1</li><li>히튼 아너스 다이아 · 조식 포함</li><li>라군 풀 · 모래사장 풀 · 키즈클럽</li></ul>
+        <div class="stayfoot"><b>5박 220,000P · 힐튼(12/9 유지)</b><a class="gbtn" href="https://www.google.com/maps/search/?api=1&query=-8.7811376,115.2249964" target="_blank" rel="noopener">구글맵</a></div>
+      </div>
+    </article>
+
+    <div class="sechead"><h2>이동 요약</h2><span class="n">구글맵 경로 기준, 교통 상황에 따라 달라짐</span></div>
+    <table class="movetable"><thead><tr><th>구간</th><th>거리</th><th>소요</th><th>출발</th></tr></thead><tbody><tr><td>공항 → 페어필드 쿠타</td><td class="num">6.4km</td><td class="num">차 12분</td><td class="num">12/25 00:30</td></tr><tr><td>페어필드 → 몬티고 스미냑</td><td class="num">7.0km</td><td class="num">차 26분</td><td class="num">12/25 11:00</td></tr><tr><td>몬티고 → 따나롯 사원</td><td class="num">16.4km</td><td class="num">차 39분</td><td class="num">12/27 11:00</td></tr><tr><td>따나롯 → 카자네 무아 우붓</td><td class="num">32.6km</td><td class="num">차 71분</td><td class="num">12/27 14:00</td></tr><tr><td>카자네 → 뜨게누간 폭포</td><td class="num">10.8km</td><td class="num">차 28분</td><td class="num">12/30 09:30</td></tr><tr><td>뜨게누간 → 콘래드 발리</td><td class="num">36.2km</td><td class="num">차 67분</td><td class="num">12/30 11:30</td></tr><tr><td>콘래드 → 공항</td><td class="num">12.1km</td><td class="num">차 21분</td><td class="num">1/4 19:30</td></tr></tbody></table>
+
+    <div class="sechead"><h2>출발 전 확인</h2></div>
+    <div class="chk"><span>입국</span><p>e-VOA (1인 IDR 500,000) · 관광세 IDR 150,000 · All Indonesia 도착 3일 전부터</p></div><div class="chk"><span>서류</span><p>여권 3본, 항공 e-티켓, 호텔 바우처(몬티고·카자네·콘래드·페어필드)</p></div><div class="chk"><span>아이</span><p>수영복 2벌, 아쿠아슈즈, 모자, 선크림, 상비약, 간식, 물병</p></div><div class="chk"><span>이동</span><p>따나롯·우붓 구간은 차량 예약(하루 기사) · 공항 픽업 12/25 00:40</p></div><div class="chk"><span>결제</span><p>루피아 현금 소액, 카드, 그랩·고젝 앱</p></div><div class="chk"><span>확인</span><p>12/24 페어필드 예약 상태 · 카자네 조식 포함 여부 · 콘래드 12/31 디너 만 5세 요금</p></div>
+
+    <div class="foot">
+      <h4>사진 출처</h4>
+      <ul><li>tanahlot-1 — CEphoto, Uwe Aranas · CC BY-SA 3.0 · Wikimedia Commons</li><li>tanahlot-2 — Jakub Hałun · CC BY-SA 4.0 · Wikimedia Commons</li><li>tegenungan-1 — Magul · CC BY-SA 4.0 · Wikimedia Commons</li><li>tegenungan-2 — Karter873 · CC BY-SA 4.0 · Wikimedia Commons</li><li>ubud-palace-1 — Jakub Hałun · CC BY-SA 4.0 · Wikimedia Commons</li><li>ubud-palace-2 — Chainwit. · CC BY-SA 4.0 · Wikimedia Commons</li><li>monkey-forest-1 — Jakub Hałun · CC BY-SA 4.0 · Wikimedia Commons</li><li>tegallalang-1 — Philip Nalangan · CC BY 4.0 · Wikimedia Commons</li><li>seminyak-beach-1 — Christophe95 · CC BY-SA 4.0 · Wikimedia Commons</li><li>nusadua-beach-1 — GdML · CC BY-SA 4.0 · Wikimedia Commons</li></ul>
+      <h4>안내</h4>
+      <p>일정·운영시간·요금은 2026-12-12 기준으로 확인한 값이며 현장에서 달라질 수 있습니다. 숙소 요금은 조회 시점 기준입니다. 이 페이지에는 예약번호·연락처·이메일 등 개인정보를 담지 않았고, 자녀는 이름 대신 <b>자녀</b>로 표기했습니다.</p>
+      <p>발리 11박 가족 여행북 v1 · 만든 날 2026-12-12</p>
+    </div>
+  </section>
+  
+  <section class="view dayview" id="d1224" hidden>
+    <div class="dayhead">
+      <div class="dh-left"><span class="dh-date">12/24</span><span class="dh-dow">목요일</span><span class="dh-theme">이동일</span></div>
+      <h2>인천 → 발리 · 쿠타 1박</h2>
+      <div class="dh-base">🏨 페어필드 바이 메리어트 쿠타</div>
+      <div class="hls"><span class="hlchip">KE433 17:50 인천 출발</span><span class="hlchip">23:55 발리 도착</span><span class="hlchip">공항 → 호텔 12분</span></div>
+    </div>
+    <div class="mapcard"><div class="map" id="map-d1224"></div><div class="maplegend"><span><i style="background:#1f5f4a"></i>숙소</span><span><i style="background:#7a5ea8"></i>관광</span><span><i style="background:#c8573d"></i>식사·이벤트</span><span><i style="background:#2f6f9e"></i>해변·항공</span><span><i class="line"></i>이동 동선</span></div></div>
+    <div class="tgrid" style="--rows:11"><div class="hcell" style="grid-row:1">13:00</div><div class="hcell" style="grid-row:2">14:00</div><div class="hcell" style="grid-row:3">15:00</div><div class="hcell" style="grid-row:4">16:00</div><div class="hcell" style="grid-row:5">17:00</div><div class="hcell" style="grid-row:6">18:00</div><div class="hcell" style="grid-row:7">19:00</div><div class="hcell" style="grid-row:8">20:00</div><div class="hcell" style="grid-row:9">21:00</div><div class="hcell" style="grid-row:10">22:00</div><div class="hcell" style="grid-row:11">23:00</div><button class="blk short" type="button" data-day="0" data-i="0" style="grid-row:1 / span 1;--c:#8a8f88" aria-label="짐 최종 점검 · 출발 준비 상세 보기"><span class="bt">🌙 13:00–14:00</span><span class="bn">짐 최종 점검 · 출발 준비</span><span class="bs"></span></button><button class="blk short" type="button" data-day="0" data-i="1" style="grid-row:2 / span 1;--c:#a9822a" aria-label="인천공항으로 이동 상세 보기"><span class="bt">🚐 14:00–15:00</span><span class="bn">인천공항으로 이동</span><span class="bs">집 → 인천공항</span></button><button class="blk short" type="button" data-day="0" data-i="2" style="grid-row:3 / span 1;--c:#a9822a" aria-label="체크인 · 수하물 부치기 상세 보기"><span class="bt">🚐 15:00–16:00</span><span class="bn">체크인 · 수하물 부치기</span><span class="bs">Incheon</span></button><button class="blk short" type="button" data-day="0" data-i="3" style="grid-row:4 / span 1;--c:#c8573d" aria-label="라운지에서 저녁 상세 보기"><span class="bt">🍽 16:00–17:00</span><span class="bn">라운지에서 저녁</span><span class="bs">Incheon</span></button><button class="blk short" type="button" data-day="0" data-i="4" style="grid-row:5 / span 1;--c:#a9822a" aria-label="탑승구 이동 · 탑승 상세 보기"><span class="bt">🚐 17:00–18:00</span><span class="bn">탑승구 이동 · 탑승</span><span class="bs">게이트까지 도보</span></button><button class="blk" type="button" data-day="0" data-i="5" style="grid-row:6 / span 5;--c:#2f6f9e" aria-label="17:50 KE433 인천 → 발리 상세 보기"><span class="bt">✈️ 18:00–23:00</span><span class="bn">17:50 KE433 인천 → 발리</span><span class="bs">Tuban, Kuta</span></button><button class="blk short" type="button" data-day="0" data-i="6" style="grid-row:11 / span 1;--c:#a9822a" aria-label="23:55 도착 · 입국심사 상세 보기"><span class="bt">🚐 23:00–24:00</span><span class="bn">23:55 도착 · 입국심사</span><span class="bs">입국장 → 수하물 → 출구</span></button></div>
+    <div class="daynote"><b>이 날의 메모</b><p>도착이 자정 직전입니다. 입국심사·수하물까지 40~60분을 잡아 두면 호텔 체크인은 01:15 전후. 다음 날 아침은 늦게 시작합니다.</p></div>
+    <div class="daynav">
+      <button type="button" class="ghost" data-jump="overview">← 전체</button>
+      <button type="button" class="ghost" data-jump="d1225">12/25 →</button>
+    </div>
+  </section>
+  <section class="view dayview" id="d1225" hidden>
+    <div class="dayhead">
+      <div class="dh-left"><span class="dh-date">12/25</span><span class="dh-dow">금요일</span><span class="dh-theme">숙소 이동</span></div>
+      <h2>쿠타 → 스미냑 · 크리스마스 런치</h2>
+      <div class="dh-base">🏨 몬티고 리조트 스미냑</div>
+      <div class="hls"><span class="hlchip">쿠타 비치 아침 산책</span><span class="hlchip">KU DE TA 크리스마스 런치</span><span class="hlchip">몬티고 체크인</span></div>
+    </div>
+    <div class="mapcard"><div class="map" id="map-d1225"></div><div class="maplegend"><span><i style="background:#1f5f4a"></i>숙소</span><span><i style="background:#7a5ea8"></i>관광</span><span><i style="background:#c8573d"></i>식사·이벤트</span><span><i style="background:#2f6f9e"></i>해변·항공</span><span><i class="line"></i>이동 동선</span></div></div>
+    <div class="tgrid" style="--rows:14"><div class="hcell" style="grid-row:1">08:00</div><div class="hcell" style="grid-row:2">09:00</div><div class="hcell" style="grid-row:3">10:00</div><div class="hcell" style="grid-row:4">11:00</div><div class="hcell" style="grid-row:5">12:00</div><div class="hcell" style="grid-row:6">13:00</div><div class="hcell" style="grid-row:7">14:00</div><div class="hcell" style="grid-row:8">15:00</div><div class="hcell" style="grid-row:9">16:00</div><div class="hcell" style="grid-row:10">17:00</div><div class="hcell" style="grid-row:11">18:00</div><div class="hcell" style="grid-row:12">19:00</div><div class="hcell" style="grid-row:13">20:00</div><div class="hcell" style="grid-row:14">21:00</div><button class="blk short" type="button" data-day="1" data-i="0" style="grid-row:1 / span 1;--c:#c8573d" aria-label="호텔 조식 상세 보기"><span class="bt">🍽 08:00–09:00</span><span class="bn">호텔 조식</span><span class="bs">Abianbase, Kuta</span></button><button class="blk short" type="button" data-day="1" data-i="1" style="grid-row:2 / span 1;--c:#7a5ea8" aria-label="쿠타 비치 산책 상세 보기"><span class="bt">📍 09:00–10:00</span><span class="bn">쿠타 비치 산책</span><span class="bs">차 8분 (도보 31분)</span></button><button class="blk short" type="button" data-day="1" data-i="2" style="grid-row:3 / span 1;--c:#8a8f88" aria-label="체크아웃 준비 · 짐 정리 상세 보기"><span class="bt">🌙 10:00–11:00</span><span class="bn">체크아웃 준비 · 짐 정리</span><span class="bs">Abianbase, Kuta</span></button><button class="blk short" type="button" data-day="1" data-i="3" style="grid-row:4 / span 1;--c:#a9822a" aria-label="몬티고로 이동 · 짐 맡기기 상세 보기"><span class="bt">🚐 11:00–12:00</span><span class="bn">몬티고로 이동 · 짐 맡기기</span><span class="bs">차 26분</span></button><button class="blk" type="button" data-day="1" data-i="4" style="grid-row:5 / span 4;--c:#c8573d" aria-label="KU DE TA 크리스마스 런치 상세 보기"><span class="bt">🍽 12:00–16:00</span><span class="bn">KU DE TA 크리스마스 런치</span><span class="bs">도보 14분</span></button><button class="blk short" type="button" data-day="1" data-i="5" style="grid-row:9 / span 1;--c:#9a6b8f" aria-label="글로 살롱 머리 땋기 상세 보기"><span class="bt">💆 16:00–17:00</span><span class="bn">글로 살롱 머리 땋기</span><span class="bs">도보 10분</span></button><button class="blk short" type="button" data-day="1" data-i="6" style="grid-row:10 / span 1;--c:#b07a3c" aria-label="스미냑 빌리지 · 카유 아야 상세 보기"><span class="bt">🛍 17:00–18:00</span><span class="bn">스미냑 빌리지 · 카유 아야</span><span class="bs">차 5분 / 도보 12분</span></button><button class="blk short" type="button" data-day="1" data-i="7" style="grid-row:11 / span 1;--c:#1f5f4a" aria-label="몬티고 체크인 · 풀 상세 보기"><span class="bt">🏨 18:00–19:00</span><span class="bn">몬티고 체크인 · 풀</span><span class="bs">Petitenget, Seminyak</span></button><button class="blk" type="button" data-day="1" data-i="8" style="grid-row:12 / span 2;--c:#c8573d" aria-label="리조트에서 저녁 상세 보기"><span class="bt">🍽 19:00–20:30</span><span class="bn">리조트에서 저녁</span><span class="bs">Petitenget, Seminyak</span></button><button class="blk" type="button" data-day="1" data-i="9" style="grid-row:13 / span 2;--c:#9a6b8f" aria-label="테라 스파 (부모 교대) 상세 보기"><span class="bt">💆 20:30–22:00</span><span class="bn">테라 스파 (부모 교대)</span><span class="bs">차 5분</span></button></div>
+    <div class="daynote"><b>이 날의 메모</b><p>짐을 옮기는 날이라 오전은 가볍게. 11:00 체크아웃 → 11:30 몬티고에 짐만 맡기고 런치로 이동합니다.</p></div>
+    <div class="daynav">
+      <button type="button" class="ghost" data-jump="d1224">← 12/24</button>
+      <button type="button" class="ghost" data-jump="d1226">12/26 →</button>
+    </div>
+  </section>
+  <section class="view dayview" id="d1226" hidden>
+    <div class="dayhead">
+      <div class="dh-left"><span class="dh-date">12/26</span><span class="dh-dow">토요일</span><span class="dh-theme">여유</span></div>
+      <h2>스미냑 · 포테이토 헤드 데이</h2>
+      <div class="dh-base">🏨 몬티고 리조트 스미냑</div>
+      <div class="hls"><span class="hlchip">킬로 키친 아침</span><span class="hlchip">Sun Lawn 3시간</span><span class="hlchip">페티텐게트 노을</span></div>
+    </div>
+    <div class="mapcard"><div class="map" id="map-d1226"></div><div class="maplegend"><span><i style="background:#1f5f4a"></i>숙소</span><span><i style="background:#7a5ea8"></i>관광</span><span><i style="background:#c8573d"></i>식사·이벤트</span><span><i style="background:#2f6f9e"></i>해변·항공</span><span><i class="line"></i>이동 동선</span></div></div>
+    <div class="tgrid" style="--rows:14"><div class="hcell" style="grid-row:1">08:00</div><div class="hcell" style="grid-row:2">09:00</div><div class="hcell" style="grid-row:3">10:00</div><div class="hcell" style="grid-row:4">11:00</div><div class="hcell" style="grid-row:5">12:00</div><div class="hcell" style="grid-row:6">13:00</div><div class="hcell" style="grid-row:7">14:00</div><div class="hcell" style="grid-row:8">15:00</div><div class="hcell" style="grid-row:9">16:00</div><div class="hcell" style="grid-row:10">17:00</div><div class="hcell" style="grid-row:11">18:00</div><div class="hcell" style="grid-row:12">19:00</div><div class="hcell" style="grid-row:13">20:00</div><div class="hcell" style="grid-row:14">21:00</div><button class="blk" type="button" data-day="2" data-i="0" style="grid-row:1 / span 2;--c:#c8573d" aria-label="킬로 키친 아침 상세 보기"><span class="bt">🍽 08:00–09:30</span><span class="bn">킬로 키친 아침</span><span class="bs">차 5분</span></button><button class="blk" type="button" data-day="2" data-i="1" style="grid-row:2 / span 3;--c:#2f8f9e" aria-label="몬티고 메인 풀 상세 보기"><span class="bt">🏊 09:30–11:30</span><span class="bn">몬티고 메인 풀</span><span class="bs">Petitenget, Seminyak</span></button><button class="blk" type="button" data-day="2" data-i="2" style="grid-row:4 / span 2;--c:#8a8f88" aria-label="샤워 · 준비 상세 보기"><span class="bt">🌙 11:30–12:30</span><span class="bn">샤워 · 준비</span><span class="bs">Petitenget, Seminyak</span></button><button class="blk" type="button" data-day="2" data-i="3" style="grid-row:5 / span 4;--c:#c8573d" aria-label="데사 포테이토 헤드 Sun Lawn 상세 보기"><span class="bt">🍽 12:30–15:30</span><span class="bn">데사 포테이토 헤드 Sun Lawn</span><span class="bs">도보 5분</span></button><button class="blk" type="button" data-day="2" data-i="4" style="grid-row:8 / span 2;--c:#7a5ea8" aria-label="페티텐게트 비치 노을 상세 보기"><span class="bt">📍 15:30–17:00</span><span class="bn">페티텐게트 비치 노을</span><span class="bs">도보 6분</span></button><button class="blk short" type="button" data-day="2" data-i="5" style="grid-row:10 / span 1;--c:#8a8f88" aria-label="리조트 복귀 · 샤워 상세 보기"><span class="bt">🌙 17:00–18:00</span><span class="bn">리조트 복귀 · 샤워</span><span class="bs">Petitenget, Seminyak</span></button><button class="blk" type="button" data-day="2" data-i="6" style="grid-row:11 / span 2;--c:#c8573d" aria-label="스미냑 저녁 상세 보기"><span class="bt">🍽 18:00–19:30</span><span class="bn">스미냑 저녁</span><span class="bs">도보 5~15분</span></button><button class="blk" type="button" data-day="2" data-i="7" style="grid-row:12 / span 3;--c:#8a8f88" aria-label="자녀 취침 · 부모 휴식 상세 보기"><span class="bt">🌙 19:30–21:30</span><span class="bn">자녀 취침 · 부모 휴식</span><span class="bs">Petitenget, Seminyak</span></button></div>
+    <div class="daynote"><b>이 날의 메모</b><p>이동이 없는 날. 오전은 리조트 풀, 오후는 포테이토 헤드, 저녁은 해변 노을로 마무리합니다.</p></div>
+    <div class="daynav">
+      <button type="button" class="ghost" data-jump="d1225">← 12/25</button>
+      <button type="button" class="ghost" data-jump="d1227">12/27 →</button>
+    </div>
+  </section>
+  <section class="view dayview" id="d1227" hidden>
+    <div class="dayhead">
+      <div class="dh-left"><span class="dh-date">12/27</span><span class="dh-dow">일요일</span><span class="dh-theme">숙소 이동</span></div>
+      <h2>스미냑 → 따나롯 → 우붓</h2>
+      <div class="dh-base">🏨 카자네 무아 우붓</div>
+      <div class="hls"><span class="hlchip">따나롯 사원</span><span class="hlchip">우붓 이동 71분</span><span class="hlchip">카자네 체크인</span></div>
+    </div>
+    <div class="mapcard"><div class="map" id="map-d1227"></div><div class="maplegend"><span><i style="background:#1f5f4a"></i>숙소</span><span><i style="background:#7a5ea8"></i>관광</span><span><i style="background:#c8573d"></i>식사·이벤트</span><span><i style="background:#2f6f9e"></i>해변·항공</span><span><i class="line"></i>이동 동선</span></div></div>
+    <div class="tgrid" style="--rows:14"><div class="hcell" style="grid-row:1">08:00</div><div class="hcell" style="grid-row:2">09:00</div><div class="hcell" style="grid-row:3">10:00</div><div class="hcell" style="grid-row:4">11:00</div><div class="hcell" style="grid-row:5">12:00</div><div class="hcell" style="grid-row:6">13:00</div><div class="hcell" style="grid-row:7">14:00</div><div class="hcell" style="grid-row:8">15:00</div><div class="hcell" style="grid-row:9">16:00</div><div class="hcell" style="grid-row:10">17:00</div><div class="hcell" style="grid-row:11">18:00</div><div class="hcell" style="grid-row:12">19:00</div><div class="hcell" style="grid-row:13">20:00</div><div class="hcell" style="grid-row:14">21:00</div><button class="blk short" type="button" data-day="3" data-i="0" style="grid-row:1 / span 1;--c:#c8573d" aria-label="몬티고 조식 상세 보기"><span class="bt">🍽 08:00–09:00</span><span class="bn">몬티고 조식</span><span class="bs">Petitenget, Seminyak</span></button><button class="blk" type="button" data-day="3" data-i="1" style="grid-row:2 / span 2;--c:#2f8f9e" aria-label="마지막 풀 · 짐 정리 상세 보기"><span class="bt">🏊 09:00–10:30</span><span class="bn">마지막 풀 · 짐 정리</span><span class="bs">Petitenget, Seminyak</span></button><button class="blk short" type="button" data-day="3" data-i="2" style="grid-row:3 / span 1;--c:#8a8f88" aria-label="체크아웃 상세 보기"><span class="bt">🌙 10:30–11:00</span><span class="bn">체크아웃</span><span class="bs">Petitenget, Seminyak</span></button><button class="blk short" type="button" data-day="3" data-i="3" style="grid-row:4 / span 1;--c:#a9822a" aria-label="따나롯으로 이동 상세 보기"><span class="bt">🚐 11:00–12:00</span><span class="bn">따나롯으로 이동</span><span class="bs">차 39분</span></button><button class="blk" type="button" data-day="3" data-i="4" style="grid-row:5 / span 2;--c:#7a5ea8" aria-label="따나롯 사원 · 점심 상세 보기"><span class="bt">📍 12:00–14:00</span><span class="bn">따나롯 사원 · 점심</span><span class="bs">Beraban, Tabanan</span></button><button class="blk" type="button" data-day="3" data-i="5" style="grid-row:7 / span 2;--c:#a9822a" aria-label="우붓으로 이동 상세 보기"><span class="bt">🚐 14:00–15:30</span><span class="bn">우붓으로 이동</span><span class="bs">차 71분</span></button><button class="blk" type="button" data-day="3" data-i="6" style="grid-row:8 / span 2;--c:#1f5f4a" aria-label="카자네 무아 체크인 상세 보기"><span class="bt">🏨 15:30–16:30</span><span class="bn">카자네 무아 체크인</span><span class="bs">Jl. Monkey Forest, Ubud</span></button><button class="blk" type="button" data-day="3" data-i="7" style="grid-row:9 / span 3;--c:#7a5ea8" aria-label="우붓 왕궁 · 시장 상세 보기"><span class="bt">📍 16:30–18:30</span><span class="bn">우붓 왕궁 · 시장</span><span class="bs">도보 10분</span></button><button class="blk" type="button" data-day="3" data-i="8" style="grid-row:11 / span 2;--c:#c8573d" aria-label="우붓 저녁 상세 보기"><span class="bt">🍽 18:30–20:00</span><span class="bn">우붓 저녁</span><span class="bs">도보 10분</span></button><button class="blk" type="button" data-day="3" data-i="9" style="grid-row:13 / span 2;--c:#8a8f88" aria-label="카자네에서 휴식 상세 보기"><span class="bt">🌙 20:00–22:00</span><span class="bn">카자네에서 휴식</span><span class="bs">Jl. Monkey Forest, Ubud</span></button></div>
+    <div class="daynote"><b>이 날의 메모</b><p>12/27은 스미냑에서 우붓으로 넘어가는 날. 이동길에 따나롯 사원을 넣어 12:00~14:00에 들렀다가 14:00에 출발해 15:15 전후 우붓 도착을 목표로 합니다.</p></div>
+    <div class="daynav">
+      <button type="button" class="ghost" data-jump="d1226">← 12/26</button>
+      <button type="button" class="ghost" data-jump="d1228">12/28 →</button>
+    </div>
+  </section>
+  <section class="view dayview" id="d1228" hidden>
+    <div class="dayhead">
+      <div class="dh-left"><span class="dh-date">12/28</span><span class="dh-dow">월요일</span><span class="dh-theme">우붓</span></div>
+      <h2>우붓 마을 · 몽키 포레스트</h2>
+      <div class="dh-base">🏨 카자네 무아 우붓</div>
+      <div class="hls"><span class="hlchip">우붓 시장</span><span class="hlchip">몽키 포레스트</span><span class="hlchip">카자네 풀</span></div>
+    </div>
+    <div class="mapcard"><div class="map" id="map-d1228"></div><div class="maplegend"><span><i style="background:#1f5f4a"></i>숙소</span><span><i style="background:#7a5ea8"></i>관광</span><span><i style="background:#c8573d"></i>식사·이벤트</span><span><i style="background:#2f6f9e"></i>해변·항공</span><span><i class="line"></i>이동 동선</span></div></div>
+    <div class="tgrid" style="--rows:14"><div class="hcell" style="grid-row:1">08:00</div><div class="hcell" style="grid-row:2">09:00</div><div class="hcell" style="grid-row:3">10:00</div><div class="hcell" style="grid-row:4">11:00</div><div class="hcell" style="grid-row:5">12:00</div><div class="hcell" style="grid-row:6">13:00</div><div class="hcell" style="grid-row:7">14:00</div><div class="hcell" style="grid-row:8">15:00</div><div class="hcell" style="grid-row:9">16:00</div><div class="hcell" style="grid-row:10">17:00</div><div class="hcell" style="grid-row:11">18:00</div><div class="hcell" style="grid-row:12">19:00</div><div class="hcell" style="grid-row:13">20:00</div><div class="hcell" style="grid-row:14">21:00</div><button class="blk short" type="button" data-day="4" data-i="0" style="grid-row:1 / span 1;--c:#c8573d" aria-label="카자네 조식 상세 보기"><span class="bt">🍽 08:00–09:00</span><span class="bn">카자네 조식</span><span class="bs">Jl. Monkey Forest, Ubud</span></button><button class="blk" type="button" data-day="4" data-i="1" style="grid-row:2 / span 2;--c:#b07a3c" aria-label="우붓 시장 · 골목 상세 보기"><span class="bt">🛍 09:00–10:30</span><span class="bn">우붓 시장 · 골목</span><span class="bs">도보 10분</span></button><button class="blk" type="button" data-day="4" data-i="2" style="grid-row:3 / span 2;--c:#7a5ea8" aria-label="우붓 왕궁 상세 보기"><span class="bt">📍 10:30–11:30</span><span class="bn">우붓 왕궁</span><span class="bs">도보 2분</span></button><button class="blk" type="button" data-day="4" data-i="3" style="grid-row:4 / span 2;--c:#c8573d" aria-label="우붓 점심 상세 보기"><span class="bt">🍽 11:30–13:00</span><span class="bn">우붓 점심</span><span class="bs">도보 5분</span></button><button class="blk" type="button" data-day="4" data-i="4" style="grid-row:6 / span 2;--c:#2f8f9e" aria-label="카자네 풀 · 낮잠 상세 보기"><span class="bt">🏊 13:00–15:00</span><span class="bn">카자네 풀 · 낮잠</span><span class="bs">Jl. Monkey Forest, Ubud</span></button><button class="blk" type="button" data-day="4" data-i="5" style="grid-row:8 / span 2;--c:#7a5ea8" aria-label="몽키 포레스트 상세 보기"><span class="bt">📍 15:00–16:30</span><span class="bn">몽키 포레스트</span><span class="bs">도보 13분</span></button><button class="blk" type="button" data-day="4" data-i="6" style="grid-row:9 / span 2;--c:#8a8f88" aria-label="카자네 복귀 · 휴식 상세 보기"><span class="bt">🌙 16:30–18:00</span><span class="bn">카자네 복귀 · 휴식</span><span class="bs">Jl. Monkey Forest, Ubud</span></button><button class="blk" type="button" data-day="4" data-i="7" style="grid-row:11 / span 2;--c:#c8573d" aria-label="우붓 저녁 상세 보기"><span class="bt">🍽 18:00–19:30</span><span class="bn">우붓 저녁</span><span class="bs">도보 10분</span></button><button class="blk" type="button" data-day="4" data-i="8" style="grid-row:12 / span 3;--c:#8a8f88" aria-label="자녀 취침 상세 보기"><span class="bt">🌙 19:30–21:30</span><span class="bn">자녀 취침</span><span class="bs">Jl. Monkey Forest, Ubud</span></button></div>
+    <div class="daynote"><b>이 날의 메모</b><p>우붓 중심은 걸어서 다 돌 수 있습니다. 더운 낮에는 리조트로 돌아와 쉬고, 오후 늦게 원숭이 숲에 갑니다.</p></div>
+    <div class="daynav">
+      <button type="button" class="ghost" data-jump="d1227">← 12/27</button>
+      <button type="button" class="ghost" data-jump="d1229">12/29 →</button>
+    </div>
+  </section>
+  <section class="view dayview" id="d1229" hidden>
+    <div class="dayhead">
+      <div class="dh-left"><span class="dh-date">12/29</span><span class="dh-dow">화요일</span><span class="dh-theme">우붓</span></div>
+      <h2>뜨갈랄랑 · 우붓 스파</h2>
+      <div class="dh-base">🏨 카자네 무아 우붓</div>
+      <div class="hls"><span class="hlchip">계단식 논</span><span class="hlchip">우붓 스파</span><span class="hlchip">마지막 우붓 밤</span></div>
+    </div>
+    <div class="mapcard"><div class="map" id="map-d1229"></div><div class="maplegend"><span><i style="background:#1f5f4a"></i>숙소</span><span><i style="background:#7a5ea8"></i>관광</span><span><i style="background:#c8573d"></i>식사·이벤트</span><span><i style="background:#2f6f9e"></i>해변·항공</span><span><i class="line"></i>이동 동선</span></div></div>
+    <div class="tgrid" style="--rows:14"><div class="hcell" style="grid-row:1">08:00</div><div class="hcell" style="grid-row:2">09:00</div><div class="hcell" style="grid-row:3">10:00</div><div class="hcell" style="grid-row:4">11:00</div><div class="hcell" style="grid-row:5">12:00</div><div class="hcell" style="grid-row:6">13:00</div><div class="hcell" style="grid-row:7">14:00</div><div class="hcell" style="grid-row:8">15:00</div><div class="hcell" style="grid-row:9">16:00</div><div class="hcell" style="grid-row:10">17:00</div><div class="hcell" style="grid-row:11">18:00</div><div class="hcell" style="grid-row:12">19:00</div><div class="hcell" style="grid-row:13">20:00</div><div class="hcell" style="grid-row:14">21:00</div><button class="blk short" type="button" data-day="5" data-i="0" style="grid-row:1 / span 1;--c:#c8573d" aria-label="카자네 조식 상세 보기"><span class="bt">🍽 08:00–09:00</span><span class="bn">카자네 조식</span><span class="bs">Jl. Monkey Forest, Ubud</span></button><button class="blk" type="button" data-day="5" data-i="1" style="grid-row:2 / span 3;--c:#7a5ea8" aria-label="뜨갈랄랑 라이스 테라스 상세 보기"><span class="bt">📍 09:00–11:30</span><span class="bn">뜨갈랄랑 라이스 테라스</span><span class="bs">차 24분</span></button><button class="blk" type="button" data-day="5" data-i="2" style="grid-row:4 / span 2;--c:#c8573d" aria-label="점심 상세 보기"><span class="bt">🍽 11:30–13:00</span><span class="bn">점심</span><span class="bs">차 24분</span></button><button class="blk" type="button" data-day="5" data-i="3" style="grid-row:6 / span 2;--c:#2f8f9e" aria-label="카자네 풀 · 낮잠 상세 보기"><span class="bt">🏊 13:00–15:00</span><span class="bn">카자네 풀 · 낮잠</span><span class="bs">Jl. Monkey Forest, Ubud</span></button><button class="blk" type="button" data-day="5" data-i="4" style="grid-row:8 / span 2;--c:#9a6b8f" aria-label="우붓 스파 (부모 교대) 상세 보기"><span class="bt">💆 15:00–17:00</span><span class="bn">우붓 스파 (부모 교대)</span><span class="bs">도보 10~15분</span></button><button class="blk" type="button" data-day="5" data-i="5" style="grid-row:10 / span 2;--c:#8a8f88" aria-label="우붓 카페 산책 상세 보기"><span class="bt">🌙 17:00–18:30</span><span class="bn">우붓 카페 산책</span><span class="bs">도보 10분</span></button><button class="blk" type="button" data-day="5" data-i="6" style="grid-row:11 / span 2;--c:#c8573d" aria-label="우붓 마지막 저녁 상세 보기"><span class="bt">🍽 18:30–20:00</span><span class="bn">우붓 마지막 저녁</span><span class="bs">도보 10분</span></button><button class="blk" type="button" data-day="5" data-i="7" style="grid-row:13 / span 2;--c:#8a8f88" aria-label="짐 정리 상세 보기"><span class="bt">🌙 20:00–22:00</span><span class="bn">짐 정리</span><span class="bs">Jl. Monkey Forest, Ubud</span></button></div>
+    <div class="daynote"><b>이 날의 메모</b><p>오전에 나가 점심 전에 돌아옵니다. 오후는 스파와 휴식, 저녁은 우붓에서 마지막 식사.</p></div>
+    <div class="daynav">
+      <button type="button" class="ghost" data-jump="d1228">← 12/28</button>
+      <button type="button" class="ghost" data-jump="d1230">12/30 →</button>
+    </div>
+  </section>
+  <section class="view dayview" id="d1230" hidden>
+    <div class="dayhead">
+      <div class="dh-left"><span class="dh-date">12/30</span><span class="dh-dow">수요일</span><span class="dh-theme">숙소 이동</span></div>
+      <h2>우붓 → 뜨게누간 → 누사두아</h2>
+      <div class="dh-base">🏨 콘래드 발리</div>
+      <div class="hls"><span class="hlchip">뜨게누간 폭포</span><span class="hlchip">콘래드 체크인</span><span class="hlchip">누사두아 첫 저녁</span></div>
+    </div>
+    <div class="mapcard"><div class="map" id="map-d1230"></div><div class="maplegend"><span><i style="background:#1f5f4a"></i>숙소</span><span><i style="background:#7a5ea8"></i>관광</span><span><i style="background:#c8573d"></i>식사·이벤트</span><span><i style="background:#2f6f9e"></i>해변·항공</span><span><i class="line"></i>이동 동선</span></div></div>
+    <div class="tgrid" style="--rows:14"><div class="hcell" style="grid-row:1">08:00</div><div class="hcell" style="grid-row:2">09:00</div><div class="hcell" style="grid-row:3">10:00</div><div class="hcell" style="grid-row:4">11:00</div><div class="hcell" style="grid-row:5">12:00</div><div class="hcell" style="grid-row:6">13:00</div><div class="hcell" style="grid-row:7">14:00</div><div class="hcell" style="grid-row:8">15:00</div><div class="hcell" style="grid-row:9">16:00</div><div class="hcell" style="grid-row:10">17:00</div><div class="hcell" style="grid-row:11">18:00</div><div class="hcell" style="grid-row:12">19:00</div><div class="hcell" style="grid-row:13">20:00</div><div class="hcell" style="grid-row:14">21:00</div><button class="blk short" type="button" data-day="6" data-i="0" style="grid-row:1 / span 1;--c:#c8573d" aria-label="카자네 조식 상세 보기"><span class="bt">🍽 08:00–09:00</span><span class="bn">카자네 조식</span><span class="bs">Jl. Monkey Forest, Ubud</span></button><button class="blk short" type="button" data-day="6" data-i="1" style="grid-row:2 / span 1;--c:#8a8f88" aria-label="체크아웃 상세 보기"><span class="bt">🌙 09:00–09:30</span><span class="bn">체크아웃</span><span class="bs">Jl. Monkey Forest, Ubud</span></button><button class="blk short" type="button" data-day="6" data-i="2" style="grid-row:2 / span 1;--c:#a9822a" aria-label="뜨게누간으로 이동 상세 보기"><span class="bt">🚐 09:30–10:00</span><span class="bn">뜨게누간으로 이동</span><span class="bs">차 28분</span></button><button class="blk" type="button" data-day="6" data-i="3" style="grid-row:3 / span 2;--c:#7a5ea8" aria-label="뜨게누간 폭포 상세 보기"><span class="bt">📍 10:00–11:30</span><span class="bn">뜨게누간 폭포</span><span class="bs">Kemenuh, Sukawati</span></button><button class="blk" type="button" data-day="6" data-i="4" style="grid-row:4 / span 2;--c:#a9822a" aria-label="콘래드로 이동 상세 보기"><span class="bt">🚐 11:30–13:00</span><span class="bn">콘래드로 이동</span><span class="bs">차 67분</span></button><button class="blk" type="button" data-day="6" data-i="5" style="grid-row:6 / span 2;--c:#1f5f4a" aria-label="콘래드 체크인 · 점심 상세 보기"><span class="bt">🏨 13:00–15:00</span><span class="bn">콘래드 체크인 · 점심</span><span class="bs">Tanjung, Benoa · Nusa Dua</span></button><button class="blk" type="button" data-day="6" data-i="6" style="grid-row:8 / span 2;--c:#2f8f9e" aria-label="라군 풀 · 모래사장 풀 상세 보기"><span class="bt">🏊 15:00–17:00</span><span class="bn">라군 풀 · 모래사장 풀</span><span class="bs">Tanjung, Benoa · Nusa Dua</span></button><button class="blk short" type="button" data-day="6" data-i="7" style="grid-row:10 / span 1;--c:#8a8f88" aria-label="방에서 휴식 상세 보기"><span class="bt">🌙 17:00–18:00</span><span class="bn">방에서 휴식</span><span class="bs">Tanjung, Benoa · Nusa Dua</span></button><button class="blk" type="button" data-day="6" data-i="8" style="grid-row:11 / span 2;--c:#c8573d" aria-label="누사두아 첫 저녁 상세 보기"><span class="bt">🍽 18:00–19:30</span><span class="bn">누사두아 첫 저녁</span><span class="bs">도보 5분</span></button><button class="blk" type="button" data-day="6" data-i="9" style="grid-row:12 / span 3;--c:#8a8f88" aria-label="리조트 산책 · 취침 상세 보기"><span class="bt">🌙 19:30–21:30</span><span class="bn">리조트 산책 · 취침</span><span class="bs">Tanjung, Benoa · Nusa Dua</span></button></div>
+    <div class="daynote"><b>이 날의 메모</b><p>12/30 이동은 오전 9시 30분 출발이 핵심. 폭포 1시간 20분, 이동 67분이면 13:00 전후 콘래드 도착입니다.</p></div>
+    <div class="daynav">
+      <button type="button" class="ghost" data-jump="d1229">← 12/29</button>
+      <button type="button" class="ghost" data-jump="d1231">12/31 →</button>
+    </div>
+  </section>
+  <section class="view dayview" id="d1231" hidden>
+    <div class="dayhead">
+      <div class="dh-left"><span class="dh-date">12/31</span><span class="dh-dow">목요일</span><span class="dh-theme">연말</span></div>
+      <h2>누사두아 · 송년의 밤</h2>
+      <div class="dh-base">🏨 콘래드 발리</div>
+      <div class="hls"><span class="hlchip">키즈클럽</span><span class="hlchip">연말 디너</span><span class="hlchip">카운트다운</span></div>
+    </div>
+    <div class="mapcard"><div class="map" id="map-d1231"></div><div class="maplegend"><span><i style="background:#1f5f4a"></i>숙소</span><span><i style="background:#7a5ea8"></i>관광</span><span><i style="background:#c8573d"></i>식사·이벤트</span><span><i style="background:#2f6f9e"></i>해변·항공</span><span><i class="line"></i>이동 동선</span></div></div>
+    <div class="tgrid" style="--rows:16"><div class="hcell" style="grid-row:1">08:00</div><div class="hcell" style="grid-row:2">09:00</div><div class="hcell" style="grid-row:3">10:00</div><div class="hcell" style="grid-row:4">11:00</div><div class="hcell" style="grid-row:5">12:00</div><div class="hcell" style="grid-row:6">13:00</div><div class="hcell" style="grid-row:7">14:00</div><div class="hcell" style="grid-row:8">15:00</div><div class="hcell" style="grid-row:9">16:00</div><div class="hcell" style="grid-row:10">17:00</div><div class="hcell" style="grid-row:11">18:00</div><div class="hcell" style="grid-row:12">19:00</div><div class="hcell" style="grid-row:13">20:00</div><div class="hcell" style="grid-row:14">21:00</div><div class="hcell" style="grid-row:15">22:00</div><div class="hcell" style="grid-row:16">23:00</div><button class="blk" type="button" data-day="7" data-i="0" style="grid-row:1 / span 2;--c:#c8573d" aria-label="콘래드 조식 상세 보기"><span class="bt">🍽 08:00–09:30</span><span class="bn">콘래드 조식</span><span class="bs">Tanjung, Benoa · Nusa Dua</span></button><button class="blk" type="button" data-day="7" data-i="1" style="grid-row:2 / span 3;--c:#2f8f9e" aria-label="키즈클럽 · 풀 상세 보기"><span class="bt">🏊 09:30–12:00</span><span class="bn">키즈클럽 · 풀</span><span class="bs">Tanjung, Benoa · Nusa Dua</span></button><button class="blk" type="button" data-day="7" data-i="2" style="grid-row:5 / span 2;--c:#c8573d" aria-label="점심 상세 보기"><span class="bt">🍽 12:00–13:30</span><span class="bn">점심</span><span class="bs">차 8분</span></button><button class="blk" type="button" data-day="7" data-i="3" style="grid-row:6 / span 3;--c:#2f6f9e" aria-label="리조트 비치 · 수영 상세 보기"><span class="bt">🏖 13:30–16:00</span><span class="bn">리조트 비치 · 수영</span><span class="bs">도보 5분</span></button><button class="blk" type="button" data-day="7" data-i="4" style="grid-row:9 / span 2;--c:#8a8f88" aria-label="휴식 · 저녁 준비 상세 보기"><span class="bt">🌙 16:00–18:00</span><span class="bn">휴식 · 저녁 준비</span><span class="bs">Tanjung, Benoa · Nusa Dua</span></button><button class="blk" type="button" data-day="7" data-i="5" style="grid-row:11 / span 2;--c:#c8573d" aria-label="송년 디너 상세 보기"><span class="bt">🍽 18:00–20:00</span><span class="bn">송년 디너</span><span class="bs">Tanjung, Benoa · Nusa Dua</span></button><button class="blk" type="button" data-day="7" data-i="6" style="grid-row:13 / span 2;--c:#c8573d" aria-label="이스트 라운지 카운트다운 상세 보기"><span class="bt">🎉 20:00–22:00</span><span class="bn">이스트 라운지 카운트다운</span><span class="bs">Tanjung, Benoa · Nusa Dua</span></button><button class="blk" type="button" data-day="7" data-i="7" style="grid-row:15 / span 2;--c:#8a8f88" aria-label="새해 인사 · 취침 상세 보기"><span class="bt">🌙 22:00–24:00</span><span class="bn">새해 인사 · 취침</span><span class="bs">Tanjung, Benoa · Nusa Dua</span></button></div>
+    <div class="daynote"><b>이 날의 메모</b><p>12/31 디너와 이스트 라운지 파티는 만 5세 동반·요금 확인이 끝나지 않았습니다. 예약 전에 호텔에 한 번 더 확인이 필요합니다.</p></div>
+    <div class="daynav">
+      <button type="button" class="ghost" data-jump="d1230">← 12/30</button>
+      <button type="button" class="ghost" data-jump="d0101">1/1 →</button>
+    </div>
+  </section>
+  <section class="view dayview" id="d0101" hidden>
+    <div class="dayhead">
+      <div class="dh-left"><span class="dh-date">1/1</span><span class="dh-dow">금요일</span><span class="dh-theme">휴식</span></div>
+      <h2>새해 첫날 · 누사두아</h2>
+      <div class="dh-base">🏨 콘래드 발리</div>
+      <div class="hls"><span class="hlchip">늦은 아침</span><span class="hlchip">발리 컬렉션</span><span class="hlchip">해변 산책</span></div>
+    </div>
+    <div class="mapcard"><div class="map" id="map-d0101"></div><div class="maplegend"><span><i style="background:#1f5f4a"></i>숙소</span><span><i style="background:#7a5ea8"></i>관광</span><span><i style="background:#c8573d"></i>식사·이벤트</span><span><i style="background:#2f6f9e"></i>해변·항공</span><span><i class="line"></i>이동 동선</span></div></div>
+    <div class="tgrid" style="--rows:13"><div class="hcell" style="grid-row:1">09:00</div><div class="hcell" style="grid-row:2">10:00</div><div class="hcell" style="grid-row:3">11:00</div><div class="hcell" style="grid-row:4">12:00</div><div class="hcell" style="grid-row:5">13:00</div><div class="hcell" style="grid-row:6">14:00</div><div class="hcell" style="grid-row:7">15:00</div><div class="hcell" style="grid-row:8">16:00</div><div class="hcell" style="grid-row:9">17:00</div><div class="hcell" style="grid-row:10">18:00</div><div class="hcell" style="grid-row:11">19:00</div><div class="hcell" style="grid-row:12">20:00</div><div class="hcell" style="grid-row:13">21:00</div><button class="blk" type="button" data-day="8" data-i="0" style="grid-row:1 / span 2;--c:#c8573d" aria-label="늦은 조식 상세 보기"><span class="bt">🍽 09:00–10:30</span><span class="bn">늦은 조식</span><span class="bs">Tanjung, Benoa · Nusa Dua</span></button><button class="blk" type="button" data-day="8" data-i="1" style="grid-row:2 / span 3;--c:#b07a3c" aria-label="발리 컬렉션 상세 보기"><span class="bt">🛍 10:30–12:30</span><span class="bn">발리 컬렉션</span><span class="bs">차 8분</span></button><button class="blk" type="button" data-day="8" data-i="2" style="grid-row:4 / span 2;--c:#c8573d" aria-label="점심 상세 보기"><span class="bt">🍽 12:30–14:00</span><span class="bn">점심</span><span class="bs">도보 3분</span></button><button class="blk" type="button" data-day="8" data-i="3" style="grid-row:6 / span 3;--c:#2f6f9e" aria-label="누사두아 비치 · 풀 상세 보기"><span class="bt">🏖 14:00–16:30</span><span class="bn">누사두아 비치 · 풀</span><span class="bs">차 8분</span></button><button class="blk" type="button" data-day="8" data-i="4" style="grid-row:8 / span 2;--c:#8a8f88" aria-label="휴식 상세 보기"><span class="bt">🌙 16:30–18:00</span><span class="bn">휴식</span><span class="bs">Tanjung, Benoa · Nusa Dua</span></button><button class="blk" type="button" data-day="8" data-i="5" style="grid-row:10 / span 2;--c:#c8573d" aria-label="저녁 상세 보기"><span class="bt">🍽 18:00–19:30</span><span class="bn">저녁</span><span class="bs">Tanjung, Benoa · Nusa Dua</span></button><button class="blk" type="button" data-day="8" data-i="6" style="grid-row:11 / span 3;--c:#8a8f88" aria-label="자녀 취침 상세 보기"><span class="bt">🌙 19:30–21:30</span><span class="bn">자녀 취침</span><span class="bs">Tanjung, Benoa · Nusa Dua</span></button></div>
+    <div class="daynote"><b>이 날의 메모</b><p>전날 늦게 잤으니 오전은 비워 둡니다. 오후에 발리 컬렉션과 해변.</p></div>
+    <div class="daynav">
+      <button type="button" class="ghost" data-jump="d1231">← 12/31</button>
+      <button type="button" class="ghost" data-jump="d0102">1/2 →</button>
+    </div>
+  </section>
+  <section class="view dayview" id="d0102" hidden>
+    <div class="dayhead">
+      <div class="dh-left"><span class="dh-date">1/2</span><span class="dh-dow">토요일</span><span class="dh-theme">휴식</span></div>
+      <h2>누사두아 · 물놀이 데이</h2>
+      <div class="dh-base">🏨 콘래드 발리</div>
+      <div class="hls"><span class="hlchip">라군 풀</span><span class="hlchip">낮잠</span><span class="hlchip">해변 노을</span></div>
+    </div>
+    <div class="mapcard"><div class="map" id="map-d0102"></div><div class="maplegend"><span><i style="background:#1f5f4a"></i>숙소</span><span><i style="background:#7a5ea8"></i>관광</span><span><i style="background:#c8573d"></i>식사·이벤트</span><span><i style="background:#2f6f9e"></i>해변·항공</span><span><i class="line"></i>이동 동선</span></div></div>
+    <div class="tgrid" style="--rows:13"><div class="hcell" style="grid-row:1">08:00</div><div class="hcell" style="grid-row:2">09:00</div><div class="hcell" style="grid-row:3">10:00</div><div class="hcell" style="grid-row:4">11:00</div><div class="hcell" style="grid-row:5">12:00</div><div class="hcell" style="grid-row:6">13:00</div><div class="hcell" style="grid-row:7">14:00</div><div class="hcell" style="grid-row:8">15:00</div><div class="hcell" style="grid-row:9">16:00</div><div class="hcell" style="grid-row:10">17:00</div><div class="hcell" style="grid-row:11">18:00</div><div class="hcell" style="grid-row:12">19:00</div><div class="hcell" style="grid-row:13">20:00</div><button class="blk short" type="button" data-day="9" data-i="0" style="grid-row:1 / span 1;--c:#c8573d" aria-label="조식 상세 보기"><span class="bt">🍽 08:00–09:00</span><span class="bn">조식</span><span class="bs">Tanjung, Benoa · Nusa Dua</span></button><button class="blk" type="button" data-day="9" data-i="1" style="grid-row:2 / span 3;--c:#2f8f9e" aria-label="라군 풀 · 워터슬라이드 상세 보기"><span class="bt">🏊 09:00–11:30</span><span class="bn">라군 풀 · 워터슬라이드</span><span class="bs">Tanjung, Benoa · Nusa Dua</span></button><button class="blk" type="button" data-day="9" data-i="2" style="grid-row:4 / span 2;--c:#8a8f88" aria-label="샤워 · 옷 갈아입기 상세 보기"><span class="bt">🌙 11:30–12:30</span><span class="bn">샤워 · 옷 갈아입기</span><span class="bs">Tanjung, Benoa · Nusa Dua</span></button><button class="blk" type="button" data-day="9" data-i="3" style="grid-row:5 / span 2;--c:#c8573d" aria-label="점심 상세 보기"><span class="bt">🍽 12:30–14:00</span><span class="bn">점심</span><span class="bs">Tanjung, Benoa · Nusa Dua</span></button><button class="blk" type="button" data-day="9" data-i="4" style="grid-row:7 / span 2;--c:#8a8f88" aria-label="낮잠 · 휴식 상세 보기"><span class="bt">🌙 14:00–16:00</span><span class="bn">낮잠 · 휴식</span><span class="bs">Tanjung, Benoa · Nusa Dua</span></button><button class="blk" type="button" data-day="9" data-i="5" style="grid-row:9 / span 2;--c:#2f6f9e" aria-label="누사두아 비치 산책 상세 보기"><span class="bt">🏖 16:00–18:00</span><span class="bn">누사두아 비치 산책</span><span class="bs">도보 5분</span></button><button class="blk" type="button" data-day="9" data-i="6" style="grid-row:11 / span 2;--c:#c8573d" aria-label="저녁 상세 보기"><span class="bt">🍽 18:00–19:30</span><span class="bn">저녁</span><span class="bs">Tanjung, Benoa · Nusa Dua</span></button><button class="blk" type="button" data-day="9" data-i="7" style="grid-row:12 / span 2;--c:#8a8f88" aria-label="취침 준비 상세 보기"><span class="bt">🌙 19:30–21:00</span><span class="bn">취침 준비</span><span class="bs">Tanjung, Benoa · Nusa Dua</span></button></div>
+    <div class="daynote"><b>이 날의 메모</b><p>이동 없이 리조트에서만. 오전 물놀이, 오후 낮잠, 저녁 해변 노을.</p></div>
+    <div class="daynav">
+      <button type="button" class="ghost" data-jump="d0101">← 1/1</button>
+      <button type="button" class="ghost" data-jump="d0103">1/3 →</button>
+    </div>
+  </section>
+  <section class="view dayview" id="d0103" hidden>
+    <div class="dayhead">
+      <div class="dh-left"><span class="dh-date">1/3</span><span class="dh-dow">일요일</span><span class="dh-theme">휴식</span></div>
+      <h2>마지막 온전한 날</h2>
+      <div class="dh-base">🏨 콘래드 발리</div>
+      <div class="hls"><span class="hlchip">콘래드 스파</span><span class="hlchip">마지막 수영</span><span class="hlchip">짐 정리</span></div>
+    </div>
+    <div class="mapcard"><div class="map" id="map-d0103"></div><div class="maplegend"><span><i style="background:#1f5f4a"></i>숙소</span><span><i style="background:#7a5ea8"></i>관광</span><span><i style="background:#c8573d"></i>식사·이벤트</span><span><i style="background:#2f6f9e"></i>해변·항공</span><span><i class="line"></i>이동 동선</span></div></div>
+    <div class="tgrid" style="--rows:14"><div class="hcell" style="grid-row:1">08:00</div><div class="hcell" style="grid-row:2">09:00</div><div class="hcell" style="grid-row:3">10:00</div><div class="hcell" style="grid-row:4">11:00</div><div class="hcell" style="grid-row:5">12:00</div><div class="hcell" style="grid-row:6">13:00</div><div class="hcell" style="grid-row:7">14:00</div><div class="hcell" style="grid-row:8">15:00</div><div class="hcell" style="grid-row:9">16:00</div><div class="hcell" style="grid-row:10">17:00</div><div class="hcell" style="grid-row:11">18:00</div><div class="hcell" style="grid-row:12">19:00</div><div class="hcell" style="grid-row:13">20:00</div><div class="hcell" style="grid-row:14">21:00</div><button class="blk short" type="button" data-day="10" data-i="0" style="grid-row:1 / span 1;--c:#c8573d" aria-label="조식 상세 보기"><span class="bt">🍽 08:00–09:00</span><span class="bn">조식</span><span class="bs">Tanjung, Benoa · Nusa Dua</span></button><button class="blk" type="button" data-day="10" data-i="1" style="grid-row:2 / span 2;--c:#2f8f9e" aria-label="오전 수영 상세 보기"><span class="bt">🏊 09:00–11:00</span><span class="bn">오전 수영</span><span class="bs">Tanjung, Benoa · Nusa Dua</span></button><button class="blk short" type="button" data-day="10" data-i="2" style="grid-row:4 / span 1;--c:#8a8f88" aria-label="짐 정리 상세 보기"><span class="bt">🌙 11:00–12:00</span><span class="bn">짐 정리</span><span class="bs">Tanjung, Benoa · Nusa Dua</span></button><button class="blk" type="button" data-day="10" data-i="3" style="grid-row:5 / span 2;--c:#c8573d" aria-label="점심 상세 보기"><span class="bt">🍽 12:00–13:30</span><span class="bn">점심</span><span class="bs">Tanjung, Benoa · Nusa Dua</span></button><button class="blk" type="button" data-day="10" data-i="4" style="grid-row:6 / span 3;--c:#9a6b8f" aria-label="콘래드 스파 (부모 교대) 상세 보기"><span class="bt">💆 13:30–15:30</span><span class="bn">콘래드 스파 (부모 교대)</span><span class="bs">Tanjung, Benoa · Nusa Dua</span></button><button class="blk" type="button" data-day="10" data-i="5" style="grid-row:8 / span 3;--c:#2f8f9e" aria-label="자녀와 마지막 수영 상세 보기"><span class="bt">🏊 15:30–17:30</span><span class="bn">자녀와 마지막 수영</span><span class="bs">Tanjung, Benoa · Nusa Dua</span></button><button class="blk" type="button" data-day="10" data-i="6" style="grid-row:10 / span 2;--c:#8a8f88" aria-label="샤워 · 휴식 상세 보기"><span class="bt">🌙 17:30–18:30</span><span class="bn">샤워 · 휴식</span><span class="bs">Tanjung, Benoa · Nusa Dua</span></button><button class="blk" type="button" data-day="10" data-i="7" style="grid-row:11 / span 2;--c:#c8573d" aria-label="저녁 상세 보기"><span class="bt">🍽 18:30–20:00</span><span class="bn">저녁</span><span class="bs">Tanjung, Benoa · Nusa Dua</span></button><button class="blk" type="button" data-day="10" data-i="8" style="grid-row:13 / span 2;--c:#8a8f88" aria-label="최종 짐 점검 상세 보기"><span class="bt">🌙 20:00–22:00</span><span class="bn">최종 짐 점검</span><span class="bs">Tanjung, Benoa · Nusa Dua</span></button></div>
+    <div class="daynote"><b>이 날의 메모</b><p>1/4은 귀국일이라 온전히 쉬는 마지막 날입니다. 짐을 오늘 정리해 두면 내일이 편합니다.</p></div>
+    <div class="daynav">
+      <button type="button" class="ghost" data-jump="d0102">← 1/2</button>
+      <button type="button" class="ghost" data-jump="d0104">1/4 →</button>
+    </div>
+  </section>
+  <section class="view dayview" id="d0104" hidden>
+    <div class="dayhead">
+      <div class="dh-left"><span class="dh-date">1/4</span><span class="dh-dow">월요일</span><span class="dh-theme">귀국일</span></div>
+      <h2>가족 기념일 · 귀국</h2>
+      <div class="dh-base">🏨 콘래드 발리 → 인천</div>
+      <div class="hls"><span class="hlchip">기념일 케이크</span><span class="hlchip">12:00 체크아웃</span><span class="hlchip">23:05 7C5304</span></div>
+    </div>
+    <div class="mapcard"><div class="map" id="map-d0104"></div><div class="maplegend"><span><i style="background:#1f5f4a"></i>숙소</span><span><i style="background:#7a5ea8"></i>관광</span><span><i style="background:#c8573d"></i>식사·이벤트</span><span><i style="background:#2f6f9e"></i>해변·항공</span><span><i class="line"></i>이동 동선</span></div></div>
+    <div class="tgrid" style="--rows:16"><div class="hcell" style="grid-row:1">08:00</div><div class="hcell" style="grid-row:2">09:00</div><div class="hcell" style="grid-row:3">10:00</div><div class="hcell" style="grid-row:4">11:00</div><div class="hcell" style="grid-row:5">12:00</div><div class="hcell" style="grid-row:6">13:00</div><div class="hcell" style="grid-row:7">14:00</div><div class="hcell" style="grid-row:8">15:00</div><div class="hcell" style="grid-row:9">16:00</div><div class="hcell" style="grid-row:10">17:00</div><div class="hcell" style="grid-row:11">18:00</div><div class="hcell" style="grid-row:12">19:00</div><div class="hcell" style="grid-row:13">20:00</div><div class="hcell" style="grid-row:14">21:00</div><div class="hcell" style="grid-row:15">22:00</div><div class="hcell" style="grid-row:16">23:00</div><button class="blk" type="button" data-day="11" data-i="0" style="grid-row:1 / span 2;--c:#c8573d" aria-label="기념일 아침 조식 상세 보기"><span class="bt">🍽 08:00–09:30</span><span class="bn">기념일 아침 조식</span><span class="bs">Tanjung, Benoa · Nusa Dua</span></button><button class="blk" type="button" data-day="11" data-i="1" style="grid-row:2 / span 3;--c:#2f8f9e" aria-label="마지막 물놀이 상세 보기"><span class="bt">🏊 09:30–11:30</span><span class="bn">마지막 물놀이</span><span class="bs">Tanjung, Benoa · Nusa Dua</span></button><button class="blk short" type="button" data-day="11" data-i="2" style="grid-row:4 / span 1;--c:#8a8f88" aria-label="체크아웃 준비 상세 보기"><span class="bt">🌙 11:30–12:00</span><span class="bn">체크아웃 준비</span><span class="bs">Tanjung, Benoa · Nusa Dua</span></button><button class="blk short" type="button" data-day="11" data-i="3" style="grid-row:5 / span 1;--c:#1f5f4a" aria-label="체크아웃 · 짐 보관 상세 보기"><span class="bt">🏨 12:00–13:00</span><span class="bn">체크아웃 · 짐 보관</span><span class="bs">Tanjung, Benoa · Nusa Dua</span></button><button class="blk" type="button" data-day="11" data-i="4" style="grid-row:6 / span 2;--c:#c8573d" aria-label="점심 상세 보기"><span class="bt">🍽 13:00–14:30</span><span class="bn">점심</span><span class="bs">차 8분</span></button><button class="blk" type="button" data-day="11" data-i="5" style="grid-row:7 / span 2;--c:#c8573d" aria-label="기념일 케이크 · 선물 상세 보기"><span class="bt">🎉 14:30–16:00</span><span class="bn">기념일 케이크 · 선물</span><span class="bs">Tanjung, Benoa · Nusa Dua</span></button><button class="blk" type="button" data-day="11" data-i="6" style="grid-row:9 / span 2;--c:#8a8f88" aria-label="낮잠 · 휴식 상세 보기"><span class="bt">🌙 16:00–17:30</span><span class="bn">낮잠 · 휴식</span><span class="bs">Tanjung, Benoa · Nusa Dua</span></button><button class="blk" type="button" data-day="11" data-i="7" style="grid-row:10 / span 2;--c:#8a8f88" aria-label="샤워 · 환복 상세 보기"><span class="bt">🌙 17:30–18:30</span><span class="bn">샤워 · 환복</span><span class="bs">Tanjung, Benoa · Nusa Dua</span></button><button class="blk" type="button" data-day="11" data-i="8" style="grid-row:11 / span 2;--c:#c8573d" aria-label="이른 저녁 상세 보기"><span class="bt">🍽 18:30–19:30</span><span class="bn">이른 저녁</span><span class="bs">Tanjung, Benoa · Nusa Dua</span></button><button class="blk" type="button" data-day="11" data-i="9" style="grid-row:12 / span 2;--c:#a9822a" aria-label="공항으로 이동 상세 보기"><span class="bt">🚐 19:30–20:30</span><span class="bn">공항으로 이동</span><span class="bs">차 21분</span></button><button class="blk" type="button" data-day="11" data-i="10" style="grid-row:13 / span 3;--c:#a9822a" aria-label="체크인 · 출국심사 상세 보기"><span class="bt">🚐 20:30–22:30</span><span class="bn">체크인 · 출국심사</span><span class="bs">도보</span></button><button class="blk" type="button" data-day="11" data-i="11" style="grid-row:15 / span 2;--c:#2f6f9e" aria-label="23:05 7C5304 발리 → 인천 상세 보기"><span class="bt">✈️ 22:30–24:00</span><span class="bn">23:05 7C5304 발리 → 인천</span><span class="bs">Tuban, Kuta</span></button></div>
+    <div class="daynote"><b>이 날의 메모</b><p>귀국일입니다. 자녀 기념일이라 케이크와 선물을 준비했습니다. 12:00 체크아웃 후 짐을 맡기고 저녁까지 리조트에서 보내다 19:30에 공항으로 갑니다.</p></div>
+    <div class="daynav">
+      <button type="button" class="ghost" data-jump="d0103">← 1/3</button>
+      <button type="button" class="ghost" data-jump="overview">전체 →</button>
+    </div>
+  </section>
+</main>
+
+<div class="sheet" id="sheet" aria-hidden="true" role="dialog" aria-modal="true" aria-label="일정 상세">
+  <div class="bd"></div>
+  <div class="sheet-in"></div>
+</div>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script>
+const D = {"places": {"airport": {"name": "응우라라이 국제공항 (DPS)", "sub": "Tuban, Kuta", "kind": "airport", "lat": -8.7469933, "lng": 115.1681655, "desc": "발리 관문. 12/24 밤 도착, 1/4 밤 출발. 입국장에서 e-VOA·관광세 확인 후 수하물을 찾는다.", "tip": "도착이 자정 가까워 자녀가 이미 잠들 수 있어요. 수하물 찾는 곳까지 유모차를 챙기면 편합니다."}, "fairfield": {"name": "페어필드 바이 메리어트 발리 쿠타 선셋 로드", "sub": "Abianbase, Kuta", "kind": "lodge", "lat": -8.71585, "lng": 115.184178, "desc": "공항에서 12분. 자정 넘어 도착해 잠만 자고 나오는 1박이라 이동 최소화가 핵심이다. 야외 수영장·조식 뷔페·24시간 피트니스.", "tip": "첫날은 무리하지 않고 바로 재우는 게 다음 날 컨디션에 좋아요.", "photos": ["ff-exterior.jpg", "ff-pool.jpg", "ff-room.jpg"], "facts": ["체크인 15:00 / 체크아웃 12:00", "공항 6.4km · 차 12분", "조식 뷔페 · 야외 수영장"], "status": "잠정", "price": "1박 · 요금 확인 필요"}, "kuta_beach": {"name": "쿠타 비치", "sub": "Kuta", "kind": "beach", "lat": -8.7184926, "lng": 115.1686322, "desc": "호텔에서 2.2km. 아침 파도와 넓은 모래사장. 12/25 오전 짧게 산책하기 좋다.", "tip": "오전 물놀이는 짐 정리 시간이 부족해요. 발만 담그고 사진만 찍는 코스로.", "photos": ["kuta-beach.jpg"]}, "montigo": {"name": "몬티고 리조트 스미냑", "sub": "Petitenget, Seminyak", "kind": "lodge", "lat": -8.6791651, "lng": 115.1531138, "desc": "12/25~27 2박. 발코니 스위트 63㎡, 조식 포함. 메인 풀 24시간, 티로 키즈클럽 09:00~21:00, 포테이토 헤드 도보 4~5분.", "tip": "풀이 24시간이라 낮잠 뒤 늦은 물놀이가 가능해요. 키즈클럽은 부모가 스파 갈 때 활용.", "photos": ["montigo-1.jpg", "montigo-2.jpg", "montigo-3.jpg"], "facts": ["발코니 스위트 63㎡ · 성인 2 + 자녀", "조식 포함 · 전액 결제(환불 불가)", "메인 풀 24시간 · 키즈클럽 09:00~21:00"], "status": "확정", "price": "2박 311,114원 · 아고다(12/10)"}, "kudeta": {"name": "KU DE TA", "sub": "Jl. Kayu Aya, Seminyak", "kind": "food", "lat": -8.6871361, "lng": 115.1547502, "desc": "해변 앞 비치클럽 레스토랑. 12/25 크리스마스 런치 12:00~16:00 예정.", "tip": "잔디 마당이 있어 자녀가 잠깐 뛰어놀 수 있어요. 예약 시간과 유아 의자 요청은 전날 확인.", "photos": ["seminyak-beach-1.jpg"], "hours": "런치 예약 필요"}, "seminyak_village": {"name": "스미냑 빌리지 · 카유 아야", "sub": "Jl. Kayu Cendana, Seminyak", "kind": "shop", "lat": -8.6833565, "lng": 115.157134, "desc": "에어컨 있는 쇼핑몰과 카유 아야 거리 상점가. 12/25 오후 짧은 쇼핑.", "tip": "실내라 더울 때 잠깐 쉬기 좋아요. 자녀 간식은 지하 마트에서.", "photos": ["seminyak-village.jpg"]}, "glo_salon": {"name": "글로 살롱 (머리 땋기)", "sub": "Jl. Kayu Aya No.1, Seminyak", "kind": "spa", "lat": -8.6828623, "lng": 115.1644557, "desc": "12/25 오후 자녀 머리 땋기. 약 30분~1시간, 3만 원 안팎.", "tip": "자녀가 앉아 있는 시간이 길지 않으니 간식과 영상 하나 준비.", "hours": "예약 권장"}, "terra_spa": {"name": "테라 스파", "sub": "Jl. Drupadi, Seminyak", "kind": "spa", "lat": -8.6858258, "lng": 115.1641448, "desc": "12/25 밤 부모 스파. 90분 마사지 기준.", "tip": "자녀가 잠든 뒤 부모가 교대로. 한 명이 먼저 하고 나머지가 다음 날 아침에 하는 방법도 있어요.", "hours": "예약 권장"}, "kilo": {"name": "킬로 키친", "sub": "Jl. Drupadi No.22, Seminyak", "kind": "food", "lat": -8.6859496, "lng": 115.1646784, "desc": "12/26 아침 식사. 팬케이크·에그베네딕트가 무난하다.", "tip": "오전 9시 전에 가면 대기 없이 앉아요."}, "potato_head": {"name": "데사 포테이토 헤드 · Sun Lawn", "sub": "Jl. Petitenget, Seminyak", "kind": "food", "lat": -8.6794353, "lng": 115.1499342, "desc": "12/26 12:30~15:30 선라운. 최소 사용액이 전액 F&B 크레딧으로 돌아온다(세후 약 13.3만 원).", "tip": "잔디에서 자녀가 뛰놀 수 있고, 오후엔 그늘이 생겨요. 수영복과 수건 지참.", "photos": ["potato-head.jpg"], "hours": "선라운 예약"}, "petitenget_beach": {"name": "페티텐게트 비치", "sub": "Seminyak", "kind": "beach", "lat": -8.6823579, "lng": 115.150964, "desc": "몬티고에서 도보 6분. 12/26 저녁 노을 보기 좋은 스미냑 북쪽 해변.", "tip": "파도가 세니 물놀이는 금지, 모래놀이와 노을 사진만.", "photos": ["seminyak-beach-1.jpg"]}, "tanahlot": {"name": "따나롯 사원 (Pura Tanah Lot)", "sub": "Beraban, Tabanan", "kind": "sight", "lat": -8.6166989, "lng": 115.0868991, "desc": "바다 위 바위섬 사원. 12/27 스미냑 → 우붓 이동길에 들른다. 몬티고에서 16.4km · 39분.", "tip": "입구에서 사원까지 걷는 길이 10분 남짓, 그늘이 적어요. 모자와 물 필수. 06:00~19:00.", "photos": ["tanahlot-1.jpg", "tanahlot-2.jpg"], "hours": "06:00–19:00 · 외국인 성인 Rp100,000 / 어린이 Rp60,000"}, "kajane": {"name": "카자네 무아 우붓", "sub": "Jl. Monkey Forest, Ubud", "kind": "lodge", "lat": -8.5125191, "lng": 115.2608563, "desc": "12/27~30 3박. 풀뷰 디럭스 50㎡, 발리 목조 빌라. 우붓 왕궁 도보 10분, 몽키 포레스트 도보 13분.", "tip": "계단과 정원 길이 많아 유모차보다 아기띠가 편해요. 수온은 오후가 좋습니다.", "photos": ["kajane-1.jpg", "kajane-2.jpg", "kajane-3.jpg"], "facts": ["풀뷰 디럭스 50㎡", "무료취소 ~12/26 00:59 (KST)", "왕궁 도보 10분 · 몽키 포레스트 도보 13분"], "status": "보유", "price": "3박 403,560원 · 트립닷컴(12/11)"}, "ubud_palace": {"name": "우붓 왕궁 · 우붓 시장", "sub": "Jl. Raya Ubud, Ubud", "kind": "sight", "lat": -8.5065977, "lng": 115.2625884, "desc": "카자네에서 도보 10분. 전통 건축과 시장 골목이 이어진다. 저녁엔 왕궁 앞 전통춤 공연.", "tip": "시장은 오전이 활기차고 흥정이 재밌어요. 자녀 손은 꼭 잡고.", "photos": ["ubud-palace-1.jpg", "ubud-palace-2.jpg"]}, "monkey_forest": {"name": "몽키 포레스트 (Sacred Monkey Forest)", "sub": "Jl. Monkey Forest, Ubud", "kind": "sight", "lat": -8.5193727, "lng": 115.2606299, "desc": "카자네에서 도보 13분. 원숭이와 사원이 있는 숲. 09:00~18:00, 마지막 입장 17:00.", "tip": "음식·물병·선글라스는 가방 안으로. 5세 아이는 안아 올리거나 손을 잡고, 눈을 마주치지 않기.", "photos": ["monkey-forest-1.jpg"], "hours": "09:00–18:00 · 외국인 성인 Rp130,000 / 어린이 Rp100,000"}, "tegallalang": {"name": "뜨갈랄랑 라이스 테라스", "sub": "Tegallalang, Gianyar", "kind": "sight", "lat": -8.4317112, "lng": 115.279303, "desc": "우붓에서 10.2km · 24분. 계단식 논과 카페. 12/29 오전 나들이.", "tip": "그늘 카페에서 내려다보는 코스가 아이와 편해요. 논길 내려가기는 오르막이 힘들 수 있어요.", "photos": ["tegallalang-1.jpg", "tegallalang-2.jpg"]}, "tegenungan": {"name": "뜨게누간 폭포", "sub": "Kemenuh, Sukawati", "kind": "sight", "lat": -8.5753621, "lng": 115.2889599, "desc": "카자네에서 10.8km · 28분. 우붓에서 가장 가까운 큰 폭포. 12/30 우붓 → 누사두아 이동길에 들른다.", "tip": "물가까지 계단 약 170개. 내려갈 때보다 올라올 때가 힘들어요. 물놀이는 얕은 곳만, 수건·여벌옷 필수. 06:30~18:30.", "photos": ["tegenungan-1.jpg", "tegenungan-2.jpg"], "hours": "06:30–18:30 · 성인 Rp30,000 / 어린이 Rp15,000"}, "conrad": {"name": "콘래드 발리", "sub": "Tanjung, Benoa · Nusa Dua", "kind": "lodge", "lat": -8.7811376, "lng": 115.2249964, "desc": "12/30~1/4 5박. 디럭스 트윈 리조트 룸. 넓은 라군 풀, 모래사장 풀, 키즈클럽. 220,000 포인트(4박 + 5박째 무료).", "tip": "라군 풀이 얕아 5세가 놀기 좋아요. 모래사장 풀은 그늘이 많아 오후에 편합니다.", "photos": ["conrad-1.jpg", "conrad-2.jpg", "conrad-3.jpg"], "facts": ["디럭스 트윈 리조트 룸 · 성인 2 + 어린이 1", "히튼 아너스 다이아 · 조식 포함", "라군 풀 · 모래사장 풀 · 키즈클럽"], "status": "확정", "price": "5박 220,000P · 힐튼(12/9 유지)"}, "bali_collection": {"name": "발리 컬렉션", "sub": "Nusa Dua", "kind": "shop", "lat": -8.802521, "lng": 115.2301714, "desc": "콘래드에서 2.7km · 차 8분. 레스토랑·마트·기념품이 모인 야외 몰.", "tip": "낮에는 더워서 실내 위주로. 그늘 산책로가 잘 되어 있어요."}, "nusa_dua_beach": {"name": "누사두아 비치", "sub": "Nusa Dua", "kind": "beach", "lat": -8.7957616, "lng": 115.2328213, "desc": "콘래드에서 2.3km. 잔잔한 물과 긴 백사장. 리조트 해변과 이어진다.", "tip": "누사두아 앞바다는 파도가 약해 아이가 들어가기 좋아요. 그래도 발목까지만.", "photos": ["nusadua-beach-1.jpg"]}, "icn": {"name": "인천국제공항 제2터미널", "sub": "Incheon", "kind": "airport", "lat": null, "lng": null, "desc": "12/24 출국, 1/5 07:10 도착.", "tip": "귀국편은 새벽 도착이라 공항철도 첫차 시간을 미리 확인하세요."}}, "days": [{"id": "d1224", "label": "12/24", "path": ["icn", "airport", "fairfield"], "blocks": [{"t": "13:00", "e": "14:00", "type": "rest", "title": "짐 최종 점검 · 출발 준비", "place": null, "desc": "여권·e-VOA·호텔 바우처를 한 파우치에 모으고, 자녀 캐리어와 기내 가방을 나눠 듭니다.", "move": "", "tip": "기내에는 여벌옷 한 벌과 자녀 물병을 넣어 두세요."}, {"t": "14:00", "e": "15:00", "type": "move", "title": "인천공항으로 이동", "place": "icn", "desc": "제2터미널 대한항공 카운터. 공항 도착 2시간 50분 전 출발.", "move": "집 → 인천공항", "tip": ""}, {"t": "15:00", "e": "16:00", "type": "move", "title": "체크인 · 수하물 부치기", "place": "icn", "desc": "대한항공 체크인, 유모차 위탁 여부 확인.", "move": "", "tip": "유모차는 탑승구에서 맡기는 게 편해요(게이트 체크)."}, {"t": "16:00", "e": "17:00", "type": "meal", "title": "라운지에서 저녁", "place": "icn", "desc": "12/24 16:00 라운지 예약. 비행 전 간단히 먹고 자녀를 쉬게 합니다.", "move": "", "tip": "비행기 기내식이 나오니 많이 먹이지 않기."}, {"t": "17:00", "e": "18:00", "type": "move", "title": "탑승구 이동 · 탑승", "place": "icn", "desc": "17:50 KE433. 탑승 30분 전 게이트 도착.", "move": "게이트까지 도보", "tip": ""}, {"t": "18:00", "e": "23:00", "type": "flight", "title": "17:50 KE433 인천 → 발리", "place": "airport", "desc": "비행 6시간 5분, 23:55 발리 도착. 기내에서 자녀가 자도록 불을 낮추는 편이 좋습니다.", "move": "", "tip": "이륙 후 바로 재우면 도착 후 시차가 덜합니다."}, {"t": "23:00", "e": "24:00", "type": "move", "title": "23:55 도착 · 입국심사", "place": "airport", "desc": "e-VOA와 관광세, All Indonesia 사전 입력을 마쳤으면 줄이 짧습니다. 수하물 찾고 00:40 전후 출구.", "move": "입국장 → 수하물 → 출구", "tip": "도착장에서 그랩/택시 호출. 호텔까지 12분."}]}, {"id": "d1225", "label": "12/25", "path": ["fairfield", "kuta_beach", "fairfield", "montigo", "kudeta", "seminyak_village", "montigo"], "blocks": [{"t": "08:00", "e": "09:00", "type": "meal", "title": "호텔 조식", "place": "fairfield", "desc": "부페. 자녀 먹을 것은 익힌 음식 위주로.", "move": "", "tip": "첫 아침은 천천히. 수영은 하지 않아요."}, {"t": "09:00", "e": "10:00", "type": "sight", "title": "쿠타 비치 산책", "place": "kuta_beach", "desc": "호텔에서 2.2km. 차로 8분이면 도착. 모래사장에서 사진만 찍고 돌아옵니다.", "move": "차 8분 (도보 31분)", "tip": "낮 기온이 올라가기 전, 10시 전에 다녀오면 시원해요."}, {"t": "10:00", "e": "11:00", "type": "rest", "title": "체크아웃 준비 · 짐 정리", "place": "fairfield", "desc": "수영복·젖은 옷은 따로 비닐에. 12:00 체크아웃이지만 11시에 나섭니다.", "move": "", "tip": ""}, {"t": "11:00", "e": "12:00", "type": "move", "title": "몬티고로 이동 · 짐 맡기기", "place": "montigo", "desc": "7.0km · 차 26분. 프런트에 짐을 맡기고 체크인은 오후에.", "move": "차 26분", "tip": ""}, {"t": "12:00", "e": "16:00", "type": "meal", "title": "KU DE TA 크리스마스 런치", "place": "kudeta", "desc": "12:00~16:00 예약. 해변 앞 테이블에서 크리스마스 런치. 몬티고에서 도보 14분.", "move": "도보 14분", "tip": "자녀용 접시와 유아 의자를 미리 요청. 오후 2시쯤 잔디에서 잠깐 뛰게 해 주세요."}, {"t": "16:00", "e": "17:00", "type": "spa", "title": "글로 살롱 머리 땋기", "place": "glo_salon", "desc": "자녀 머리 땋기 30분~1시간. 어른은 옆에서 커피.", "move": "도보 10분", "tip": "사진 많이 남기는 날이에요."}, {"t": "17:00", "e": "18:00", "type": "shop", "title": "스미냑 빌리지 · 카유 아야", "place": "seminyak_village", "desc": "에어컨 실내 몰에서 간식과 기념품. 도보 7분.", "move": "차 5분 / 도보 12분", "tip": ""}, {"t": "18:00", "e": "19:00", "type": "stay", "title": "몬티고 체크인 · 풀", "place": "montigo", "desc": "발코니 스위트 63㎡. 짐 풀고 바로 풀에 들어갑니다. 메인 풀 24시간.", "move": "", "tip": "체크인 후 자녀 옷부터 갈아입히면 저녁이 편해요."}, {"t": "19:00", "e": "20:30", "type": "meal", "title": "리조트에서 저녁", "place": "montigo", "desc": "리조트 다이닝에서 가볍게. 자녀가 피곤하면 룸서비스로.", "move": "", "tip": "이동일 다음 날이라 일찍 재우는 게 좋아요."}, {"t": "20:30", "e": "22:00", "type": "spa", "title": "테라 스파 (부모 교대)", "place": "terra_spa", "desc": "90분 마사지. 한 분이 자녀와 방에 있고 나머지가 다녀옵니다.", "move": "차 5분", "tip": "자녀가 잠든 뒤 출발. 프런트에 방 비밀번호를 알려 두세요."}]}, {"id": "d1226", "label": "12/26", "path": ["montigo", "kilo", "montigo", "potato_head", "petitenget_beach", "montigo"], "blocks": [{"t": "08:00", "e": "09:30", "type": "meal", "title": "킬로 키친 아침", "place": "kilo", "desc": "팬케이크·에그베네딕트. 도보 12분, 차 5분.", "move": "차 5분", "tip": "9시 전에 가면 웨이팅이 없어요."}, {"t": "09:30", "e": "11:30", "type": "pool", "title": "몬티고 메인 풀", "place": "montigo", "desc": "수심이 낮은 쪽에서 자녀와 놀기. 24시간 운영이라 시간 압박이 없습니다.", "move": "", "tip": "오전 물놀이 후 낮잠을 재우면 오후가 편해요."}, {"t": "11:30", "e": "12:30", "type": "rest", "title": "샤워 · 준비", "place": "montigo", "desc": "선라운은 잔디라 모자·선크림·수영복을 챙깁니다.", "move": "", "tip": ""}, {"t": "12:30", "e": "15:30", "type": "meal", "title": "데사 포테이토 헤드 Sun Lawn", "place": "potato_head", "desc": "12:30~15:30 3시간 선라운. 최소 사용액 전액이 F&B 크레딧으로 돌아옵니다(세후 약 13.3만 원).", "move": "도보 5분", "tip": "잔디 그늘 자리를 요청하세요. 자녀 물놀이복 지참."}, {"t": "15:30", "e": "17:00", "type": "sight", "title": "페티텐게트 비치 노을", "place": "petitenget_beach", "desc": "몬티고에서 도보 6분. 스미냑 북쪽 해변에서 노을.", "move": "도보 6분", "tip": "파도가 세니 발목까지만. 모래놀이 도구가 있으면 좋아요."}, {"t": "17:00", "e": "18:00", "type": "rest", "title": "리조트 복귀 · 샤워", "place": "montigo", "desc": "모래를 씻고 저녁 준비.", "move": "", "tip": ""}, {"t": "18:00", "e": "19:30", "type": "meal", "title": "스미냑 저녁", "place": "montigo", "desc": "리조트 또는 카유 아야 거리에서. 자녀가 피곤하면 룸서비스.", "move": "도보 5~15분", "tip": ""}, {"t": "19:30", "e": "21:30", "type": "rest", "title": "자녀 취침 · 부모 휴식", "place": "montigo", "desc": "발코니에서 와인 한 잔. 내일은 우붓으로 이동하는 날이라 짐을 미리 반쯤 싸 둡니다.", "move": "", "tip": "내일 10:30 체크아웃. 오늘 밤에 큰 짐을 정리해 두세요."}]}, {"id": "d1227", "label": "12/27", "path": ["montigo", "tanahlot", "kajane", "ubud_palace", "kajane"], "blocks": [{"t": "08:00", "e": "09:00", "type": "meal", "title": "몬티고 조식", "place": "montigo", "desc": "체크아웃 전 여유 있게.", "move": "", "tip": ""}, {"t": "09:00", "e": "10:30", "type": "pool", "title": "마지막 풀 · 짐 정리", "place": "montigo", "desc": "수영하고 바로 씻어서 짐을 닫습니다.", "move": "", "tip": "수영복은 따로 비닐에 넣어 두면 우붓에서 바로 못 쓰는 문제가 없어요."}, {"t": "10:30", "e": "11:00", "type": "rest", "title": "체크아웃", "place": "montigo", "desc": "짐을 차에 싣고 출발. 차량은 전날 미리 예약.", "move": "", "tip": ""}, {"t": "11:00", "e": "12:00", "type": "move", "title": "따나롯으로 이동", "place": "tanahlot", "desc": "16.4km · 39분. 차량 기사에게 따나롯 경유를 미리 말해 두세요.", "move": "차 39분", "tip": ""}, {"t": "12:00", "e": "14:00", "type": "sight", "title": "따나롯 사원 · 점심", "place": "tanahlot", "desc": "바다 위 사원. 입구 상가에서 점심을 먹고 사원까지 걷습니다. 06:00~19:00, 외국인 성인 Rp100,000 / 어린이 Rp60,000.", "move": "", "tip": "그늘이 적어 모자·물 필수. 사원 안쪽은 조수가 낮을 때만 건널 수 있어요."}, {"t": "14:00", "e": "15:30", "type": "move", "title": "우붓으로 이동", "place": "kajane", "desc": "32.6km · 71분. 자녀 낮잠 시간과 겹치게 잡았습니다.", "move": "차 71분", "tip": ""}, {"t": "15:30", "e": "16:30", "type": "stay", "title": "카자네 무아 체크인", "place": "kajane", "desc": "풀뷰 디럭스 50㎡. 짐 풀고 정원 산책.", "move": "", "tip": "계단이 많으니 큰 캐리어는 직원에게 부탁하세요."}, {"t": "16:30", "e": "18:30", "type": "sight", "title": "우붓 왕궁 · 시장", "place": "ubud_palace", "desc": "도보 10분. 왕궁 건축과 시장 골목. 저녁 7시 반 전통춤 공연도 있습니다.", "move": "도보 10분", "tip": "시장 흥정은 아이에게도 재밌는 경험이에요."}, {"t": "18:30", "e": "20:00", "type": "meal", "title": "우붓 저녁", "place": "kajane", "desc": "왕궁 근처에서. 자녀가 지치면 리조트로 돌아와 먹습니다.", "move": "도보 10분", "tip": ""}, {"t": "20:00", "e": "22:00", "type": "rest", "title": "카자네에서 휴식", "place": "kajane", "desc": "정원 소리와 함께 일찍 재우기.", "move": "", "tip": ""}]}, {"id": "d1228", "label": "12/28", "path": ["kajane", "ubud_palace", "monkey_forest", "kajane"], "blocks": [{"t": "08:00", "e": "09:00", "type": "meal", "title": "카자네 조식", "place": "kajane", "desc": "정원 뷰 테이블. 조식 포함 여부는 체크인 때 확인(확정서와 안내문이 달랐음).", "move": "", "tip": "12/26 전에 호텔에 조식 포함을 확인해 두면 좋아요."}, {"t": "09:00", "e": "10:30", "type": "shop", "title": "우붓 시장 · 골목", "place": "ubud_palace", "desc": "도보 10분. 바구니·원숭이 나무 조각·아이 옷.", "move": "도보 10분", "tip": "오전이 시원하고 물건도 많아요. 흥정은 반값부터."}, {"t": "10:30", "e": "11:30", "type": "sight", "title": "우붓 왕궁", "place": "ubud_palace", "desc": "시장 바로 옆. 전통 건축 구경과 사진.", "move": "도보 2분", "tip": ""}, {"t": "11:30", "e": "13:00", "type": "meal", "title": "우붓 점심", "place": "ubud_palace", "desc": "왕궁 근처 와룽에서 나시캄푸르·미고렝.", "move": "도보 5분", "tip": ""}, {"t": "13:00", "e": "15:00", "type": "pool", "title": "카자네 풀 · 낮잠", "place": "kajane", "desc": "가장 더운 시간은 리조트에서. 풀뷰 방이라 방에서도 물이 보입니다.", "move": "", "tip": "우붓은 오후에 소나기가 오기도 해요. 그때 낮잠."}, {"t": "15:00", "e": "16:30", "type": "sight", "title": "몽키 포레스트", "place": "monkey_forest", "desc": "도보 13분. 09:00~18:00, 마지막 입장 17:00. 성인 Rp130,000 / 어린이 Rp100,000.", "move": "도보 13분", "tip": "음식·물병·선글라스는 가방에. 원숭이와 눈을 마주치지 않기, 안아 올리거나 손잡고 걷기."}, {"t": "16:30", "e": "18:00", "type": "rest", "title": "카자네 복귀 · 휴식", "place": "kajane", "desc": "샤워하고 정원에서 쉬기.", "move": "", "tip": ""}, {"t": "18:00", "e": "19:30", "type": "meal", "title": "우붓 저녁", "place": "kajane", "desc": "리조트 또는 왕궁 앞 거리.", "move": "도보 10분", "tip": ""}, {"t": "19:30", "e": "21:30", "type": "rest", "title": "자녀 취침", "place": "kajane", "desc": "내일은 아침 일찍 뜨갈랄랑으로 나갑니다.", "move": "", "tip": ""}]}, {"id": "d1229", "label": "12/29", "path": ["kajane", "tegallalang", "kajane", "ubud_palace", "kajane"], "blocks": [{"t": "08:00", "e": "09:00", "type": "meal", "title": "카자네 조식", "place": "kajane", "desc": "일찍 먹고 9시 출발.", "move": "", "tip": ""}, {"t": "09:00", "e": "11:30", "type": "sight", "title": "뜨갈랄랑 라이스 테라스", "place": "tegallalang", "desc": "10.2km · 24분. 계단식 논을 내려다보는 카페에서 쉬며 사진.", "move": "차 24분", "tip": "논길 내려가기는 계단이 가팔라요. 카페 전망대로 충분합니다."}, {"t": "11:30", "e": "13:00", "type": "meal", "title": "점심", "place": "tegallalang", "desc": "테라스 근처 와룽 또는 우붓 복귀 후.", "move": "차 24분", "tip": ""}, {"t": "13:00", "e": "15:00", "type": "pool", "title": "카자네 풀 · 낮잠", "place": "kajane", "desc": "오후 더위는 리조트에서.", "move": "", "tip": ""}, {"t": "15:00", "e": "17:00", "type": "spa", "title": "우붓 스파 (부모 교대)", "place": "kajane", "desc": "발리 전통 마사지 90분. 한 명씩.", "move": "도보 10~15분", "tip": "예약은 전날. 자녀와 함께 갈 수 있는 패밀리 룸 여부 확인."}, {"t": "17:00", "e": "18:30", "type": "rest", "title": "우붓 카페 산책", "place": "ubud_palace", "desc": "왕궁 앞 거리에서 아이스크림과 산책.", "move": "도보 10분", "tip": ""}, {"t": "18:30", "e": "20:00", "type": "meal", "title": "우붓 마지막 저녁", "place": "kajane", "desc": "리조트 다이닝 또는 시내 레스토랑.", "move": "도보 10분", "tip": ""}, {"t": "20:00", "e": "22:00", "type": "rest", "title": "짐 정리", "place": "kajane", "desc": "내일 09:30 출발. 폭포에서 쓸 수건과 여벌옷을 위쪽 가방에 넣어 두세요.", "move": "", "tip": ""}]}, {"id": "d1230", "label": "12/30", "path": ["kajane", "tegenungan", "conrad", "nusa_dua_beach"], "blocks": [{"t": "08:00", "e": "09:00", "type": "meal", "title": "카자네 조식", "place": "kajane", "desc": "체크아웃 전 마지막 조식.", "move": "", "tip": ""}, {"t": "09:00", "e": "09:30", "type": "rest", "title": "체크아웃", "place": "kajane", "desc": "짐 싣고 출발. 폭포용 가방을 따로.", "move": "", "tip": ""}, {"t": "09:30", "e": "10:00", "type": "move", "title": "뜨게누간으로 이동", "place": "tegenungan", "desc": "10.8km · 28분.", "move": "차 28분", "tip": ""}, {"t": "10:00", "e": "11:30", "type": "sight", "title": "뜨게누간 폭포", "place": "tegenungan", "desc": "06:30~18:30. 성인 Rp30,000 / 어린이 Rp15,000. 물가까지 계단 약 170개.", "move": "", "tip": "내려가기 전에 화장실. 올라올 때 아이를 안을 수 있으니 짐은 최소로. 얕은 곳에서 발만 담그기."}, {"t": "11:30", "e": "13:00", "type": "move", "title": "콘래드로 이동", "place": "conrad", "desc": "36.2km · 67분. 자녀 낮잠 시간.", "move": "차 67분", "tip": ""}, {"t": "13:00", "e": "15:00", "type": "stay", "title": "콘래드 체크인 · 점심", "place": "conrad", "desc": "디럭스 트윈 리조트 룸. 짐 풀고 리조트 레스토랑에서 점심.", "move": "", "tip": "체크인 때 1/4 기념일과 늦은 체크아웃을 함께 문의해 보세요."}, {"t": "15:00", "e": "17:00", "type": "pool", "title": "라군 풀 · 모래사장 풀", "place": "conrad", "desc": "라군 풀이 얕아 5세가 놀기 좋습니다. 그늘 많은 모래사장 풀 추천.", "move": "", "tip": "물놀이 후 바로 씻기. 리조트가 넓어 이동에 5~10분 걸려요."}, {"t": "17:00", "e": "18:00", "type": "rest", "title": "방에서 휴식", "place": "conrad", "desc": "이동 많은 날이라 일찍 씻고 쉽니다.", "move": "", "tip": ""}, {"t": "18:00", "e": "19:30", "type": "meal", "title": "누사두아 첫 저녁", "place": "conrad", "desc": "리조트 다이닝. 자녀 메뉴 확인.", "move": "도보 5분", "tip": ""}, {"t": "19:30", "e": "21:30", "type": "rest", "title": "리조트 산책 · 취침", "place": "conrad", "desc": "해변 산책로를 짧게 걷고 재우기.", "move": "", "tip": ""}]}, {"id": "d1231", "label": "12/31", "path": ["conrad", "nusa_dua_beach", "conrad"], "blocks": [{"t": "08:00", "e": "09:30", "type": "meal", "title": "콘래드 조식", "place": "conrad", "desc": "다이아 조식. 늦게까지 여유 있게.", "move": "", "tip": ""}, {"t": "09:30", "e": "12:00", "type": "pool", "title": "키즈클럽 · 풀", "place": "conrad", "desc": "오전은 아이 시간. 부모는 교대로 선베드에서 쉬기.", "move": "", "tip": "키즈클럽 운영 시간과 연령 조건을 첫날 확인하세요."}, {"t": "12:00", "e": "13:30", "type": "meal", "title": "점심", "place": "conrad", "desc": "리조트 또는 발리 컬렉션.", "move": "차 8분", "tip": ""}, {"t": "13:30", "e": "16:00", "type": "beach", "title": "리조트 비치 · 수영", "place": "nusa_dua_beach", "desc": "콘래드 해변은 파도가 잔잔합니다. 모래놀이와 얕은 물놀이.", "move": "도보 5분", "tip": "오후 3시 이후 햇빛이 눅눅해져요. 선크림은 두 번."}, {"t": "16:00", "e": "18:00", "type": "rest", "title": "휴식 · 저녁 준비", "place": "conrad", "desc": "자녀 낮잠, 부모는 샤워와 옷 준비.", "move": "", "tip": ""}, {"t": "18:00", "e": "20:00", "type": "meal", "title": "송년 디너", "place": "conrad", "desc": "12/31 디너. 만 5세 요금·좌석은 호텔 확인 후 확정.", "move": "", "tip": "자녀가 늦게까지 힘들면 디너만 하고 방으로. 카운트다운은 부모 교대."}, {"t": "20:00", "e": "22:00", "type": "event", "title": "이스트 라운지 카운트다운", "place": "conrad", "desc": "리조트 파티. 5세 동반 가능 여부와 요금 확인 필요.", "move": "", "tip": "소음이 크면 아이는 방에서 자고 한 명만 잠깐 다녀오는 편이 좋아요."}, {"t": "22:00", "e": "24:00", "type": "rest", "title": "새해 인사 · 취침", "place": "conrad", "desc": "방에서 조용히 새해를 맞이해도 충분합니다.", "move": "", "tip": ""}]}, {"id": "d0101", "label": "1/1", "path": ["conrad", "bali_collection", "nusa_dua_beach", "conrad"], "blocks": [{"t": "09:00", "e": "10:30", "type": "meal", "title": "늦은 조식", "place": "conrad", "desc": "천천히. 오늘은 일정이 없습니다.", "move": "", "tip": ""}, {"t": "10:30", "e": "12:30", "type": "shop", "title": "발리 컬렉션", "place": "bali_collection", "desc": "2.7km · 차 8분. 기념품·마트·아이 옷.", "move": "차 8분", "tip": "낮에는 실내 위주로 돌고 그늘 산책로에서 쉬기."}, {"t": "12:30", "e": "14:00", "type": "meal", "title": "점심", "place": "bali_collection", "desc": "몰 안 레스토랑. 자녀 메뉴가 있는 곳으로.", "move": "도보 3분", "tip": ""}, {"t": "14:00", "e": "16:30", "type": "beach", "title": "누사두아 비치 · 풀", "place": "nusa_dua_beach", "desc": "리조트 해변과 라군 풀. 파도가 약해 아이가 편합니다.", "move": "차 8분", "tip": "물놀이는 발목까지, 모래놀이 위주."}, {"t": "16:30", "e": "18:00", "type": "rest", "title": "휴식", "place": "conrad", "desc": "샤워하고 방에서 쉬기.", "move": "", "tip": ""}, {"t": "18:00", "e": "19:30", "type": "meal", "title": "저녁", "place": "conrad", "desc": "리조트 다이닝.", "move": "", "tip": ""}, {"t": "19:30", "e": "21:30", "type": "rest", "title": "자녀 취침", "place": "conrad", "desc": "내일은 수영 위주의 하루.", "move": "", "tip": ""}]}, {"id": "d0102", "label": "1/2", "path": ["conrad", "nusa_dua_beach", "conrad"], "blocks": [{"t": "08:00", "e": "09:00", "type": "meal", "title": "조식", "place": "conrad", "desc": "부페.", "move": "", "tip": ""}, {"t": "09:00", "e": "11:30", "type": "pool", "title": "라군 풀 · 워터슬라이드", "place": "conrad", "desc": "오전은 그늘이 적으니 11시 전까지. 튜브와 아쿠아슈즈.", "move": "", "tip": "슬라이드는 키 제한이 있어요. 직원에게 확인."}, {"t": "11:30", "e": "12:30", "type": "rest", "title": "샤워 · 옷 갈아입기", "place": "conrad", "desc": "물놀이 후 바로 씻기.", "move": "", "tip": ""}, {"t": "12:30", "e": "14:00", "type": "meal", "title": "점심", "place": "conrad", "desc": "리조트 레스토랑.", "move": "", "tip": ""}, {"t": "14:00", "e": "16:00", "type": "rest", "title": "낮잠 · 휴식", "place": "conrad", "desc": "가장 더운 시간. 방에서 에어컨 켜고 재우기.", "move": "", "tip": ""}, {"t": "16:00", "e": "18:00", "type": "beach", "title": "누사두아 비치 산책", "place": "nusa_dua_beach", "desc": "해변 산책로를 따라 걷고 모래놀이.", "move": "도보 5분", "tip": "저녁 6시 노을이 이 리조트의 하이라이트."}, {"t": "18:00", "e": "19:30", "type": "meal", "title": "저녁", "place": "conrad", "desc": "해변 쪽 테이블 요청.", "move": "", "tip": ""}, {"t": "19:30", "e": "21:00", "type": "rest", "title": "취침 준비", "place": "conrad", "desc": "내일은 마지막 온전한 날.", "move": "", "tip": ""}]}, {"id": "d0103", "label": "1/3", "path": ["conrad", "nusa_dua_beach", "conrad"], "blocks": [{"t": "08:00", "e": "09:00", "type": "meal", "title": "조식", "place": "conrad", "desc": "천천히.", "move": "", "tip": ""}, {"t": "09:00", "e": "11:00", "type": "pool", "title": "오전 수영", "place": "conrad", "desc": "자녀가 가장 좋아하는 라군 풀에서 마지막 물놀이.", "move": "", "tip": "사진을 많이 남기세요. 물속 사진은 방수팩으로."}, {"t": "11:00", "e": "12:00", "type": "rest", "title": "짐 정리", "place": "conrad", "desc": "기념품·젖은 옷 분리. 액체류는 위탁 가방으로.", "move": "", "tip": ""}, {"t": "12:00", "e": "13:30", "type": "meal", "title": "점심", "place": "conrad", "desc": "리조트에서.", "move": "", "tip": ""}, {"t": "13:30", "e": "15:30", "type": "spa", "title": "콘래드 스파 (부모 교대)", "place": "conrad", "desc": "마지막 스파. 60~90분.", "move": "", "tip": "전날 예약. 자녀는 키즈클럽에 맡기는 시간과 맞추기."}, {"t": "15:30", "e": "17:30", "type": "pool", "title": "자녀와 마지막 수영", "place": "conrad", "desc": "오후 그늘 진 모래사장 풀.", "move": "", "tip": "수영복은 오늘 밤에 씻어 말려 두세요."}, {"t": "17:30", "e": "18:30", "type": "rest", "title": "샤워 · 휴식", "place": "conrad", "desc": "저녁은 리조트에서.", "move": "", "tip": ""}, {"t": "18:30", "e": "20:00", "type": "meal", "title": "저녁", "place": "conrad", "desc": "리조트 다이닝.", "move": "", "tip": ""}, {"t": "20:00", "e": "22:00", "type": "rest", "title": "최종 짐 점검", "place": "conrad", "desc": "여권·e-티켓·충전기·자녀 간식. 내일 12:00 체크아웃.", "move": "", "tip": "귀국편은 23:05 출발이라 저녁까지 리조트에서 시간을 보냅니다. 늦은 체크아웃을 문의해 두면 좋아요."}]}, {"id": "d0104", "label": "1/4", "path": ["conrad", "airport"], "blocks": [{"t": "08:00", "e": "09:30", "type": "meal", "title": "기념일 아침 조식", "place": "conrad", "desc": "기념일 아침. 조식 자리에서 작은 케이크를 미리 부탁해 두면 좋습니다.", "move": "", "tip": "전날 프런트에 기념일이라고 말해 두세요. 작은 서프라이즈를 준비해 주는 경우가 있어요."}, {"t": "09:30", "e": "11:30", "type": "pool", "title": "마지막 물놀이", "place": "conrad", "desc": "체크아웃 전 마지막 수영. 젖은 옷은 따로.", "move": "", "tip": ""}, {"t": "11:30", "e": "12:00", "type": "rest", "title": "체크아웃 준비", "place": "conrad", "desc": "방 정리, 짐 한 번 더 확인.", "move": "", "tip": ""}, {"t": "12:00", "e": "13:00", "type": "stay", "title": "체크아웃 · 짐 보관", "place": "conrad", "desc": "짐은 벨데스크에 맡기고 리조트에서 시간을 보냅니다.", "move": "", "tip": "늦은 체크아웃(오후 2~3시)이 가능한지 확인해 두면 훨씬 편해요."}, {"t": "13:00", "e": "14:30", "type": "meal", "title": "점심", "place": "conrad", "desc": "리조트 레스토랑 또는 발리 컬렉션.", "move": "차 8분", "tip": ""}, {"t": "14:30", "e": "16:00", "type": "event", "title": "기념일 케이크 · 선물", "place": "conrad", "desc": "자녀 케이크와 선물. 조용한 라운지 자리 요청.", "move": "", "tip": "사진은 여기서 많이. 비행기에서 잘 자려면 오후에 너무 흥분시키지 않기."}, {"t": "16:00", "e": "17:30", "type": "rest", "title": "낮잠 · 휴식", "place": "conrad", "desc": "귀국편이 밤 비행이라 낮잠이 중요합니다.", "move": "", "tip": ""}, {"t": "17:30", "e": "18:30", "type": "rest", "title": "샤워 · 환복", "place": "conrad", "desc": "비행기에서 입을 편한 옷으로. 풀에서 씻고 갈아입기.", "move": "", "tip": ""}, {"t": "18:30", "e": "19:30", "type": "meal", "title": "이른 저녁", "place": "conrad", "desc": "가볍게. 비행기 기내식도 있습니다.", "move": "", "tip": ""}, {"t": "19:30", "e": "20:30", "type": "move", "title": "공항으로 이동", "place": "airport", "desc": "12.1km · 21분. 19:40 출발하면 20:00 전후 도착.", "move": "차 21분", "tip": ""}, {"t": "20:30", "e": "22:30", "type": "move", "title": "체크인 · 출국심사", "place": "airport", "desc": "제주항공 7C5304. 국제선 3시간 전 카운터 오픈. 수하물 부치고 면세점.", "move": "도보", "tip": ""}, {"t": "22:30", "e": "24:00", "type": "flight", "title": "23:05 7C5304 발리 → 인천", "place": "airport", "desc": "1/5 07:10 인천 도착. 자녀가 자도록 담요와 목베개를 기내 가방에.", "move": "", "tip": "새벽 도착이라 공항철도 첫차 시간을 미리 확인하세요."}]}], "typeKo": {"flight": "항공", "move": "이동", "stay": "숙소", "meal": "식사", "sight": "관광", "pool": "물놀이", "shop": "쇼핑", "rest": "휴식", "spa": "스파", "beach": "해변", "event": "이벤트"}};
+const $ = (s, r=document) => r.querySelector(s);
+const $$ = (s, r=document) => Array.from(r.querySelectorAll(s));
+const mapsDir = (p) => `https://www.google.com/maps/dir/?api=1&destination=${p.lat},${p.lng}&travelmode=driving`;
+const mapsSearch = (p) => `https://www.google.com/maps/search/?api=1&query=${p.lat},${p.lng}`;
+const TYPE_C = {flight:'#2f6f9e',move:'#a9822a',stay:'#1f5f4a',meal:'#c8573d',sight:'#7a5ea8',pool:'#2f8f9e',shop:'#b07a3c',rest:'#8a8f88',spa:'#9a6b8f',beach:'#2f6f9e',event:'#c8573d'};
+
+/* D-day */
+(function(){
+  const start = new Date('2026-12-24T00:00:00+09:00'), end = new Date('2027-01-05T12:00:00+09:00'), now = new Date();
+  const el = document.getElementById('dday'); if(!el) return;
+  const day = 86400000;
+  if (now < start) { const n = Math.ceil((start - now)/day); el.textContent = 'D-' + n; }
+  else if (now <= end) { el.textContent = '여행 중 · D+' + (Math.floor((now-start)/day)+1); }
+  else { el.textContent = '다녀온 여행'; }
+})();
+
+/* tabs */
+function show(id){
+  $$('.view').forEach(v => v.hidden = (v.id !== id));
+  $$('.view').forEach(v => v.classList.toggle('on', v.id === id));
+  $$('.tab').forEach(t => t.classList.toggle('active', t.dataset.tab === id));
+  window.scrollTo({top:0, behavior:'instant' in document.documentElement.style ? 'instant' : 'auto'});
+  if (id === 'overview') paintOverview(); else paintDay(id);
+}
+$$('.tab').forEach(t => t.addEventListener('click', () => show(t.dataset.tab)));
+$$('[data-jump]').forEach(b => b.addEventListener('click', () => show(b.dataset.jump)));
+
+/* maps */
+let mapO = null, mapD = null, layerD = null;
+function pin(kind, label){
+  return L.divIcon({className:'', html:`<div class="pin ${kind}"><span>${label||''}</span></div>`, iconSize:[26,26], iconAnchor:[13,26], popupAnchor:[0,-24]});
+}
+function popup(p){
+  return `<div class="mpop"><b>${p.name}</b>${p.sub||''}<br><a href="${mapsSearch(p)}" target="_blank" rel="noopener">Google Maps에서 열기 →</a></div>`;
+}
+function paintOverview(){
+  if (mapO){ mapO.invalidateSize(); return; }
+  mapO = L.map('map-overview', {scrollWheelZoom:false, zoomControl:true}).setView([-8.68,115.19], 11);
+  L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {maxZoom:19, attribution:'© OpenStreetMap'}).addTo(mapO);
+  const order = ['airport','fairfield','montigo','tanahlot','kajane','tegenungan','conrad','bali_collection','nusa_dua_beach','ubud_palace','monkey_forest','tegallalang','potato_head','kudeta'];
+  const lodgeNo = {fairfield:'1', montigo:'2', kajane:'3', conrad:'4'};
+  const line = [];
+  ['airport','fairfield','montigo','tanahlot','kajane','tegenungan','conrad','airport'].forEach(k=>{
+    const p = D.places[k]; if (p && p.lat) line.push([p.lat, p.lng]);
+  });
+  L.polyline(line, {color:'#a9822a', weight:3, opacity:.75, dashArray:'6 7'}).addTo(mapO);
+  order.forEach(k => {
+    const p = D.places[k]; if (!p || !p.lat) return;
+    L.marker([p.lat, p.lng], {icon: pin(p.kind, lodgeNo[k] || '')}).addTo(mapO).bindPopup(popup(p));
+  });
+  mapO.fitBounds(L.latLngBounds(line).pad(.18));
+  setTimeout(()=>mapO.invalidateSize(), 60);
+}
+function paintDay(id){
+  const d = D.days.find(x => x.id === id); if (!d) return;
+  if (!mapD){
+    mapD = L.map('map-' + id, {scrollWheelZoom:false}).setView([-8.68,115.19], 11);
+    L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {maxZoom:19, attribution:'© OpenStreetMap'}).addTo(mapD);
+  } else {
+    mapD.eachLayer(l => { if (!(l instanceof L.TileLayer)) mapD.removeLayer(l); });
+  }
+  const pts = [], marks = {};
+  d.path.forEach(k => { const p = D.places[k]; if (p && p.lat) { pts.push([p.lat, p.lng]); marks[k] = p; } });
+  if (pts.length > 1) L.polyline(pts, {color:'#c8573d', weight:3.5, opacity:.85, dashArray:'2 6', lineCap:'round'}).addTo(mapD);
+  Object.entries(marks).forEach(([k, p]) => {
+    const label = p.kind === 'lodge' ? '●' : '';
+    L.marker([p.lat, p.lng], {icon: pin(p.kind, label)}).addTo(mapD).bindPopup(popup(p));
+  });
+  mapD.fitBounds(L.latLngBounds(pts).pad(.22), {maxZoom:14});
+  setTimeout(()=>mapD.invalidateSize(), 60);
+}
+
+/* sheet */
+const sheet = $('#sheet');
+let lastFocus = null;
+function openBlock(di, i){
+  const day = D.days[di], b = day.blocks[i];
+  const p = b.place ? D.places[b.place] : null;
+  const c = TYPE_C[b.type] || '#666';
+  const photos = (p && p.photos) ? p.photos : [];
+  const ph = photos.length ? `<div class="sheet-photo">${photos.map(f=>`<img src="assets/travelbook/${f}" alt="${p.name}" loading="lazy">`).join('')}</div>` : '';
+  const rows = [];
+  if (p) rows.push(`<div class="row"><b>장소</b><span>${p.name}${p.sub ? ' · ' + p.sub : ''}</span></div>`);
+  if (b.move) rows.push(`<div class="row"><b>이동</b><span>${b.move}</span></div>`);
+  if (p && p.hours) rows.push(`<div class="row"><b>운영</b><span>${p.hours}</span></div>`);
+  const desc = b.desc || (p ? p.desc : '');
+  const tip = b.tip || (p ? p.tip : '');
+  sheet.querySelector('.sheet-in').innerHTML = `
+    <button class="x" type="button" aria-label="닫기">✕</button>
+    ${ph}
+    <div class="sheet-body">
+      <div class="kicker"><span class="type" style="background:${c}">${D.typeKo[b.type] || b.type}</span><span class="time">${day.label} ${b.t}–${b.e}</span></div>
+      <h3>${b.title}</h3>
+      ${p ? `<div class="place">${p.name}${p.sub ? ' · ' + p.sub : ''}</div>` : ''}
+      ${desc ? `<p class="desc">${desc}</p>` : ''}
+      ${rows.join('')}
+      ${tip ? `<div class="tip"><b>자녀와 함께</b>${tip}</div>` : ''}
+      <div class="acts">
+        ${p ? `<a class="primary" href="${mapsDir(p)}" target="_blank" rel="noopener">길찾기</a><a href="${mapsSearch(p)}" target="_blank" rel="noopener">지도에서 보기</a>` : ''}
+        <a href="#" class="closer">닫기</a>
+      </div>
+    </div>`;
+  sheet.classList.add('open');
+  sheet.setAttribute('aria-hidden','false');
+  document.body.style.overflow = 'hidden';
+  lastFocus = document.activeElement;
+  sheet.querySelector('.x').focus();
+  sheet.querySelectorAll('.x,.closer').forEach(el => el.addEventListener('click', e => { e.preventDefault(); closeSheet(); }));
+}
+function closeSheet(){
+  sheet.classList.remove('open');
+  sheet.setAttribute('aria-hidden','true');
+  document.body.style.overflow = '';
+  if (lastFocus) lastFocus.focus();
+}
+$$('.blk').forEach(b => b.addEventListener('click', () => openBlock(+b.dataset.day, +b.dataset.i)));
+sheet.querySelector('.bd').addEventListener('click', closeSheet);
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && sheet.classList.contains('open')) closeSheet(); });
+
+/* init */
+const hash = location.hash.replace('#','');
+const startTab = $$('.tab').some(t => t.dataset.tab === hash) ? hash : 'overview';
+show(startTab);
+window.addEventListener('resize', () => { if (mapO) mapO.invalidateSize(); if (mapD) mapD.invalidateSize(); });
+</script>
+</body>
+</html>
