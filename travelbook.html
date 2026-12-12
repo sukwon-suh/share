@@ -213,6 +213,11 @@ body.day-mode .hero{display:none}
   .tgrid{grid-auto-rows:70px}
 }
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+
+.blk{position:relative;overflow:hidden;isolation:isolate}
+.blk::before{content:"";position:absolute;inset:-6px;background-image:var(--bg,none);background-size:cover;background-position:center;opacity:.20;filter:blur(1.5px) saturate(1.1);z-index:-2}
+.blk::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(255,255,255,.82),rgba(255,255,255,.55) 55%,rgba(255,255,255,.25));z-index:-1}
+.blk .bt,.blk .bn,.blk .bs{text-shadow:0 1px 0 rgba(255,255,255,.7)}
 </style>
 </head>
 <body>
@@ -663,6 +668,18 @@ const hash = location.hash.replace('#','');
 const startTab = $$('.tab').some(t => t.dataset.tab === hash) ? hash : 'overview';
 show(startTab);
 window.addEventListener('resize', () => { if (mapO) mapO.invalidateSize(); if (mapD) mapD.invalidateSize(); });
+</script>
+
+<script>
+(function(){
+  var U=function(id){return "url(https://images.unsplash.com/photo-"+id+"?auto=format&fit=crop&w=640&q=60)"};
+  var M={"✈️":U("1436491865332-7a61a109cc05"),"🏨":U("1566073771259-6a8506099945"),"🏖":U("1507525428034-b723cf961d3e"),"🍽":U("1504674900247-0877df9cc836"),"🍳":U("1533089860892-a7c6f0a88666"),"💆":U("1544161515-4ab6ce6db874"),"🛍":U("1441986300917-64674bd600d8"),"🚗":U("1449965408869-eaa3f722e40d"),"🏊":U("1571896349842-33c89424de2d"),"🐒":U("1540573133985-87b6da6d54a9"),"🎭":U("1514525253161-7a46d19cd819"),"🤿":U("1544551763-46a013bb70d5"),"🌅":U("1495616811223-4d98c6e9c869"),"🛕":U("1537996194471-e657df975ab4"),"🧒":U("1503454537195-1dcabb73ffb9"),"🌴":U("1537996194471-e657df975ab4")};
+  document.querySelectorAll('.blk').forEach(function(b){
+    var t=b.querySelector('.bt'); if(!t) return;
+    var e=t.textContent.trim().split(' ')[0];
+    if(M[e]) b.style.setProperty('--bg', M[e]);
+  });
+})();
 </script>
 </body>
 </html>
