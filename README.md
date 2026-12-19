@@ -13,6 +13,7 @@
 - `ubud-preview/index.html` — 우붓 비교(카자네 무아 vs 비스마 에이트)
 - `ai-agent-to-apk.html` — 에이전트→APK 설명 페이지
 - `travelbook.html` — 발리 11박 가족 여행북 v1 (2026.12.24–2027.01.05, 날짜 탭·타임테이블·Leaflet 동선)
+- `hongcheon-winter.html` — 홍천·인근 겨울 축제 가이드 (비발디파크 출발 기준, 2027년 1월 주말 캘린더·꽁꽁축제·인근 축제·Leaflet 지도)
 - `assets/` — 페이지에서 쓰는 로컬 이미지(호텔 홍보 사진 등)
 
 ## 규칙

@@ -1,0 +1,822 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#faf6ef">
+<title>홍천·인근 겨울 축제 가이드 · 비발디파크 기준 (2027년 1월)</title>
+<meta name="description" content="비발디파크에서 출발하는 2027년 1월 홍천·인근 겨울 축제 한눈에 보기 — 주말 캘린더, 홍천강 꽁꽁축제, 양평·화천·평창·철원·인제 축제, 거리와 지도">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<style>
+:root{
+  --sand:#faf6ef; --card:#ffffff; --ink:#1d231f; --muted:#6b736c; --line:#e8e0d3;
+  --green:#1f5f4a; --green-soft:#e9f2ec; --coral:#c8573d; --coral-soft:#fdeee9;
+  --gold:#a9822a; --gold-soft:#fbf3dd; --blue:#2f6f9e; --blue-soft:#eaf3f9;
+  --purple:#7a5ea8; --purple-soft:#f1ecf8; --teal:#2f8f9e; --teal-soft:#e7f4f6;
+  --gray:#6b736c; --gray-soft:#eef0ed;
+  --r:16px; --shadow:0 10px 30px rgba(29,35,31,.07);
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{margin:0;background:var(--sand);color:var(--ink);line-height:1.6;
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Apple SD Gothic Neo","Noto Sans KR","맑은 고딕",sans-serif;
+  word-break:keep-all;-webkit-font-smoothing:antialiased}
+img{max-width:100%;display:block}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit}
+.wrap{max-width:900px;margin:0 auto;padding:0 16px 56px}
+section[id]{scroll-margin-top:96px}
+
+/* top bar */
+.top{position:sticky;top:0;z-index:600;background:rgba(250,246,239,.95);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.top-in{max-width:900px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px 16px 8px}
+.brand{display:flex;align-items:center;gap:8px;font-weight:800;font-size:15px;letter-spacing:-.01em;min-width:0}
+.brand .dot{flex:0 0 auto;width:8px;height:8px;border-radius:50%;background:var(--blue)}
+.top .pill{flex:0 0 auto;font-size:11px;font-weight:700;color:var(--blue);background:var(--blue-soft);border:1px solid #cfe0ee;padding:4px 10px;border-radius:999px;white-space:nowrap}
+.tabs{max-width:900px;margin:0 auto;display:flex;gap:6px;overflow-x:auto;padding:0 12px 9px;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tab{flex:0 0 auto;border:1px solid var(--line);background:#fff;border-radius:999px;padding:6px 12px;font-size:12.5px;font-weight:700;color:#4a524b;transition:.15s;white-space:nowrap}
+.tab:hover,.tab:focus-visible{background:var(--ink);border-color:var(--ink);color:#fff}
+
+/* hero */
+.hero{position:relative;overflow:hidden;background:linear-gradient(135deg,#0f332d 0%,#1f5f4a 46%,#2f6f9e 100%);margin-bottom:18px}
+.hero::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.6;
+  background-image:
+    radial-gradient(2px 2px at 18% 24%, rgba(255,255,255,.85), transparent 60%),
+    radial-gradient(1.6px 1.6px at 72% 18%, rgba(255,255,255,.7), transparent 60%),
+    radial-gradient(2.2px 2.2px at 46% 68%, rgba(255,255,255,.5), transparent 60%),
+    radial-gradient(1.5px 1.5px at 88% 74%, rgba(255,255,255,.7), transparent 60%),
+    radial-gradient(1.4px 1.4px at 10% 82%, rgba(255,255,255,.6), transparent 60%);
+  background-size:260px 240px,320px 300px,420px 360px,300px 280px,240px 220px}
+.hero .veil{position:absolute;inset:0;background:linear-gradient(180deg,rgba(8,18,16,.05) 0%,rgba(8,18,16,.25) 60%,rgba(8,18,16,.5) 100%)}
+.hero .hx{position:relative;max-width:900px;margin:0 auto;padding:32px 20px 26px;color:#fff}
+.hero .kicker{display:inline-block;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:#d9e5dc;border:1px solid rgba(255,255,255,.35);border-radius:999px;padding:3px 10px;margin-bottom:10px}
+.hero h1{margin:0 0 6px;font-size:clamp(24px,5vw,36px);line-height:1.22;letter-spacing:-.02em;font-weight:800}
+.hero .dates{font-size:14px;color:#e6eee8}
+.hero .herochips{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.hero .herochips span{font-size:11.5px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.22);border-radius:999px;padding:4px 10px}
+
+/* stats */
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:0 0 22px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:11px 8px;text-align:center}
+.stat b{display:block;font-size:18px;letter-spacing:-.02em}
+.stat span{display:block;font-size:10.5px;color:var(--muted);line-height:1.35}
+@media (max-width:560px){.stats{grid-template-columns:repeat(2,1fr)}.stat b{font-size:19px}}
+
+/* section head */
+.sechead{display:flex;align-items:baseline;gap:9px;margin:30px 0 12px}
+.sechead h2{margin:0;font-size:17px;letter-spacing:-.015em}
+.sechead .n{font-size:11px;color:var(--muted);font-weight:600}
+.lead{margin:-4px 0 12px;font-size:12.5px;color:#4a524b}
+
+/* chips */
+.chip{display:inline-flex;align-items:center;gap:4px;font-size:10.5px;font-weight:800;padding:2px 9px;border-radius:999px;border:1px solid;white-space:nowrap;line-height:1.5}
+.chip.green{color:var(--green);background:var(--green-soft);border-color:#cfe3d7}
+.chip.coral{color:var(--coral);background:var(--coral-soft);border-color:#f3cec4}
+.chip.blue{color:var(--blue);background:var(--blue-soft);border-color:#cfe0ee}
+.chip.gold{color:var(--gold);background:var(--gold-soft);border-color:#ecdcb5}
+.chip.purple{color:var(--purple);background:var(--purple-soft);border-color:#dcd3ee}
+.chip.teal{color:#1c6c79;background:var(--teal-soft);border-color:#bfe0e6}
+.chip.gray{color:#555e57;background:var(--gray-soft);border-color:#d9ded8}
+.chips{display:flex;flex-wrap:wrap;gap:5px}
+
+/* matrix */
+.matrix{background:#fff;border:1px solid var(--line);border-radius:var(--r);overflow:hidden;box-shadow:var(--shadow)}
+.mtr{display:grid;grid-template-columns:126px repeat(5,minmax(0,1fr));border-top:1px solid var(--line)}
+.mtr.head{border-top:0;background:#fbf8f2}
+.mlabel{display:flex;align-items:center;gap:7px;padding:9px 6px 9px 11px;font-size:11.5px;font-weight:700;line-height:1.3;min-width:0}
+.mlabel small{display:block;font-size:9px;font-weight:600;color:var(--muted);line-height:1.3}
+.mlabel.corner{color:var(--muted);font-size:10.5px;font-weight:700}
+.mhead{border:0;border-left:1px solid var(--line);background:transparent;padding:8px 2px 7px;font-size:11.5px;font-weight:800;cursor:pointer;line-height:1.2;font-variant-numeric:tabular-nums;color:#3f4841;display:flex;flex-direction:column;align-items:center;gap:1px;transition:.15s}
+.mhead small{font-size:9px;font-weight:600;color:var(--muted)}
+.mhead:hover,.mhead:focus-visible{background:#f2ecdf}
+.mhead.sel{background:var(--ink);color:#fff}
+.mhead.sel small{color:#cfd4cf}
+.mcell{display:flex;align-items:center;justify-content:center;border-left:1px solid var(--line);padding:7px 2px;transition:.15s}
+.mcell b{display:inline-grid;place-items:center;width:25px;height:25px;border-radius:50%;background:var(--c);color:#fff;font-size:12px;font-weight:800;line-height:1}
+.mcell.tent b{background:#fff;color:var(--c);border:2px dashed var(--c);font-size:11px}
+.mcell.off{color:#c5cbc4}
+.mcell.off span{font-size:12px;line-height:1}
+.mtr.r-green{--c:var(--green)} .mtr.r-coral{--c:var(--coral)} .mtr.r-blue{--c:var(--blue)}
+.mtr.r-teal{--c:var(--teal)} .mtr.r-purple{--c:var(--purple)} .mtr.r-gold{--c:var(--gold)} .mtr.r-gray{--c:var(--gray)}
+.matrix[data-sel] .mcell:not(.sel){opacity:.28}
+.mcell.sel{background:color-mix(in srgb,var(--c) 9%,#fff)}
+.matrix[data-sel] .mlabel:not(.sel){opacity:.5}
+.matrix[data-sel] .mlabel.sel{background:color-mix(in srgb,var(--c) 7%,#fff)}
+.mlegend{display:flex;flex-wrap:wrap;gap:10px;margin-top:8px;font-size:10.5px;color:var(--muted)}
+.mlegend span{display:inline-flex;align-items:center;gap:4px}
+.mlegend i{width:10px;height:10px;border-radius:50%;display:inline-block}
+.mlegend i.dash{background:#fff;border:2px dashed var(--gray)}
+.mlegend i.off{background:#c5cbc4}
+.wksum{margin-top:10px;background:var(--gold-soft);border:1px solid #eee0bc;border-radius:14px;padding:10px 13px;font-size:12px;color:#4c4535;min-height:44px}
+.wksum b{color:var(--gold)}
+.wksum .wchips{display:flex;flex-wrap:wrap;gap:5px;margin-top:6px}
+.wksum .wchips span{background:#fff;border:1px solid #eadfc2;border-radius:999px;padding:2px 9px;font-size:11px;font-weight:700;color:#5b4d2a}
+.wksum .wchips span.tent{border-style:dashed;color:#7a6a3b}
+@media (max-width:420px){
+  .mtr{grid-template-columns:112px repeat(5,minmax(0,1fr))}
+  .mlabel{font-size:11px;padding-left:9px;gap:5px}
+}
+
+/* generic cards */
+.vcard,.fcard{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:14px 15px 15px;box-shadow:var(--shadow);margin-bottom:14px;border-top:4px solid var(--c,var(--green))}
+.vcard{--c:var(--green)}
+.fcard.c-coral{--c:var(--coral)} .fcard.c-blue{--c:var(--blue)} .fcard.c-teal{--c:var(--teal)}
+.fcard.c-purple{--c:var(--purple)} .fcard.c-gold{--c:var(--gold)} .fcard.c-gray{--c:var(--gray);border-style:solid}
+.ctop{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-bottom:6px}
+.dist{margin-left:auto;font-size:11px;font-weight:800;color:var(--green);background:var(--green-soft);border:1px solid #cfe3d7;border-radius:999px;padding:2px 9px;white-space:nowrap}
+.fcard.c-coral .dist{color:var(--coral);background:var(--coral-soft);border-color:#f3cec4}
+.fcard.c-gray .dist{color:#555e57;background:var(--gray-soft);border-color:#d9ded8}
+.vcard h3,.fcard h3{margin:0 0 2px;font-size:16.5px;letter-spacing:-.015em;line-height:1.3}
+.fcard h3 small,.vcard h3 small{font-size:11.5px;font-weight:600;color:var(--muted);margin-left:4px}
+.sub{margin:0 0 6px;font-size:11.5px;color:var(--muted)}
+.fdate{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 8px;font-size:13px;font-weight:800;color:var(--c,var(--green));font-variant-numeric:tabular-nums;margin:4px 0 8px}
+.fdate span{font-size:11.5px;font-weight:600;color:var(--muted)}
+.facts{margin:0 0 9px;padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:5px}
+.facts li{font-size:11px;background:var(--sand);border:1px solid var(--line);border-radius:8px;padding:3px 8px;color:#414a42}
+.fdesc{margin:0 0 8px;font-size:12.5px;color:#3c453e}
+.kv{margin:8px 0 0;display:grid;border-top:1px dashed var(--line)}
+.kv>div{display:grid;grid-template-columns:56px 1fr;gap:8px;padding:7px 0;border-bottom:1px dashed var(--line);font-size:12px}
+.kv dt{color:var(--muted);font-weight:700;font-size:10.5px;padding-top:1px}
+.kv dd{margin:0;color:#39423b}
+.kv dd b{font-weight:800}
+.gbtn{display:inline-block;margin-top:10px;font-size:11.5px;font-weight:700;border:1px solid var(--line);border-radius:999px;padding:5px 12px;background:#fff;color:#36413a}
+.gbtn:hover,.gbtn:focus-visible{background:var(--ink);border-color:var(--ink);color:#fff}
+.linkrow{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.linkrow a{font-size:11.5px;font-weight:700;border:1px solid var(--line);border-radius:999px;padding:5px 11px;background:#fff;color:#36413a}
+.linkrow a:hover,.linkrow a:focus-visible{background:var(--ink);border-color:var(--ink);color:#fff}
+
+/* notices */
+.note{background:var(--gold-soft);border:1px solid #eee0bc;border-radius:14px;padding:11px 13px;font-size:12px;color:#4c4535;margin:10px 0 0}
+.note b{color:var(--gold)}
+.note.blue{background:var(--blue-soft);border-color:#cfe0ee;color:#2b4459}
+.note.blue b{color:var(--blue)}
+.note.coral{background:var(--coral-soft);border-color:#f3cec4;color:#6b3427}
+.note.coral b{color:var(--coral)}
+
+/* program grid */
+.pgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:10px 0 0}
+@media (max-width:620px){.pgrid{grid-template-columns:1fr}}
+.prog{background:var(--sand);border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+.prog b{display:flex;align-items:center;gap:6px;font-size:13px;letter-spacing:-.01em}
+.prog b .tag{font-size:9px;font-weight:800;padding:1px 6px;border-radius:999px;background:var(--green-soft);color:var(--green);border:1px solid #cfe3d7}
+.prog b .tag.free{background:var(--blue-soft);color:var(--blue);border-color:#cfe0ee}
+.prog b .tag.check{background:var(--coral-soft);color:var(--coral);border-color:#f3cec4}
+.prog p{margin:4px 0 0;font-size:11.5px;color:#414a42;line-height:1.55}
+
+/* rate grid */
+.rgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:10px 0 0}
+@media (max-width:620px){.rgrid{grid-template-columns:1fr}}
+.rate{background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+.rate h4{margin:0 0 4px;font-size:12.5px;letter-spacing:-.01em}
+.rate .price{font-size:18px;font-weight:800;letter-spacing:-.02em;color:var(--coral);font-variant-numeric:tabular-nums}
+.rate .price small{font-size:10.5px;font-weight:600;color:var(--muted);margin-left:3px}
+.rate p{margin:4px 0 0;font-size:11px;color:#4c554e;line-height:1.5}
+
+/* lists */
+.ck{display:grid;grid-template-columns:22px 1fr;gap:8px;padding:8px 0;border-bottom:1px dashed var(--line);font-size:12.5px;color:#39423b}
+.ck:last-child{border-bottom:0}
+.ck i{font-style:normal;display:grid;place-items:center;width:20px;height:20px;border-radius:50%;background:var(--green-soft);color:var(--green);font-size:11px;font-weight:800;margin-top:2px}
+.ck b{font-weight:800;color:var(--ink)}
+.cklist{margin:8px 0 0;padding:0;list-style:none}
+.cklist li{position:relative;padding:5px 0 5px 18px;font-size:12.5px;color:#39423b;border-bottom:1px dashed var(--line)}
+.cklist li:last-child{border-bottom:0}
+.cklist li::before{content:"";position:absolute;left:3px;top:12px;width:6px;height:6px;border-radius:50%;background:var(--c,var(--coral))}
+.cklist li b{color:var(--ink)}
+
+/* map */
+.mapcard{position:relative;isolation:isolate;background:#fff;border:1px solid var(--line);border-radius:var(--r);overflow:hidden;box-shadow:var(--shadow);margin-bottom:12px}
+.map{height:360px;width:100%;background:#eef2ee}
+@media (min-width:760px){.map{height:430px}}
+.maplegend{display:flex;flex-wrap:wrap;gap:10px;padding:8px 12px;font-size:10.5px;color:var(--muted);border-top:1px solid var(--line)}
+.maplegend span{display:inline-flex;align-items:center;gap:5px}
+.maplegend i{width:9px;height:9px;border-radius:50%;display:inline-block}
+.leaflet-container{font:inherit}
+.pin{width:26px;height:26px;border-radius:50% 50% 50% 5px;transform:rotate(-45deg);border:2px solid #fff;box-shadow:0 2px 6px rgba(0,0,0,.3);display:grid;place-items:center;background:var(--c)}
+.pin span{transform:rotate(45deg);font-size:10.5px;font-weight:800;color:#fff;line-height:1}
+.pin.base{width:30px;height:30px;background:var(--green)}
+.pin.hc{background:var(--coral)} .pin.yp{background:var(--blue)} .pin.hw{background:var(--teal)}
+.pin.pc{background:var(--purple)} .pin.cw{background:var(--gold)} .pin.ij{background:var(--gray);opacity:.9}
+.mpop{font-size:12px;line-height:1.5;min-width:150px}
+.mpop b{display:block;font-size:13px;margin-bottom:2px}
+.mpop .mdate{color:var(--green);font-weight:700}
+.mpop a{color:var(--blue);font-weight:700}
+
+/* table */
+.tscroll{overflow-x:auto;-webkit-overflow-scrolling:touch;border-radius:12px}
+.movetable{width:100%;border-collapse:collapse;background:#fff;border:1px solid var(--line);border-radius:12px;overflow:hidden;font-size:12px}
+@media (max-width:480px){.movetable{font-size:11px}.movetable th,.movetable td{padding:6px 6px}.movetable td.num{font-size:11px}}
+.movetable th,.movetable td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+.movetable th{font-size:10.5px;color:var(--muted);font-weight:700;background:#fbf8f2;white-space:nowrap}
+.movetable tr:last-child td{border-bottom:0}
+.movetable td.num{font-variant-numeric:tabular-nums;white-space:nowrap;font-weight:700}
+.movetable td b{font-weight:800}
+.movetable .dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:6px;vertical-align:1px}
+
+/* footer */
+.foot{margin-top:34px;border-top:1px solid var(--line);padding-top:16px;font-size:11px;color:var(--muted);line-height:1.7}
+.foot h4{margin:0 0 6px;font-size:11.5px;color:#4b534c;letter-spacing:.03em}
+.foot ul{margin:0 0 12px;padding-left:16px}
+.foot li{margin:1px 0}
+.foot a{color:var(--blue);font-weight:600;text-decoration:underline;text-underline-offset:2px}
+
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="top-in">
+    <div class="brand"><span class="dot"></span>홍천·인근 겨울 축제 가이드</div>
+    <div class="pill">2027.01 · 비발디 기준</div>
+  </div>
+  <nav class="tabs" aria-label="페이지 바로가기">
+    <a class="tab" href="#weekends">1월 주말 한눈에</a>
+    <a class="tab" href="#vivaldi">비발디 단지 내</a>
+    <a class="tab" href="#kkongkkong">홍천강 꽁꽁축제</a>
+    <a class="tab" href="#nearby">인근 축제</a>
+    <a class="tab" href="#map">거리·지도</a>
+    <a class="tab" href="#tips">출발 전 체크</a>
+  </nav>
+</header>
+
+<section class="hero">
+  <div class="veil"></div>
+  <div class="hx">
+    <span class="kicker">Winter Guide · 2027.01</span>
+    <h1>홍천·인근 겨울 축제 가이드</h1>
+    <div class="dates">비발디파크(강원 홍천군 서면 한치골길 262) 출발 기준 · 2027년 1월 주말 나들이</div>
+    <div class="herochips">
+      <span>1월 주말 5번</span>
+      <span>홍천강 꽁꽁축제 1/8–24</span>
+      <span>확정 축제 4곳 + 검토 중 1곳</span>
+      <span>비발디 단지 내 2개</span>
+    </div>
+  </div>
+</section>
+
+<main class="wrap">
+
+  <div class="stats">
+    <div class="stat"><b>5회</b><span>2027년 1월 주말</span></div>
+    <div class="stat"><b>27분</b><span>가장 가까운 축제<br>(양평 · 18.2km)</span></div>
+    <div class="stat"><b>46분</b><span>홍천강 꽁꽁축제<br>(31.3km)</span></div>
+    <div class="stat"><b>4 + 1곳</b><span>확정 4곳<br>· 잠정 검토 1곳</span></div>
+  </div>
+
+  <!-- 01 주말 캘린더 -->
+  <section id="weekends">
+    <div class="sechead"><h2>1월 주말 한눈에 보기</h2><span class="n">01 · 주말 캘린더</span></div>
+    <p class="lead">주말 머리글을 누르면 그 주말에 열리는 곳만 추려 보여드려요. 비발디 단지 내 일정은 재오픈·운영 재개 기준입니다.</p>
+
+    <div class="matrix" id="matrix">
+      <div class="mtr head">
+        <div class="mlabel corner">행사 · 이벤트</div>
+        <button class="mhead wk" type="button" data-wk="0">1/2–3<small>토·일</small></button>
+        <button class="mhead wk" type="button" data-wk="1">1/9–10<small>토·일</small></button>
+        <button class="mhead wk" type="button" data-wk="2">1/16–17<small>토·일</small></button>
+        <button class="mhead wk" type="button" data-wk="3">1/23–24<small>토·일</small></button>
+        <button class="mhead wk" type="button" data-wk="4">1/30–31<small>토·일</small></button>
+      </div>
+
+      <div class="mtr r-green" data-name="스노위랜드(비발디)" data-note="재오픈 후">
+        <div class="mlabel"><div><span>스노위랜드</span><small>비발디 단지 내</small></div></div>
+        <div class="mcell" data-wk="0" data-on="1"><b>✓</b></div>
+        <div class="mcell" data-wk="1" data-on="1"><b>✓</b></div>
+        <div class="mcell" data-wk="2" data-on="1"><b>✓</b></div>
+        <div class="mcell" data-wk="3" data-on="1"><b>✓</b></div>
+        <div class="mcell" data-wk="4" data-on="1"><b>✓</b></div>
+      </div>
+
+      <div class="mtr r-green" data-name="심야 스키(비발디)" data-note="~2/13, 월 제외">
+        <div class="mlabel"><div><span>심야 스키</span><small>비발디 단지 내</small></div></div>
+        <div class="mcell" data-wk="0" data-on="1"><b>✓</b></div>
+        <div class="mcell" data-wk="1" data-on="1"><b>✓</b></div>
+        <div class="mcell" data-wk="2" data-on="1"><b>✓</b></div>
+        <div class="mcell" data-wk="3" data-on="1"><b>✓</b></div>
+        <div class="mcell" data-wk="4" data-on="1"><b>✓</b></div>
+      </div>
+
+      <div class="mtr r-coral" data-name="홍천강 꽁꽁축제" data-note="1/8–24">
+        <div class="mlabel"><div><span>홍천강 꽁꽁축제</span><small>홍천읍 · 46분</small></div></div>
+        <div class="mcell off" data-wk="0" data-on="0"><span>–</span></div>
+        <div class="mcell" data-wk="1" data-on="1"><b>✓</b></div>
+        <div class="mcell" data-wk="2" data-on="1"><b>✓</b></div>
+        <div class="mcell" data-wk="3" data-on="1"><b>✓</b></div>
+        <div class="mcell off" data-wk="4" data-on="0"><span>–</span></div>
+      </div>
+
+      <div class="mtr r-blue" data-name="양평 빙송어축제" data-note="~3/7">
+        <div class="mlabel"><div><span>양평 빙송어축제</span><small>양평 단월 · 27분</small></div></div>
+        <div class="mcell" data-wk="0" data-on="1"><b>✓</b></div>
+        <div class="mcell" data-wk="1" data-on="1"><b>✓</b></div>
+        <div class="mcell" data-wk="2" data-on="1"><b>✓</b></div>
+        <div class="mcell" data-wk="3" data-on="1"><b>✓</b></div>
+        <div class="mcell" data-wk="4" data-on="1"><b>✓</b></div>
+      </div>
+
+      <div class="mtr r-teal" data-name="화천 산천어축제" data-note="1/9–31">
+        <div class="mlabel"><div><span>화천 산천어축제</span><small>화천읍 · 80분</small></div></div>
+        <div class="mcell off" data-wk="0" data-on="0"><span>–</span></div>
+        <div class="mcell" data-wk="1" data-on="1"><b>✓</b></div>
+        <div class="mcell" data-wk="2" data-on="1"><b>✓</b></div>
+        <div class="mcell" data-wk="3" data-on="1"><b>✓</b></div>
+        <div class="mcell" data-wk="4" data-on="1"><b>✓</b></div>
+      </div>
+
+      <div class="mtr r-purple" data-name="평창송어축제" data-note="1/8–2/9">
+        <div class="mlabel"><div><span>평창송어축제</span><small>진부 오대천 · 117분</small></div></div>
+        <div class="mcell off" data-wk="0" data-on="0"><span>–</span></div>
+        <div class="mcell" data-wk="1" data-on="1"><b>✓</b></div>
+        <div class="mcell" data-wk="2" data-on="1"><b>✓</b></div>
+        <div class="mcell" data-wk="3" data-on="1"><b>✓</b></div>
+        <div class="mcell" data-wk="4" data-on="1"><b>✓</b></div>
+      </div>
+
+      <div class="mtr r-gold" data-name="철원 한탄강 얼음트레킹" data-note="1/16–2/14">
+        <div class="mlabel"><div><span>철원 얼음트레킹</span><small>고석정 · 151분</small></div></div>
+        <div class="mcell off" data-wk="0" data-on="0"><span>–</span></div>
+        <div class="mcell off" data-wk="1" data-on="0"><span>–</span></div>
+        <div class="mcell" data-wk="2" data-on="1"><b>✓</b></div>
+        <div class="mcell" data-wk="3" data-on="1"><b>✓</b></div>
+        <div class="mcell" data-wk="4" data-on="1"><b>✓</b></div>
+      </div>
+
+      <div class="mtr r-gray" data-name="인제 빙어축제(잠정)" data-note="미확정">
+        <div class="mlabel"><div><span>인제 빙어축제</span><small>잠정 · 미확정</small></div></div>
+        <div class="mcell off" data-wk="0" data-on="0"><span>–</span></div>
+        <div class="mcell off" data-wk="1" data-on="0"><span>–</span></div>
+        <div class="mcell off" data-wk="2" data-on="0"><span>–</span></div>
+        <div class="mcell tent" data-wk="3" data-on="1"><b>△</b></div>
+        <div class="mcell tent" data-wk="4" data-on="1"><b>△</b></div>
+      </div>
+    </div>
+
+    <div class="mlegend" aria-hidden="true">
+      <span><i style="background:#1f5f4a"></i>운영</span>
+      <span><i class="dash"></i>잠정(미확정)</span>
+      <span><i class="off"></i>미운영</span>
+    </div>
+    <div class="wksum" id="wksum"><b>주말을 눌러 보세요.</b> 그 주말에 열리는 곳만 추려 보여드립니다.</div>
+    <div class="note blue"><b>1월 1일(금) 연휴</b>가 끼어 있어요. 1/2–3 주말에는 양평 빙송어축제·스노위랜드(재오픈 후)·심야 스키가 운영돼요. 평창송어축제는 결빙 지연으로 1/8 개막(공식 예약 페이지 기준)이라 1/1–3에는 열지 않아요.</div>
+  </section>
+
+  <!-- 02 비발디 단지 내 -->
+  <section id="vivaldi">
+    <div class="sechead"><h2>비발디파크 단지 내 겨울 시즌</h2><span class="n">02 · 단지 안에서 즐기기</span></div>
+
+    <article class="vcard">
+      <div class="ctop">
+        <span class="chip green">비발디파크 단지 내</span>
+        <span class="chip coral">12/19 기준 임시휴장 · 재오픈 예정</span>
+      </div>
+      <h3>스노위랜드 <small>눈썰매 테마파크</small></h3>
+      <p class="sub">스키장 메인센터에서 전용 곤돌라 탑승 (2층 · 8인 · 약 8분)</p>
+      <div class="fdate">2026.12.25 ~ 2027.02.14 <span>온라인 입장권 이용일자 · 시즌 2026.11.27~2027.3.1</span></div>
+      <ul class="facts">
+        <li>250m 스노위 코스터</li>
+        <li>스노위 포대 레이싱</li>
+        <li>4인 튜브 회전썰매</li>
+        <li>키즈·미니 존</li>
+        <li>금·토·공휴일 전날 20시 연장 예정</li>
+      </ul>
+      <p class="fdesc">기상 상황에 따라 운영이 수시로 바뀌어요. 2026-12-19(토) 기준 공식 페이지에는 <b>임시휴장(재오픈 예정)</b>으로 표시되고, 오늘의 운영현황도 주간·야간 모두 미운영이에요. 방문 전 소노 공식 “오늘의 운영상황”을 꼭 확인하세요.</p>
+      <ul class="cklist">
+        <li><b>운영시간(재오픈 시):</b> 매일 09:00~18:00 · 금·토·공휴일 전날은 20:00까지 연장(12/18~2/13). 곤돌라 대기로 조기 입장 마감될 수 있어요.</li>
+        <li><b>입장권 정상가:</b> 주중 43,000원 / 주말·공휴일 48,000원 (대·소인 동일) · 키즈 입장권(24개월 이상~신장 110cm 미만) 주중 20,000원 / 주말 23,000원.</li>
+        <li><b>온라인 예약가(12/19 공식):</b> 종일권 주중 23,000원 / 주말 26,000원 · 키즈 주중 11,000원 / 주말 12,000원. 전날 17:00까지 예약.</li>
+        <li><b>24개월 미만:</b> 무료 입장(건강보험증 등 증빙 지참) · 안전상 어트랙션은 이용할 수 없어요.</li>
+        <li><b>주차:</b> 스노위랜드 당일 이용객은 소노펠리체 야외 대형주차장 또는 오션월드 주차장 이용(콘도 단지 내 주차 불가).</li>
+        <li><b>재입장 불가 · 반려동물 동반 불가.</b> 개인 썰매는 반입할 수 있어요.</li>
+      </ul>
+
+      <div class="note"><b>신장 110cm 기준</b> — 키즈 입장권(24개월 이상~110cm 미만)은 <b>스노위 미니(유아 전용 썰매장)</b>만 이용할 수 있고, 토네이도·래프팅·키즈류는 부모 동반 시 가능해요. 스노위 코스터·레이싱은 탈 수 없어요. 110~119cm는 코스터 부모 동반 탑승, 하이스피드 레이싱과 포대 레이싱은 120cm 이상이에요.</div>
+      <ul class="cklist">
+        <li><b>스노위 코스터</b> — 국내 최장 250m 튜브 썰매 · 110cm 미만 불가 / 110~119cm 부모 동반 / 120cm 이상 단독</li>
+        <li><b>스노위 레이싱(로우)</b> — 경사 20° · 110cm 이상 / <b>스노위 레이싱(하이)</b> — 경사 30° · 120cm 이상(120~130cm 부모 동반)</li>
+        <li><b>스노위 토네이도</b> — 4인 튜브 회전 썰매 · 110cm 이상(미만은 부모 동반) / <b>스노위 래프팅</b> — 110cm 이상(미만은 부모 동반)</li>
+        <li><b>스노위 키즈·뉴키즈</b> — 플라스틱 썰매장 · 110cm 이상(미만은 부모 동반) / <b>스노위 미니</b> — 유아 전용(109cm 이하)</li>
+        <li><b>스노위 포대 레이싱</b> — 비료포대 썰매장 · 120cm 이상</li>
+      </ul>
+
+      <div class="linkrow">
+        <a href="https://www.sonohotelsresorts.com/snowyland/info" target="_blank" rel="noopener">스노위랜드 이용안내 ↗</a>
+        <a href="https://www.sonohotelsresorts.com/snowyland" target="_blank" rel="noopener">오늘의 운영상황 ↗</a>
+        <a href="https://www.sonohotelsresorts.com/reserve/ticket/dtl?salesNo=294442" target="_blank" rel="noopener">온라인 예약(입장권) ↗</a>
+      </div>
+    </article>
+
+    <article class="vcard">
+      <div class="ctop">
+        <span class="chip green">비발디파크 단지 내</span>
+        <span class="chip blue">스키장 시즌 2026.11.27~2027.3.1</span>
+      </div>
+      <h3>심야 스키 <small>매주 월요일 제외</small></h3>
+      <div class="fdate">2026.12.18 ~ 2027.02.13 <span>23:00 ~ 익일 03:00</span></div>
+      <ul class="cklist">
+        <li><b>운영:</b> 23:00~익일 03:00 · <b>매주 월요일 23:00~화요일 03:00은 미운영</b> (단, 2027.02.08(월)은 정상 운영)</li>
+        <li><b>기본 운영시간:</b> 09:00~23:00 (야간·심야 정상 운영 시 09:00~익일 03:00)</li>
+        <li><b>정설:</b> 매일 17:30~19:00 (블루스·힙합Ⅰ·힙합Ⅱ 슬로프는 17:00~19:00)</li>
+        <li><b>12/19 기준:</b> 스키장은 주간 09:00~17:30만 운영, 야간·심야는 미운영이에요. 기상 상황에 따라 운영시간과 슬로프가 바뀔 수 있어요.</li>
+      </ul>
+      <div class="linkrow">
+        <a href="https://www.sonohotelsresorts.com/skiboard/info" target="_blank" rel="noopener">스키&amp;보드 이용안내 ↗</a>
+        <a href="https://www.sonohotelsresorts.com/skiboard" target="_blank" rel="noopener">오늘의 운영상황 ↗</a>
+      </div>
+    </article>
+  </section>
+
+  <!-- 03 홍천강 꽁꽁축제 -->
+  <section id="kkongkkong">
+    <div class="sechead"><h2>홍천 대표 축제 — 제15회 홍천강 꽁꽁축제</h2><span class="n">03 · 가장 먼저 챙길 축제</span></div>
+
+    <article class="fcard c-coral">
+      <div class="ctop">
+        <span class="chip coral">홍천 대표</span>
+        <span class="chip outline">현장 발권만</span>
+        <span class="dist">비발디에서 31.3km · 약 46분</span>
+      </div>
+      <h3>제15회 홍천강 꽁꽁축제</h3>
+      <p class="sub">강원특별자치도 홍천군 홍천읍 신장대리 85 일원 (홍천강변주차장 일원)</p>
+      <div class="fdate">2027.01.08(금) ~ 01.24(일) <span>17일간 · 09:00~17:30</span></div>
+      <ul class="facts">
+        <li>가족 실내낚시터 5개소</li>
+        <li>부교낚시터 약 700공</li>
+        <li>민속얼음썰매·눈썰매 무료</li>
+        <li>맨손 인삼송어잡기</li>
+        <li>농·특산물 판매장</li>
+      </ul>
+      <p class="fdesc">1월 8일 개막(개장식 10:00). 얼음낚시터는 12월 20~23일 기상 여건을 보고 운영 여부를 확정할 예정이고, 기상 영향이 적은 <b>가족 실내낚시터(3곳 → 5곳 확대)</b>와 <b>부교낚시터</b>는 운영돼요.</p>
+
+      <div class="pgrid">
+        <div class="prog">
+          <b>얼음낚시터 <span class="tag check">확정 예정</span></b>
+          <p>오전 09:00~13:00 / 오후 13:30~17:30<br>발권 08:30~12:00 / 11:30~16:00<br>12/20~23 기상 보고 후 확정 · 개인 낚시대 사용</p>
+        </div>
+        <div class="prog">
+          <b>부교낚시터 <span class="tag free">대체 낚시터</span></b>
+          <p>약 700공 규모 · 기상 영향 덜 받는 홍천강 위 부교<br>오전 09:30~ / 오후 13:30~17:30<br>발권 08:30~12:00 / 11:30~16:00</p>
+        </div>
+        <div class="prog">
+          <b>가족 실내낚시터 <span class="tag">주말 6회</span></b>
+          <p>09:00 · 10:30 · 12:00 · 13:30 · 15:00 · 16:30 (1시간)<br>주중 5회(10:00~16:00) · 낚시대 무료 대여(전용)</p>
+        </div>
+        <div class="prog">
+          <b>맨손 인삼송어잡기 <span class="tag">주말 5회</span></b>
+          <p>11:00 · 13:00 · 14:00 · 15:00 · 16:00 (1시간)<br>주중 4회 · 가슴장화 무료 대여 · 수건 제공</p>
+        </div>
+        <div class="prog">
+          <b>민속얼음썰매장 · 눈썰매장 <span class="tag free">무료</span></b>
+          <p>09:00~17:30 · 썰매 무료 대여 · 이용시간 제한 없음</p>
+        </div>
+        <div class="prog">
+          <b>야외·실내 체험장 · 무대공연</b>
+          <p>꽁꽁이 포토존 · 이글루 쉼터 · 민속놀이 · 농·특산물 판매장<br>무대공연 1/8~10 · 15~17 · 22~24 (10:00~17:00)</p>
+        </div>
+      </div>
+
+      <h4 style="margin:14px 0 2px;font-size:12.5px;letter-spacing:-.01em">요금 (현장 발권 · 초등학생 이상 동일)</h4>
+      <div class="rgrid">
+        <div class="rate">
+          <h4>얼음 · 부교 낚시터</h4>
+          <div class="price">20,000원<small>우대·단체 15,000</small></div>
+          <p>미취학 무료(송어 반출 불가) · 1인 2마리<br><b>홍천사랑상품권 10,000원</b> + 송어봉투</p>
+        </div>
+        <div class="rate">
+          <h4>가족 실내 낚시터 (1시간)</h4>
+          <div class="price">20,000원<small>우대 15,000</small></div>
+          <p>미취학 무료(송어 반출 불가) · 1인 2마리<br><b>농산물 상품권 5,000원</b> + 송어봉투</p>
+        </div>
+        <div class="rate">
+          <h4>맨손 인삼송어잡기 (1시간)</h4>
+          <div class="price">20,000원<small>우대 15,000</small></div>
+          <p>미취학 이용 불가 · 가슴장화 무상 대여 · 수건<br><b>농산물 상품권 5,000원</b> + 송어봉투</p>
+        </div>
+      </div>
+
+      <div class="note coral"><b>홍천군 관내 숙박 우대</b> — 홍천군 관내 숙박업소 투숙객은 우대 대상이에요. 본인 1매 무료, 동반 최대 5매 할인(투숙확인증·앱 예약·이체자료 등 투숙 증빙 + 예약자 신분증 지참). 현장 확인 후 적용돼요.</div>
+
+      <ul class="cklist">
+        <li><b>현장 발권만 가능</b>(온라인 예약 없음). 우대자·30인 이상 단체 15,000원, 우대 혜택 중복 불가.</li>
+        <li><b>초등학생 기준:</b> 2027년 1월 기준 재학생 — 3월 초등학교 입학 예정자는 미취학으로 봐요.</li>
+        <li><b>얼음·부교 낚시터는 개인 낚시대 필요</b>(축제장 낚시용품 판매점에서 구매 가능). 가족 실내 낚시터는 전용 낚시대만 사용(개인 낚시대 불가, 무료 대여).</li>
+        <li><b>얼음 안전:</b> 얼음 두께 25cm 확보가 기준. 결빙이 늦어지면 얼음낚시터 대신 부교·실내 낚시터 중심으로 운영돼요.</li>
+        <li><b>주차:</b> 홍천강변주차장 일원. 주말 오전에 사람이 몰리니 일찍 도착하는 편이 좋아요.</li>
+      </ul>
+
+      <div class="linkrow">
+        <a href="https://xn--9y5b95fmvab9w.kr/Home/H60000/festival" target="_blank" rel="noopener">축제 소개 ↗</a>
+        <a href="https://xn--9y5b95fmvab9w.kr/Home/H60000/H60100/html" target="_blank" rel="noopener">행사소개 ↗</a>
+        <a href="https://xn--9y5b95fmvab9w.kr/Home/H60000/H60500/html" target="_blank" rel="noopener">이용안내·요금 ↗</a>
+        <a href="https://xn--9y5b95fmvab9w.kr/Home/H60000/H60300/boardList" target="_blank" rel="noopener">프로그램 ↗</a>
+      </div>
+      <p class="sub" style="margin-top:8px">문의: 홍천문화재단 축제운영부 033-439-5852~5</p>
+    </article>
+  </section>
+
+  <!-- 04 인근 축제 -->
+  <section id="nearby">
+    <div class="sechead"><h2>인근 1월 겨울 축제 (당일 나들이 후보)</h2><span class="n">04 · 가까운 순</span></div>
+    <p class="lead">거리·소요시간은 비발디파크 출발 자차 기준(TMAP 교통예측, 2027-01-09 토 09:00)이에요.</p>
+
+    <article class="fcard c-blue" id="f-yangpyeong">
+      <div class="ctop">
+        <span class="chip blue">양평 · 경기</span>
+        <span class="chip outline">실내 돔</span>
+        <span class="dist">18.2km · 약 27분</span>
+      </div>
+      <h3>양평 빙송어축제</h3>
+      <p class="sub">경기 양평군 단월면 곱다니길 55-2 · 수미마을(봉상2리) </p>
+      <div class="fdate">2026.12.05(토) ~ 2027.03.07(일) <span>10:00~17:00 · 오후 3시까지 입장</span></div>
+      <ul class="facts">
+        <li>실내 돔 빙어 뜰채</li>
+        <li>송어 맨손잡기</li>
+        <li>눈썰매장</li>
+        <li>플리마켓·겨울 먹거리</li>
+        <li>피자·찐빵·ATV 체험</li>
+      </ul>
+      <p class="fdesc">비발디에서 차로 30분 안쪽으로 가장 가까워요. 빙어 뜰채·송어 맨손잡이를 <b>실내 돔</b>에서 할 수 있어 한파·날씨 영향이 적고, 축제 기간이 3개월 가까이 돼요.</p>
+      <dl class="kv">
+        <div><dt>요금</dt><dd>돔빙어 10,000원 · 돔송어 20,000원(현장 30,000원) · 돔빙송어 27,000원 · 돔눈패키지 13,000~30,000원 · 야외낚시 13,000~36,000원 (수미마을 예약 화면 기준) · 36개월 미만 무료</dd></div>
+        <div><dt>예약</dt><dd>수미마을 누리집(soomyland.com) 온라인 예약 · 문의 031-775-5205</dd></div>
+        <div><dt>참고</dt><dd>한국관광공사 안내는 돔송어 할인가 19,000원 등으로 표기돼 예약 화면과 1,000원 차이가 있어요 — 결제 화면 금액 확인</dd></div>
+      </dl>
+      <div class="linkrow">
+        <a href="https://soomyland.com/main/main.php" target="_blank" rel="noopener">수미마을 누리집 ↗</a>
+      </div>
+    </article>
+
+    <article class="fcard c-teal" id="f-hwacheon">
+      <div class="ctop">
+        <span class="chip teal">화천 · 강원</span>
+        <span class="chip outline">규모 최대</span>
+        <span class="dist">64.4km · 약 80분</span>
+      </div>
+      <h3>2027 얼음나라 화천 산천어축제</h3>
+      <p class="sub">강원특별자치도 화천군 화천읍 화천천 일원 (산천어길 137)</p>
+      <div class="fdate">2027.01.09(토) ~ 01.31(일) <span>23일간</span></div>
+      <ul class="facts">
+        <li>얼음낚시(현장/예약)</li>
+        <li>맨손잡기(14세 이상)</li>
+        <li>핀란드 사우나 신설</li>
+        <li>산천어 코타</li>
+        <li>드론·레이저 미디어쇼</li>
+      </ul>
+      <p class="fdesc">매년 100만 명 이상 찾는 대표 겨울축제예요. 올해는 북유럽 감성의 <b>핀란드 사우나</b>와 전통 오두막 <b>산천어 코타</b>가 새로 들어서고, 개막일(1/9)에는 드론·레이저 미디어쇼가 열려요.</p>
+      <dl class="kv">
+        <div><dt>요금</dt><dd>얼음낚시 일반(중학생 이상) <b>25,000원</b> · 화천사랑상품권 또는 농특산물 교환권 <b>15,000원</b> 격일 지급(실부담 10,000원) · 초등학생·65세 이상·외국 여권 소지자 등 우대 20,000원 · 초등 미만 보호자 동반 무료 · 1인 최대 4마리 반출</dd></div>
+        <div><dt>신규</dt><dd>핀란드 사우나 10,000원/30분(화천사랑상품권 전액 환원 · 미취학·임산부 등 이용 제한) · 산천어 코타 2시간 20,000원(10,000원 환원)</dd></div>
+        <div><dt>예약</dt><dd><b>주말 현장표는 오전 조기 마감이 많아요</b> → <b>NOL 인터파크 예약낚시</b> 추천. 예약 판매 일시·방법은 12/20 이후 공식 공지 예정(예정대로면 주말 현장 접수 07:00부터)</dd></div>
+        <div><dt>문의</dt><dd>재단법인 나라 1688-3005 · narafestival.com</dd></div>
+      </dl>
+      <div class="linkrow">
+        <a href="http://www.narafestival.com" target="_blank" rel="noopener">화천 산천어축제 공식 ↗</a>
+      </div>
+    </article>
+
+    <article class="fcard c-purple" id="f-pyeongchang">
+      <div class="ctop">
+        <span class="chip purple">평창 · 강원</span>
+        <span class="chip outline">텐트낚시 온라인 예약제</span>
+        <span class="dist">114.8km · 약 117분</span>
+      </div>
+      <h3>2027 평창송어축제</h3>
+      <p class="sub">강원특별자치도 평창군 진부면 경강로 3562 · 오대천 일원</p>
+      <div class="fdate">2027.01.08(금) ~ 02.09(화) <span>09:00~17:00 · 마지막 날은 14:00까지</span></div>
+      <ul class="facts">
+        <li>텐트낚시 250동·500석</li>
+        <li>얼음낚시</li>
+        <li>실내낚시·맨손잡기</li>
+        <li>놀이시설 종합권</li>
+      </ul>
+      <p class="fdesc">바람을 막아주는 <b>텐트낚시</b>가 인기예요. 텐트낚시만 온라인 사전 예약제(250동 500석)이고 나머지는 현장 발권이에요. 당초 1/1~1/31 예정이었는데 결빙 지연으로 1주일 미뤄져 <b>1/8 개막·2/9 폐막</b>으로 공식 예약·요금 페이지가 갱신됐어요(12/15 보도).</p>
+      <dl class="kv">
+        <div><dt>요금</dt><dd>텐트낚시 39,000원(초등 30,000원) · 종합권 49,000원(초등 43,000원) — 텐트·의자 제공, 낚시대 별도 · 얼음낚시 25,000원(초등 20,000원) · 실내·맨손 20,000원 · 미취학 보호자 동반 무료 · 1인 2마리</dd></div>
+        <div><dt>예약</dt><dd>텐트낚시 온라인 예약(이용일 2일 전 16:00까지 취소 시 전액 환불) · 문의 033-336-4000</dd></div>
+      </dl>
+      <div class="linkrow">
+        <a href="https://festival700.or.kr/" target="_blank" rel="noopener">평창송어축제 공식 ↗</a>
+        <a href="https://festival700.or.kr/user/pg_tent_fishing" target="_blank" rel="noopener">텐트낚시 안내 ↗</a>
+      </div>
+    </article>
+
+    <article class="fcard c-gold" id="f-cheorwon">
+      <div class="ctop">
+        <span class="chip gold">철원 · 강원</span>
+        <span class="chip outline">트레킹</span>
+        <span class="dist">104.6km · 약 151분</span>
+      </div>
+      <h3>제15회 철원 한탄강 얼음트레킹 축제</h3>
+      <p class="sub">강원특별자치도 철원군 동송읍 장흥리 · 고석정 꽃밭 일원 · 한탄강 물윗길</p>
+      <div class="fdate">2027.01.16(토) ~ 02.14(일) <span>30일간 · 09:00~17:00 (매표 마감 16:00)</span></div>
+      <ul class="facts">
+        <li>물윗길 8.5km</li>
+        <li>대형 눈썰매장</li>
+        <li>얼음썰매장</li>
+        <li>똥바람 알통구보</li>
+        <li>주말 버스킹</li>
+      </ul>
+      <p class="fdesc">한탄강 물윗길(직탕폭포~순담계곡 8.5km · 부교 3.3km + 강변 5.2km)을 걸으며 주상절리·현무암 협곡을 보는 생태 트레킹 축제예요. 2027년 주행사장은 <b>고석정 꽃밭</b>으로 옮겨요(기존 승일교 하단 → 고석정 꽃밭).</p>
+      <dl class="kv">
+        <div><dt>요금</dt><dd>성인 10,000원 · <b>철원사랑상품권 5,000원 환급</b>(실부담 5,000원) · 소인 4,000원(2,000원 환급) · 눈썰매장만 5,000원 — 철원문화재단 요금표 기준, 2027년 요금 확정 공지 전</dd></div>
+        <div><dt>휴무</dt><dd>매주 화요일 · 1월 1일 · 명절 당일 (물윗길 운영 기준) · 입장 09:00~17:00, 매표 16:00 마감</dd></div>
+        <div><dt>주의</dt><dd>코스가 <b>편도 8.5km</b> — 복귀 교통·주차 지점을 미리 정하고, 결빙·기상 상황에 따라 개방 구간이 줄 수 있어요. 문의 033-455-7072</dd></div>
+      </dl>
+      <div class="linkrow">
+        <a href="https://gcwcf.or.kr/w1_c_6_1/5" target="_blank" rel="noopener">철원문화재단 축제 안내 ↗</a>
+      </div>
+    </article>
+
+    <article class="fcard c-gray" id="f-inje">
+      <div class="ctop">
+        <span class="chip gray">인제 · 강원</span>
+        <span class="chip gray">참고 · 미확정</span>
+        <span class="dist">71.4km · 약 73분</span>
+      </div>
+      <h3>인제 빙어축제 <small>잠정 검토 중</small></h3>
+      <p class="sub">강원특별자치도 인제군 남면 부평리 · 빙어호 일원</p>
+      <div class="fdate" style="color:var(--gray)">2027.01.23(토) ~ 01.30(토) <span>잠정 · 1월 초 최종 결정 예정</span></div>
+      <ul class="facts">
+        <li>3년 연속 결빙 부족 무산</li>
+        <li>4년 만의 재개 목표</li>
+        <li>소양강댐 수위 유리</li>
+      </ul>
+      <p class="fdesc">2024·2025·2026년 3년 연속 결빙 부족으로 열리지 못했어요. 인제군문화재단은 2027년 <b>1월 23~30일 개최를 잠정 검토</b> 중이고, 얼음 두께와 안전을 확인한 뒤 <b>1월 초</b> 최종 결정합니다. 확정 전에는 일정·숙소를 확정하지 말고 공지를 지켜보세요.</p>
+      <dl class="kv">
+        <div><dt>문의</dt><dd>재단법인 인제군문화재단 033-460-8900 · injefestival.com</dd></div>
+        <div><dt>참고</dt><dd>마지막 개최(2023년)는 입장·얼음낚시 무료였어요(2027년 요금 미정)</dd></div>
+      </dl>
+      <div class="linkrow">
+        <a href="https://www.injefestival.com/winter/index.html" target="_blank" rel="noopener">인제 빙어축제 공식 ↗</a>
+      </div>
+    </article>
+  </section>
+
+  <!-- 05 지도·거리 -->
+  <section id="map">
+    <div class="sechead"><h2>비발디파크 출발 거리·지도</h2><span class="n">05 · 지도</span></div>
+    <div class="mapcard">
+      <div id="festival-map" class="map" role="img" aria-label="비발디파크와 홍천·인근 겨울 축제장 지도"></div>
+      <div class="maplegend">
+        <span><i style="background:#1f5f4a"></i>출발 · 비발디파크</span>
+        <span><i style="background:#c8573d"></i>홍천강 꽁꽁축제</span>
+        <span><i style="background:#2f6f9e"></i>양평 빙송어</span>
+        <span><i style="background:#2f8f9e"></i>화천 산천어</span>
+        <span><i style="background:#7a5ea8"></i>평창 송어</span>
+        <span><i style="background:#a9822a"></i>철원 얼음트레킹</span>
+        <span><i style="background:#6b736c"></i>인제 빙어(잠정)</span>
+      </div>
+    </div>
+
+    <div class="tscroll">
+      <table class="movetable">
+        <thead><tr><th>축제장</th><th>위치</th><th>거리</th><th>자차 예상</th></tr></thead>
+        <tbody>
+          <tr><td><span class="dot" style="background:#2f6f9e"></span><b>양평 빙송어축제</b></td><td>양평 단월 수미마을</td><td class="num">18.2km</td><td class="num">약 27분</td></tr>
+          <tr><td><span class="dot" style="background:#c8573d"></span><b>홍천강 꽁꽁축제</b></td><td>홍천읍 홍천강변주차장</td><td class="num">31.3km</td><td class="num">약 46분</td></tr>
+          <tr><td><span class="dot" style="background:#6b736c"></span>인제 빙어축제 (잠정)</td><td>인제 남면 빙어호</td><td class="num">71.4km</td><td class="num">약 73분</td></tr>
+          <tr><td><span class="dot" style="background:#2f8f9e"></span><b>화천 산천어축제</b></td><td>화천읍 화천천</td><td class="num">64.4km</td><td class="num">약 80분</td></tr>
+          <tr><td><span class="dot" style="background:#7a5ea8"></span><b>평창송어축제</b></td><td>평창 진부 오대천</td><td class="num">114.8km</td><td class="num">약 117분</td></tr>
+          <tr><td><span class="dot" style="background:#a9822a"></span><b>철원 한탄강 얼음트레킹</b></td><td>철원 동송 고석정 꽃밭</td><td class="num">104.6km</td><td class="num">약 151분</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="note"><b>기준</b> — 출발 시각 2027-01-09(토) 09:00 · TMAP 교통예측 기준(실제 교통·날씨에 따라 달라질 수 있음). 좌표는 Google·Kakao Maps 검색 결과 기준이며, 지도 핀을 누르면 축제 정보와 공식 링크가 열려요.</div>
+  </section>
+
+  <!-- 06 출발 전 체크 -->
+  <section id="tips">
+    <div class="sechead"><h2>출발 전 체크 팁</h2><span class="n">06 · 챙길 것</span></div>
+    <div class="vcard" style="--c:var(--blue)">
+      <div class="ck"><i>1</i><div><b>얼음 축제는 날씨가 일정을 바꿔요.</b> 기온·결빙 두께에 따라 개막·얼음낚시 운영이 달라져요. 출발 전날·당일 각 축제 공식 공지(홈페이지 공지사항·운영현황)를 꼭 확인하세요. 12월 현재 강원 평균 기온이 평년보다 높아 결빙이 늦어지고 있어요.</div></div>
+      <div class="ck"><i>2</i><div><b>대안 낚시터를 기억하세요.</b> 홍천강 꽁꽁축제는 얼음이 얼지 않아도 부교낚시터·가족 실내낚시터(5곳)·맨손잡기가 운영돼요. 양평은 실내 돔이라 날씨 영향이 적어요.</div></div>
+      <div class="ck"><i>3</i><div><b>주말은 예약·발권 시간을 먼저 정하세요.</b> 홍천 꽁꽁축제는 현장 발권만(오전권 08:30~12:00 · 오후권 11:30~16:00). 화천·평창은 주말 현장 마감이 잦아 온라인 예약이 안전해요.</div></div>
+      <div class="ck"><i>4</i><div><b>미취학 기준을 확인하세요.</b> 홍천은 2027년 1월 기준 초등 재학생이 유료, 3월 입학 예정자는 미취학(무료·송어 반출 불가). 화천·평창도 초등 미만은 보호자 동반 시 무료예요.</div></div>
+      <div class="ck"><i>5</i><div><b>방한·환복.</b> 물가 체험은 장갑·방수 신발·핫팩·여벌 옷이 필수예요. 홍천 맨손잡기는 가슴장화를 빌려주고, 평창 텐트낚시는 텐트·의자만 제공돼요.</div></div>
+      <div class="ck"><i>6</i><div><b>상품권 환급은 현금이 아니에요.</b> 홍천사랑상품권(10,000원)·농산물 상품권(5,000원)·화천사랑상품권·철원사랑상품권은 각 지역 가맹점에서만 쓸 수 있어요.</div></div>
+      <div class="ck"><i>7</i><div><b>비발디 단지 내.</b> 스노위랜드·스키장은 임시휴장·운영시간 변경이 잦아요(12/19 기준 스노위랜드 임시휴장, 스키장 주간만 운영). 스노위랜드 110cm 미만은 키즈 입장권(미니 전용)이에요.</div></div>
+      <div class="ck"><i>8</i><div><b>공식 번호로 확인.</b> 홍천 꽁꽁축제 033-439-5852~5 · 화천 1688-3005 · 평창 033-336-4000 · 철원 033-455-7072 · 인제 033-460-8900 · 비발디(소노) 1588-4888</div></div>
+    </div>
+  </section>
+
+  <footer class="foot">
+    <h4>기준일 · 안내</h4>
+    <p>2026-12-19(토) 조회 기준으로 정리했습니다. 모든 일정·요금·운영시간은 주최 측 사정과 기상 상황에 따라 바뀔 수 있으니 방문 전 각 공식 안내를 다시 확인하세요. 이 페이지는 공개 정보를 정리한 참고용 자료이며 예약·결제를 대행하지 않습니다.</p>
+    <h4>출처</h4>
+    <ul>
+      <li>홍천축제 포털 · 제15회 홍천강 꽁꽁축제 <a href="https://xn--9y5b95fmvab9w.kr/Home/H60000/festival" target="_blank" rel="noopener">축제 소개</a> · <a href="https://xn--9y5b95fmvab9w.kr/Home/H60000/H60500/html" target="_blank" rel="noopener">이용안내</a> · <a href="https://xn--9y5b95fmvab9w.kr/Home/H60000/H60300/boardList" target="_blank" rel="noopener">프로그램</a> (2026-12-19 조회)</li>
+      <li>강원일보 2026-12-18 “실내 낚시터 확대… 홍천강 꽁꽁축제 예정대로 열린다” · 홍천군 보도(2026-12-16) — 실내낚시터 5곳 확대 · 12/20~23 기상 보고 후 얼음낚시터 확정</li>
+      <li>소노호텔앤리조트 <a href="https://www.sonohotelsresorts.com/snowyland/info" target="_blank" rel="noopener">스노위랜드 이용안내</a> · <a href="https://www.sonohotelsresorts.com/snowyland" target="_blank" rel="noopener">운영현황</a> · <a href="https://www.sonohotelsresorts.com/reserve/ticket/dtl?salesNo=294442" target="_blank" rel="noopener">온라인 예약</a> · <a href="https://www.sonohotelsresorts.com/skiboard/info" target="_blank" rel="noopener">스키&amp;보드 이용안내</a> (2026-12-19 조회)</li>
+      <li>연합뉴스 2026-11-25 “비발디파크 스키장·스노위랜드 27일 개장…심야 스키는 12월 18일부터”</li>
+      <li>대한민국 구석구석 · 문화체육관광부 지역축제 — 양평빙송어축제 / 얼음나라화천 산천어축제 / 철원 한탄강 얼음트레킹 축제 (2026-12-19 조회)</li>
+      <li>양평 수미마을 누리집(soomyland.com) 예약·요금 안내(2026-12-09 확인 기준) · 인포업 축제달력 정리(2026-11-25·11-30)</li>
+      <li>뉴스핌·연합뉴스 2026-12-14 “2027 화천산천어축제 얼음낚시 25,000원·상품권 15,000원 환원 · 핀란드 사우나·산천어 코타 신설” · 120라이프뉴스 2026-12-19</li>
+      <li>평창송어축제 공식 누리집 <a href="https://festival700.or.kr/" target="_blank" rel="noopener">festival700.or.kr</a> (기간·요금·텐트낚시 2026-12-19 조회) · 연합뉴스·문화일보 2026-12-15 개막 1주일 연기 보도</li>
+      <li>철원문화재단 <a href="https://gcwcf.or.kr/w1_c_6_1/5" target="_blank" rel="noopener">얼음트레킹 축제개요·이용요금</a> · 철원군 문화관광 물윗길 안내 (2026-12-19 조회)</li>
+      <li>연합뉴스 2026-12-08 · 재경일보 2026-12-08·16 — 인제빙어축제 2027년 1월 23~30일 잠정 검토, 1월 초 최종 결정</li>
+      <li>거리·소요시간: TMAP 교통예측(2027-01-09 09:00 출발) · 좌표: Google Maps·Kakao Map 검색 결과 · 지도 타일 © OpenStreetMap</li>
+    </ul>
+  </footer>
+</main>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script>
+(function(){
+  /* ---------- 주말 캘린더 필터 ---------- */
+  var matrix = document.getElementById('matrix');
+  var wksum = document.getElementById('wksum');
+  var wkNames = ['1/2–3 주말', '1/9–10 주말', '1/16–17 주말', '1/23–24 주말', '1/30–31 주말'];
+  var heads = Array.prototype.slice.call(matrix.querySelectorAll('.mhead.wk'));
+  var rows = Array.prototype.slice.call(matrix.querySelectorAll('.mtr:not(.head)'));
+
+  function clearSel(){
+    matrix.removeAttribute('data-sel');
+    heads.forEach(function(h){ h.classList.remove('sel'); });
+    matrix.querySelectorAll('.mcell.sel').forEach(function(c){ c.classList.remove('sel'); });
+    matrix.querySelectorAll('.mlabel.sel').forEach(function(c){ c.classList.remove('sel'); });
+  }
+
+  function pickWeek(wk){
+    var already = heads[wk].classList.contains('sel');
+    clearSel();
+    if (already){
+      wksum.innerHTML = '<b>주말을 눌러 보세요.</b> 그 주말에 열리는 곳만 추려 보여드립니다.';
+      return;
+    }
+    matrix.setAttribute('data-sel', wk);
+    heads[wk].classList.add('sel');
+    var names = [];
+    rows.forEach(function(r){
+      var cell = r.querySelector('.mcell[data-wk="' + wk + '"]');
+      var label = r.querySelector('.mlabel');
+      if (cell){ cell.classList.add('sel'); }
+      if (label){ label.classList.add('sel'); }
+      if (cell && cell.getAttribute('data-on') === '1'){
+        names.push({name: r.getAttribute('data-name'), note: r.getAttribute('data-note'), tent: cell.classList.contains('tent')});
+      }
+    });
+    var html = '<b>' + wkNames[wk] + '</b> · 운영 ' + names.length + '곳<div class="wchips">';
+    names.forEach(function(n){
+      html += '<span class="' + (n.tent ? 'tent' : '') + '">' + n.name + (n.tent ? ' · 잠정' : '') + '</span>';
+    });
+    html += '</div>';
+    wksum.innerHTML = html;
+  }
+
+  heads.forEach(function(h){
+    h.addEventListener('click', function(){
+      pickWeek(parseInt(h.getAttribute('data-wk'), 10));
+    });
+  });
+
+  /* ---------- Leaflet map ---------- */
+  if (typeof L === 'undefined') { return; }
+  var mapEl = document.getElementById('festival-map');
+  if (!mapEl) { return; }
+
+  var points = [
+    {lat:37.6481, lng:127.6841, cls:'base', ch:'출', size:30,
+     pop:'<b>비발디파크 (출발 기준)</b>강원 홍천군 서면 한치골길 262<br>스노위랜드 · 심야 스키<br><a href="https://www.sonohotelsresorts.com/snowyland" target="_blank" rel="noopener">운영현황 ↗</a>'},
+    {lat:37.6876, lng:127.8854, cls:'hc', ch:'꽁', size:26,
+     pop:'<b>제15회 홍천강 꽁꽁축제</b><span class="mdate">2027.1.8 ~ 1.24</span><br>홍천읍 신장대리 85 (홍천강변주차장)<br>비발디에서 31.3km · 약 46분<br><a href="https://xn--9y5b95fmvab9w.kr/Home/H60000/festival" target="_blank" rel="noopener">공식 안내 ↗</a>'},
+    {lat:37.5145, lng:127.6574, cls:'yp', ch:'빙', size:26,
+     pop:'<b>양평 빙송어축제</b><span class="mdate">2026.12.5 ~ 2027.3.7</span><br>양평군 단월면 곱다니길 55-2 (수미마을)<br>비발디에서 18.2km · 약 27분<br><a href="https://soomyland.com/main/main.php" target="_blank" rel="noopener">수미마을 ↗</a>'},
+    {lat:38.1093, lng:127.7100, cls:'hw', ch:'산', size:26,
+     pop:'<b>2027 얼음나라 화천 산천어축제</b><span class="mdate">2027.1.9 ~ 1.31</span><br>화천읍 화천천 일원<br>비발디에서 64.4km · 약 80분<br><a href="http://www.narafestival.com" target="_blank" rel="noopener">공식 안내 ↗</a>'},
+    {lat:37.6331, lng:128.5570, cls:'pc', ch:'평', size:26,
+     pop:'<b>2027 평창송어축제</b><span class="mdate">2027.1.8 ~ 2.9</span><br>진부면 오대천 (경강로 3562)<br>비발디에서 114.8km · 약 117분<br><a href="https://festival700.or.kr/" target="_blank" rel="noopener">공식 안내 ↗</a>'},
+    {lat:38.1886, lng:127.2944, cls:'cw', ch:'철', size:26,
+     pop:'<b>제15회 철원 한탄강 얼음트레킹 축제</b><span class="mdate">2027.1.16 ~ 2.14</span><br>동송읍 고석정 꽃밭 · 한탄강 물윗길<br>비발디에서 104.6km · 약 151분<br><a href="https://gcwcf.or.kr/w1_c_6_1/5" target="_blank" rel="noopener">철원문화재단 ↗</a>'},
+    {lat:37.9976, lng:128.0985, cls:'ij', ch:'인', size:26,
+     pop:'<b>인제 빙어축제 (잠정 · 미확정)</b><span class="mdate">2027.1.23 ~ 1.30 잠정</span><br>인제군 남면 빙어호 일원<br>비발디에서 71.4km · 약 73분<br><a href="https://www.injefestival.com/winter/index.html" target="_blank" rel="noopener">인제군문화재단 ↗</a>'}
+  ];
+
+  var map = L.map(mapEl, {scrollWheelZoom:false, zoomControl:true});
+  L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {maxZoom:19, attribution:'© OpenStreetMap'}).addTo(map);
+
+  var bounds = [];
+  points.forEach(function(p){
+    var icon = L.divIcon({
+      className:'',
+      html:'<div class="pin ' + p.cls + '"><span>' + p.ch + '</span></div>',
+      iconSize:[p.size, p.size],
+      iconAnchor:[p.size/2, p.size - 2],
+      popupAnchor:[0, -p.size + 4]
+    });
+    var m = L.marker([p.lat, p.lng], {icon:icon, title:p.ch}).addTo(map);
+    m.bindPopup('<div class="mpop">' + p.pop + '</div>', {maxWidth:260});
+    bounds.push([p.lat, p.lng]);
+  });
+
+  map.fitBounds(bounds, {padding:[26, 26]});
+
+  // 창 폭이 바뀌면 지도 크기 갱신
+  var t;
+  window.addEventListener('resize', function(){
+    clearTimeout(t);
+    t = setTimeout(function(){ map.invalidateSize(); map.fitBounds(bounds, {padding:[26, 26]}); }, 150);
+  });
+})();
+</script>
+</body>
+</html>
