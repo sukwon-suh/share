@@ -1,0 +1,535 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#fbf7f0">
+<title>남부 발리 포토 루트 · 1월 1일</title>
+<meta name="description" content="2027.01.01(금) 남부 발리 포토 루트 — 타나 바락 · 멜라스티 · 울루와뚜 · 판란두 · 바왕 메라. 스팟별 촬영 팁·추천 구도·의상 컬러, 일몰 18:41.">
+<meta property="og:title" content="남부 발리 포토 루트 · 1월 1일">
+<meta property="og:description" content="5개 스팟, 10:00–20:00. 절벽 로드부터 짐바란 일몰까지 — 스팟별 촬영 팁과 코스 지도.">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<style>
+:root{
+  --sand:#fbf7f0; --card:#ffffff; --ink:#1f2a26; --muted:#6d766f; --line:#ece4d6;
+  --sea:#1f7a8c; --sea-soft:#e6f4f6;
+  --coral:#c8573d; --coral-soft:#fdeee6;
+  --sun:#b5821f; --sun-soft:#fbf2dc;
+  --green:#2a6a54; --green-soft:#e8f2ec;
+  --purple:#6f5aa8; --purple-soft:#f0ecf9;
+  --r:20px; --shadow:0 10px 30px rgba(31,42,38,.08);
+  --serif:Georgia,"Nanum Myeongjo","Noto Serif KR","Apple SD Gothic Neo",serif;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{margin:0;background:var(--sand);color:var(--ink);line-height:1.62;
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Apple SD Gothic Neo","Noto Sans KR","맑은 고딕",sans-serif;
+  word-break:keep-all;-webkit-font-smoothing:antialiased}
+img{max-width:100%;display:block}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit}
+
+/* hero */
+.hero{position:relative;overflow:hidden;background:#1d2a26;height:clamp(380px,88vw,560px)}
+.hero>img{width:100%;height:100%;object-fit:cover;object-position:center 44%}
+.hero .veil{position:absolute;inset:0;background:linear-gradient(180deg,rgba(12,20,17,.06) 0%,rgba(12,20,17,.30) 46%,rgba(12,20,17,.86) 100%)}
+.hero .hx{position:absolute;left:0;right:0;bottom:0;max-width:920px;margin:0 auto;padding:0 20px 24px;color:#fff}
+.hero .kicker{display:inline-block;font-size:10.5px;letter-spacing:.18em;text-transform:uppercase;color:#e4eee8;border:1px solid rgba(255,255,255,.38);border-radius:999px;padding:3px 11px;margin-bottom:10px;backdrop-filter:blur(4px)}
+.hero h1{margin:0 0 4px;font-family:var(--serif);font-size:clamp(31px,7.4vw,46px);line-height:1.16;letter-spacing:-.01em;font-weight:700;text-shadow:0 2px 14px rgba(0,0,0,.25)}
+.hero .dates{font-size:13.5px;color:#edf3ee;font-variant-numeric:tabular-nums;letter-spacing:.01em}
+.hero .herochips{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.hero .herochips span{font-size:11.5px;background:rgba(255,255,255,.15);border:1px solid rgba(255,255,255,.26);border-radius:999px;padding:4px 11px;backdrop-filter:blur(4px)}
+.hero .herochips span.sun{background:rgba(255,196,92,.24);border-color:rgba(255,214,140,.55)}
+
+.wrap{max-width:920px;margin:0 auto;padding:16px 16px 72px}
+
+/* weather */
+.wx{background:var(--card);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow);padding:14px 14px 12px;margin-bottom:14px}
+.wxhead{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;margin-bottom:10px}
+.wxhead b{font-size:15px;letter-spacing:-.01em}
+.wxhead small{font-size:12px;color:var(--muted)}
+.wxgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.wxcard{background:var(--sand);border:1px solid var(--line);border-radius:14px;padding:10px 12px}
+.wxcard .wt{display:flex;justify-content:space-between;align-items:baseline;gap:6px}
+.wxcard .wt b{font-size:13px}
+.wxcard .wt span{font-size:10.5px;color:var(--muted);font-variant-numeric:tabular-nums}
+.wxcard .wm{font-size:15px;font-weight:800;margin:3px 0 4px;letter-spacing:-.01em}
+.wxcard .wr{display:flex;flex-wrap:wrap;gap:2px 10px;font-size:11px;color:#55605a}
+.wxcard .wr b{color:var(--sea);font-weight:800}
+.wxcard.dry .wr b{color:var(--green)}
+.wxcard.sun{grid-column:1 / -1;display:flex;align-items:center;justify-content:space-between;gap:10px;background:linear-gradient(100deg,#fdf3e1,#fde7d6 70%,#fbe0d1);border-color:#f3d6b8}
+.wxcard.sun .wt{flex-direction:column;align-items:flex-start;gap:0}
+.wxcard.sun .wm{margin:0;font-family:var(--serif);font-size:20px;color:#a3562d}
+.wxcard.sun .wbig{font-family:var(--serif);font-size:30px;font-weight:700;color:#b4552c;font-variant-numeric:tabular-nums;line-height:1}
+.wxcard.sun small{font-size:11px;color:#8a6a55}
+.wx .src{margin:8px 2px 0;font-size:10.5px;color:#9aa29b}
+@media(min-width:620px){
+  .wxgrid{grid-template-columns:1fr 1fr .85fr}
+  .wxcard.sun{grid-column:auto;flex-direction:column;align-items:flex-start;justify-content:center;gap:2px}
+}
+
+/* sticky route bar */
+.routebar{position:sticky;top:0;z-index:700;margin:0 -16px 14px;padding:8px 12px;background:rgba(251,247,240,.93);backdrop-filter:blur(10px);border-top:1px solid var(--line);border-bottom:1px solid var(--line);
+  display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.routebar::-webkit-scrollbar{display:none}
+.rtab{flex:0 0 auto;display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:700;color:#36423c;background:#fff;border:1px solid var(--line);border-radius:999px;padding:4px 10px 4px 5px;white-space:nowrap;box-shadow:0 1px 3px rgba(31,42,38,.05)}
+.rtab i{font-style:normal;width:20px;height:20px;border-radius:50%;display:grid;place-items:center;color:#fff;font-size:10.5px;font-weight:800}
+.rtab small{font-weight:600;color:var(--muted);font-size:10.5px;font-variant-numeric:tabular-nums}
+.rtab.end{padding-left:10px;color:var(--green);background:var(--green-soft);border-color:#cfe3d7}
+
+/* map */
+.mapcard{background:var(--card);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;box-shadow:var(--shadow);margin-bottom:20px}
+.map{height:min(56vh,400px);min-height:300px;width:100%;background:#eef2ee}
+.maplegend{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;padding:9px 14px;font-size:11px;color:var(--muted);border-top:1px solid var(--line)}
+.maplegend span{display:inline-flex;align-items:center;gap:5px}
+.maplegend i{width:9px;height:9px;border-radius:50%;display:inline-block}
+.maplegend i.line{width:16px;height:0;border-top:3px solid var(--coral);border-radius:0}
+.leaflet-container{font:inherit}
+.pin{width:30px;height:30px;border-radius:50%;border:2.5px solid #fff;box-shadow:0 2px 8px rgba(0,0,0,.32);display:grid;place-items:center;color:#fff;font-size:13px;font-weight:800;font-variant-numeric:tabular-nums}
+.mpop{font-size:12px;line-height:1.5;min-width:150px}
+.mpop b{display:block;font-size:13px;margin-bottom:1px}
+.mpop span{color:#6d766f;font-size:11px}
+.mpop a{display:inline-block;margin-top:4px;color:var(--sea);font-weight:700}
+
+/* spot cards */
+.spot{background:var(--card);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;box-shadow:var(--shadow);margin-bottom:20px;scroll-margin-top:58px}
+.gallery{position:relative;background:#e9e3d7}
+.gtrack{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain}
+.gtrack::-webkit-scrollbar{display:none}
+.gitem{flex:0 0 100%;margin:0;position:relative;scroll-snap-align:start;scroll-snap-stop:always}
+.gitem img{width:100%;aspect-ratio:4/5;max-height:560px;object-fit:cover;display:block;cursor:zoom-in}
+.gcap{position:absolute;top:12px;left:12px;max-width:62%;font-size:11px;font-weight:600;color:#fff;background:rgba(12,20,17,.52);backdrop-filter:blur(5px);padding:3px 10px;border-radius:999px;line-height:1.45}
+.gcount{position:absolute;top:12px;right:12px;font-size:11px;font-weight:700;color:#fff;background:rgba(12,20,17,.52);backdrop-filter:blur(5px);padding:3px 9px;border-radius:999px;font-variant-numeric:tabular-nums}
+.gdots{position:absolute;left:0;right:0;bottom:10px;display:flex;justify-content:center;gap:5px;pointer-events:none}
+.gdots i{width:6px;height:6px;border-radius:50%;background:rgba(255,255,255,.55);box-shadow:0 0 4px rgba(0,0,0,.35);transition:width .2s,background .2s}
+.gdots i.on{width:18px;border-radius:999px;background:#fff}
+.gnav{position:absolute;top:50%;transform:translateY(-50%);width:34px;height:34px;border-radius:50%;border:0;background:rgba(255,255,255,.85);display:none;place-items:center;font-size:20px;line-height:1;cursor:pointer;box-shadow:0 2px 10px rgba(0,0,0,.2);color:#2c3a34;padding:0 0 2px}
+.gprev{left:10px}.gnext{right:10px}
+@media(hover:hover) and (pointer:fine){.gnav{display:grid}}
+
+.sbody{padding:15px 16px 18px}
+.shead{display:flex;gap:11px;align-items:flex-start}
+.snum{flex:0 0 34px;width:34px;height:34px;border-radius:50%;color:#fff;display:grid;place-items:center;font-weight:800;font-size:15px;margin-top:1px;font-variant-numeric:tabular-nums}
+.shead h2{margin:0;font-family:var(--serif);font-size:21px;line-height:1.28;letter-spacing:-.01em;font-weight:700}
+.shead h2 small{display:block;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;font-size:10.5px;letter-spacing:.09em;text-transform:uppercase;color:var(--muted);font-weight:700;margin-top:3px}
+.shead .sub{margin:4px 0 0;font-size:13px;color:#5d6862;line-height:1.5}
+.smeta{display:flex;flex-wrap:wrap;align-items:center;gap:7px;margin:12px 0}
+.timepill{display:inline-flex;align-items:center;gap:5px;font-size:12.5px;font-weight:800;padding:4px 12px;border-radius:999px;border:1px solid;font-variant-numeric:tabular-nums}
+.timepill.free{color:var(--green);background:var(--green-soft);border-color:#cfe3d7}
+.timepill.res{color:var(--coral);background:var(--coral-soft);border-color:#f3cec4}
+.tnote{font-size:11.5px;color:var(--muted)}
+.mapsbtn{margin-left:auto;display:inline-flex;align-items:center;gap:4px;font-size:12px;font-weight:700;border:1px solid #cfe0e8;border-radius:999px;padding:5px 12px;background:var(--sea-soft);color:#1b6b7c;white-space:nowrap}
+.lede{font-size:14px;line-height:1.68;color:#37423c;margin:0 0 12px}
+.tips{display:grid;gap:8px}
+@media(min-width:620px){.tips{grid-template-columns:1fr 1fr}}
+.tip{background:var(--sand);border:1px solid var(--line);border-radius:14px;padding:10px 12px 11px}
+.tip h3{margin:0 0 3px;font-size:11px;letter-spacing:.04em;font-weight:800;display:flex;align-items:center;gap:6px}
+.tip h3 em{font-style:normal;font-size:12.5px}
+.tip p{margin:0;font-size:13px;line-height:1.62;color:#39443e}
+.tip.shot{background:#f2f9fa;border-color:#d2e8ec}
+.tip.shot h3{color:#1b6f80}
+.tip.frame{background:#fbf7ea;border-color:#efe3c4}
+.tip.frame h3{color:#9a7116}
+.tip.color{background:#fdf4ee;border-color:#f4ddcd}
+.tip.color h3{color:#b4532f}
+.tip.warn{background:#fef1ed;border-color:#f6cfc2}
+.tip.warn h3{color:#bf4a30}
+.tip.time{background:var(--green-soft);border-color:#cfe3d7}
+.tip.time h3{color:#22624e}
+
+/* checklist */
+.check{background:var(--card);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow);padding:18px 16px 16px;margin-top:26px;scroll-margin-top:58px}
+.check .kick{font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--coral);font-weight:800}
+.check h2{margin:2px 0 4px;font-family:var(--serif);font-size:22px;letter-spacing:-.01em;font-weight:700}
+.check .csub{margin:0 0 12px;font-size:12.5px;color:var(--muted)}
+.swatches{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:14px}
+.sw{display:flex;flex-direction:column;align-items:center;gap:4px;font-size:10.5px;color:#5d6862;font-weight:600}
+.sw i{width:38px;height:38px;border-radius:50%;border:1px solid rgba(31,42,38,.14);box-shadow:inset 0 0 0 3px #fff,0 3px 8px rgba(31,42,38,.12);display:block}
+.cl{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.ci{display:flex;width:100%;align-items:flex-start;gap:9px;text-align:left;background:var(--sand);border:1px solid var(--line);border-radius:12px;padding:9px 11px;font-size:13px;line-height:1.5;cursor:pointer;transition:background .15s}
+.ci .ib{flex:0 0 19px;width:19px;height:19px;border-radius:6px;border:1.5px solid #b9c2bb;background:#fff;display:grid;place-items:center;margin-top:1px;font-size:12px;color:#fff;line-height:1}
+.ci.on{background:#f1f6f2;border-color:#cfe3d7}
+.ci.on .ib{background:var(--green);border-color:var(--green)}
+.ci.on .ib::after{content:"✓"}
+.ci.on .tx{color:#7c857f;text-decoration:line-through;text-decoration-color:#b6c1b9}
+.ci .tx b{font-weight:700;margin-right:3px}
+.ci.imp{background:#fdf5f1;border-color:#f0d2c6}
+.ci.imp .ib{border-color:#d89a86}
+.ci.imp.on{background:#f1f6f2;border-color:#cfe3d7}
+.clhead{font-size:11px;font-weight:800;letter-spacing:.05em;color:var(--muted);margin:12px 2px 6px}
+
+.foot{margin-top:22px;font-size:10.5px;line-height:1.7;color:#98a09a;padding:0 4px}
+.foot b{color:#7c857f;font-weight:700}
+
+/* lightbox */
+.lb{position:fixed;inset:0;z-index:2000;background:rgba(8,13,11,.94);display:flex;align-items:center;justify-content:center;padding:16px}
+.lb[hidden]{display:none}
+.lb img{max-width:100%;max-height:86vh;width:auto;height:auto;object-fit:contain;border-radius:10px;box-shadow:0 10px 50px rgba(0,0,0,.5)}
+.lbx{position:absolute;top:14px;right:14px;width:40px;height:40px;border-radius:50%;border:0;background:rgba(255,255,255,.14);color:#fff;font-size:19px;cursor:pointer}
+.lbp,.lbn{position:absolute;top:50%;transform:translateY(-50%);width:44px;height:44px;border-radius:50%;border:0;background:rgba(255,255,255,.14);color:#fff;font-size:26px;line-height:1;cursor:pointer;padding:0 0 3px}
+.lbp{left:10px}.lbn{right:10px}
+.lbc{position:absolute;bottom:16px;left:0;right:0;text-align:center;color:#e3eae4;font-size:12px;font-weight:600;padding:0 44px}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <img src="assets/south-bali-photo-route-2027-01-01/tanah-barak-1.jpg" alt="양쪽 절벽 사이로 바다가 열리는 타나 바락 클리프 로드" fetchpriority="high">
+  <div class="veil"></div>
+  <div class="hx">
+    <span class="kicker">South Bali · Photo Route</span>
+    <h1>남부 발리 포토 루트</h1>
+    <div class="dates">2027년 1월 1일 금요일 · 10:00 – 20:00</div>
+    <div class="herochips">
+      <span>5개 스팟</span>
+      <span class="sun">☀ 일몰 18:41</span>
+      <span>누사두아 숙소 픽업</span>
+    </div>
+  </div>
+</header>
+
+<div class="wrap">
+
+  <section class="wx" aria-label="1월 1일 날씨">
+    <div class="wxhead"><b>1월 1일 날씨</b><small>새벽 비가 지나간 뒤, 투어 시간대는 쾌적</small></div>
+    <div class="wxgrid">
+      <div class="wxcard dry">
+        <div class="wt"><b>울루와뚜</b><span>11–17시</span></div>
+        <div class="wm">대체로 흐림</div>
+        <div class="wr"><span>강수 <b>0%</b></span><span>28–29°C</span><span>바람 11–14km/h</span></div>
+      </div>
+      <div class="wxcard">
+        <div class="wt"><b>짐바란</b><span>17–20시</span></div>
+        <div class="wm">흐림</div>
+        <div class="wr"><span>강수 <b>12–18%</b></span><span>28–29°C</span></div>
+      </div>
+      <div class="wxcard sun">
+        <div class="wt"><b>일몰</b><small>짐바란 · 바왕 메라 해변</small></div>
+        <div class="wbig">18:41</div>
+      </div>
+    </div>
+    <p class="src">Apple Weather · 2026-12-31 확인</p>
+  </section>
+
+  <nav class="routebar" aria-label="스팟 바로가기">
+    <a class="rtab" href="#stop-1"><i style="background:#a8802f">1</i>타나 바락 <small>10:40</small></a>
+    <a class="rtab" href="#stop-2"><i style="background:#1f7a8c">2</i>멜라스티 <small>11:35</small></a>
+    <a class="rtab" href="#stop-3"><i style="background:#6f5aa8">3</i>울루와뚜 <small>14:00</small></a>
+    <a class="rtab" href="#stop-4"><i style="background:#b5821f">4</i>판란두 <small>16:30</small></a>
+    <a class="rtab" href="#stop-5"><i style="background:#c8573d">5</i>바왕 메라 <small>17:30</small></a>
+    <a class="rtab end" href="#check">✓ 체크리스트</a>
+  </nav>
+
+  <div class="mapcard">
+    <div id="map" class="map" aria-label="남부 발리 포토 루트 지도"></div>
+    <div class="maplegend">
+      <span><i class="line"></i>10:00 출발 → 20:00 숙소 복귀</span>
+      <span>① 타나 바락</span><span>② 멜라스티</span><span>③ 울루와뚜</span><span>④ 판란두</span><span>⑤ 바왕 메라</span>
+      <span>지도 © OpenStreetMap</span>
+    </div>
+  </div>
+
+  <!-- 1. Tanah Barak -->
+  <article class="spot" id="stop-1">
+    <div class="gallery" data-gallery>
+      <div class="gtrack">
+        <figure class="gitem"><img loading="lazy" src="assets/south-bali-photo-route-2027-01-01/tanah-barak-1.jpg" alt="양쪽 석회암 절벽 사이로 난 클리프 로드와 그 끝의 바다" style="object-position:center 44%"><figcaption class="gcap">절벽 사이로 열리는 바다</figcaption></figure>
+        <figure class="gitem"><img loading="lazy" src="assets/south-bali-photo-route-2027-01-01/tanah-barak-2.jpg" alt="위에서 내려다본 타나 바락 클리프 로드와 산호초 바다" style="object-position:center 50%"><figcaption class="gcap">위에서 본 클리프 로드</figcaption></figure>
+        <figure class="gitem"><img loading="lazy" src="assets/south-bali-photo-route-2027-01-01/tanah-barak-3.jpg" alt="황갈색 절벽 아래 해변과 청록빛 바다" style="object-position:center 52%"><figcaption class="gcap">절벽 아래 해변</figcaption></figure>
+      </div>
+      <span class="gcount">1 / 3</span>
+      <div class="gdots" aria-hidden="true"><i class="on"></i><i></i><i></i></div>
+      <button class="gnav gprev" type="button" aria-label="이전 사진">‹</button>
+      <button class="gnav gnext" type="button" aria-label="다음 사진">›</button>
+    </div>
+    <div class="sbody">
+      <div class="shead">
+        <div class="snum" style="background:#a8802f">1</div>
+        <div>
+          <h2>타나 바락 비치<small>Tanah Barak Beach</small></h2>
+          <p class="sub">절벽 사이로 바다가 열리는 클리프 로드</p>
+        </div>
+      </div>
+      <div class="smeta">
+        <span class="timepill free">10:40 – 11:20</span>
+        <span class="tnote">40분</span>
+        <a class="mapsbtn" href="https://maps.google.com/?cid=2988853851043606647&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA" target="_blank" rel="noopener">구글 지도 ↗</a>
+      </div>
+      <p class="lede">회베이지 석회암 절벽이 양쪽에서 길을 내고, 그 끝으로 초록빛 바다가 열리는 곳. 걸어 들어가는 순간부터 양쪽 절벽이 프레임을 완성해 준다.</p>
+      <div class="tips">
+        <div class="tip shot"><h3>📸 촬영 팁</h3><p>클리프 길 가운데나 가장자리에 서서 바다 쪽으로 길게 프레임 잡기. 사람이 적은 이른 시간이라 길을 온전히 담기 좋다.</p></div>
+        <div class="tip frame"><h3>🖼 추천 구도</h3><p>길 중앙에서 직선 대칭으로 바다까지 · 절벽 벽면을 화면 한쪽에 크게 두고 인물은 작게(스케일 강조) · 길 끝에서 뒤돌아 절벽 입구를 액자처럼.</p></div>
+        <div class="tip color"><h3>🎨 의상 컬러</h3><p>화이트 · 베이지 · 밝은 원색. 절벽의 베이지와 바다의 블루 사이에서 확실하게 눈에 띈다.</p></div>
+        <div class="tip warn"><h3>⚠️ 주의</h3><p>버기와 차량이 지나다니는 길 — 가장자리 촬영 때 차량 확인. 그늘과 자갈길 미끄럼 조심.</p></div>
+      </div>
+    </div>
+  </article>
+
+  <!-- 2. Melasti -->
+  <article class="spot" id="stop-2">
+    <div class="gallery" data-gallery>
+      <div class="gtrack">
+        <figure class="gitem"><img loading="lazy" src="assets/south-bali-photo-route-2027-01-01/melasti-1.jpg" alt="절벽 위에서 내려다본 멜라스티 비치와 청록빛 바다" style="object-position:center 55%"><figcaption class="gcap">절벽 위에서 내려다본 멜라스티</figcaption></figure>
+        <figure class="gitem"><img loading="lazy" src="assets/south-bali-photo-route-2027-01-01/melasti-2.jpg" alt="하얀 절벽의 PANTAI MELASTI 사인과 해변, 조각상" style="object-position:32% center"><figcaption class="gcap">'PANTAI MELASTI' 절벽과 해변</figcaption></figure>
+        <figure class="gitem"><img loading="lazy" src="assets/south-bali-photo-route-2027-01-01/melasti-3.jpg" alt="멜라스티 비치의 청록빛 바다와 모래사장" style="object-position:center 50%"><figcaption class="gcap">청록빛 해변</figcaption></figure>
+      </div>
+      <span class="gcount">1 / 3</span>
+      <div class="gdots" aria-hidden="true"><i class="on"></i><i></i><i></i></div>
+      <button class="gnav gprev" type="button" aria-label="이전 사진">‹</button>
+      <button class="gnav gnext" type="button" aria-label="다음 사진">›</button>
+    </div>
+    <div class="sbody">
+      <div class="shead">
+        <div class="snum" style="background:#1f7a8c">2</div>
+        <div>
+          <h2>멜라스티 비치<small>Melasti Beach</small></h2>
+          <p class="sub">하얀 절벽과 청록빛 바다가 만나는 가장 밝은 해변</p>
+        </div>
+      </div>
+      <div class="smeta">
+        <span class="timepill free">11:35 – 13:00</span>
+        <span class="tnote">1시간 25분</span>
+        <a class="mapsbtn" href="https://maps.google.com/?cid=15563386870082894763&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA" target="_blank" rel="noopener">구글 지도 ↗</a>
+      </div>
+      <p class="lede">하얀 석회암 절벽에 감긴 해안 도로를 내려오면, 남부 발리에서 물빛이 가장 밝은 해변이 펼쳐진다. 절벽과 바다가 모두 프레임 안에 들어오는 몇 안 되는 곳.</p>
+      <div class="tips">
+        <div class="tip shot"><h3>📸 촬영 팁</h3><p>내려가기 전 절벽 위 뷰포인트에서 한 장, 해변 아치와 절벽 코너를 배경으로 한 장, 해변이 가장 청록해 보이는 한낮에 물가에서 한 장.</p></div>
+        <div class="tip frame"><h3>🖼 추천 구도</h3><p>절벽 위에서 굽어보는 부감 샷 · 'PANTAI MELASTI' 사인이 있는 절벽을 등지고 · 절벽 도로를 따라 굽이치는 구도.</p></div>
+        <div class="tip color"><h3>🎨 의상 컬러</h3><p>화이트 · 스카이블루 · 선명한 오렌지 포인트. 밝은 절벽 앞에서 화이트가 특히 잘 산다.</p></div>
+        <div class="tip warn"><h3>⚠️ 주의</h3><p>그늘이 적고 한낮 자외선이 강하다 — 모자·선글라스·생수 필수. 뜨거운 모래사장은 신발에 주의.</p></div>
+      </div>
+    </div>
+  </article>
+
+  <!-- 3. Uluwatu -->
+  <article class="spot" id="stop-3">
+    <div class="gallery" data-gallery>
+      <div class="gtrack">
+        <figure class="gitem"><img loading="lazy" src="assets/south-bali-photo-route-2027-01-01/uluwatu-1.jpg" alt="70m 절벽 끝에 서 있는 울루와뚜 사원과 파도" style="object-position:46% center"><figcaption class="gcap">절벽 끝의 사원</figcaption></figure>
+        <figure class="gitem"><img loading="lazy" src="assets/south-bali-photo-route-2027-01-01/uluwatu-2.jpg" alt="부겐빌레아가 핀 울루와뚜 절벽 산책로와 바다" style="object-position:center 55%"><figcaption class="gcap">부겐빌레아가 핀 절벽 산책로</figcaption></figure>
+        <figure class="gitem"><img loading="lazy" src="assets/south-bali-photo-route-2027-01-01/uluwatu-3.jpg" alt="울루와뚜 절벽과 부서지는 인도양 파도" style="object-position:center 55%"><figcaption class="gcap">70m 절벽과 파도</figcaption></figure>
+      </div>
+      <span class="gcount">1 / 3</span>
+      <div class="gdots" aria-hidden="true"><i class="on"></i><i></i><i></i></div>
+      <button class="gnav gprev" type="button" aria-label="이전 사진">‹</button>
+      <button class="gnav gnext" type="button" aria-label="다음 사진">›</button>
+    </div>
+    <div class="sbody">
+      <div class="shead">
+        <div class="snum" style="background:#6f5aa8">3</div>
+        <div>
+          <h2>울루와뚜 사원<small>Uluwatu Temple</small></h2>
+          <p class="sub">70m 절벽 위에서 인도양을 내려다보는 사원</p>
+        </div>
+      </div>
+      <div class="smeta">
+        <span class="timepill free">14:00 – 15:50</span>
+        <span class="tnote">1시간 50분</span>
+        <a class="mapsbtn" href="https://maps.google.com/?cid=916919149066388629&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA" target="_blank" rel="noopener">구글 지도 ↗</a>
+      </div>
+      <p class="lede">수직으로 떨어진 70m 절벽 끝에 사원이 서 있다. 파도가 절벽을 때리는 소리와 함께 걷는 절벽 산책로가 그 자체로 포토 스팟.</p>
+      <div class="tips">
+        <div class="tip shot"><h3>📸 촬영 팁</h3><p>북쪽·남쪽 절벽 산책로에서 사원과 절벽을 실루엣처럼 담기. 사원을 화면 오른쪽에, 인도양을 왼쪽에 두면 깊이감이 살아난다.</p></div>
+        <div class="tip frame"><h3>🖼 추천 구도</h3><p>절벽 끝 사원의 실루엣 · 산책로 난간의 원근감 · 사원 지붕 너머로 부서지는 파도 줄기.</p></div>
+        <div class="tip color"><h3>🎨 의상 컬러</h3><p>화이트와 파스텔. 사롱 위에 어울리는 밝은 톤이 좋다. (사롱·새시는 입구에서 제공)</p></div>
+        <div class="tip warn"><h3>⚠️ 원숭이 주의</h3><p>선글라스·모자·휴대폰 스트랩·쥬얼리는 단단히 고정하고, 반짝이는 액세서리와 음식물은 가방에 넣기. 드레스코드: 입구에서 사롱·새시 착용.</p></div>
+      </div>
+    </div>
+  </article>
+
+  <!-- 4. Sidewalk Jimbaran -->
+  <article class="spot" id="stop-4">
+    <div class="gallery" data-gallery>
+      <div class="gtrack">
+        <figure class="gitem"><img loading="lazy" src="assets/south-bali-photo-route-2027-01-01/sidewalk-1.jpg" alt="Panlandwoo Sidewalk Jimbaran 매장의 노란 네온 사인과 주얼리 진열대" style="object-position:center 55%"><figcaption class="gcap">Sidewalk Jimbaran 매장</figcaption></figure>
+      </div>
+      <span class="gcount">1 / 1</span>
+      <div class="gdots" aria-hidden="true"><i class="on"></i></div>
+    </div>
+    <div class="sbody">
+      <div class="shead">
+        <div class="snum" style="background:#b5821f">4</div>
+        <div>
+          <h2>판란두 사이드워크 짐바란<small>Panlandwoo Sidewalk Jimbaran</small></h2>
+          <p class="sub">울루와뚜 → 짐바란 길, 2분만 우회하는 수리 픽업</p>
+        </div>
+      </div>
+      <div class="smeta">
+        <span class="timepill free">16:30 – 16:50</span>
+        <span class="tnote">약 20분</span>
+        <a class="mapsbtn" href="https://maps.google.com/?cid=11257472767780739539&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA" target="_blank" rel="noopener">구글 지도 ↗</a>
+      </div>
+      <p class="lede">울루와뚜에서 짐바란으로 내려가는 길에 잠깐 들르는 곳. 맡겨 둔 목걸이·팔찌의 링크를 찾고, 일몰 시간에 맞춰 다시 출발하면 된다.</p>
+      <div class="tips">
+        <div class="tip time"><h3>⏱ 짧고 실전적으로</h3><p>수리 맡긴 목걸이·팔찌와 영수증 사진을 챙겨가기. 20분 안에 픽업을 마치고 바로 짐바란으로 출발 — 17:30 예약, 17:50 전 도착이 목표.</p></div>
+        <div class="tip shot"><h3>📸 한 컷</h3><p>짧게 들르는 곳이니 노란 네온 사인 앞에서 가볍게 한 장이면 충분하다.</p></div>
+      </div>
+    </div>
+  </article>
+
+  <!-- 5. Bawang Merah -->
+  <article class="spot" id="stop-5">
+    <div class="gallery" data-gallery>
+      <div class="gtrack">
+        <figure class="gitem"><img loading="lazy" src="assets/south-bali-photo-route-2027-01-01/bawang-1.jpg" alt="바왕 메라 해변 테이블 너머로 지는 일몰" style="object-position:center 55%"><figcaption class="gcap">해변 테이블과 일몰</figcaption></figure>
+        <figure class="gitem"><img loading="lazy" src="assets/south-bali-photo-route-2027-01-01/bawang-2.jpg" alt="모래 위에 놓인 바왕 메라 비치프론트 테이블들" style="object-position:center 52%"><figcaption class="gcap">모래 위 해변 테이블</figcaption></figure>
+        <figure class="gitem"><img loading="lazy" src="assets/south-bali-photo-route-2027-01-01/bawang-3.jpg" alt="랜턴이 켜진 바왕 메라 저녁 테이블" style="object-position:center 42%"><figcaption class="gcap">랜턴이 켜진 저녁 테이블</figcaption></figure>
+      </div>
+      <span class="gcount">1 / 3</span>
+      <div class="gdots" aria-hidden="true"><i class="on"></i><i></i><i></i></div>
+      <button class="gnav gprev" type="button" aria-label="이전 사진">‹</button>
+      <button class="gnav gnext" type="button" aria-label="다음 사진">›</button>
+    </div>
+    <div class="sbody">
+      <div class="shead">
+        <div class="snum" style="background:#c8573d">5</div>
+        <div>
+          <h2>바왕 메라 비치프론트<small>Bawang Merah Beachfront · Jimbaran</small></h2>
+          <p class="sub">모래 위 테이블에서 맞는 일몰 18:41</p>
+        </div>
+      </div>
+      <div class="smeta">
+        <span class="timepill res">17:30 – 19:20</span>
+        <span class="tnote">17:30 예약 · 17:50 전 도착 필수</span>
+        <a class="mapsbtn" href="https://maps.google.com/?cid=18321951426252336776&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA" target="_blank" rel="noopener">구글 지도 ↗</a>
+      </div>
+      <p class="lede">짐바란 해변 모래 위에 놓인 하얀 테이블. 해가 인도양으로 내려앉는 18:41, 노을과 랜턴이 차례로 켜진다. 저녁을 먹고 20:00 숙소 복귀.</p>
+      <div class="tips">
+        <div class="tip shot"><h3>📸 촬영 팁</h3><p>17:40–18:30 골든아워에 맨발로 젖은 모래 위를 걸으며 노을이 반사되는 물길을 담기. 해가 진 뒤 랜턴이 켜지는 황혼의 테이블도 한 장.</p></div>
+        <div class="tip frame"><h3>🖼 추천 구도</h3><p>테이블과 해를 한 프레임에 두고 낮게 앉아서 · 테이블 맞은편에서 노을을 등지고 실루엣 · 젖은 모래에 비치는 노을.</p></div>
+        <div class="tip color"><h3>🎨 의상 컬러</h3><p>크림 · 화이트 · 웜톤 골드. 노을과 랜턴 빛을 부드럽게 받는다. 포인트 원색 하나면 충분.</p></div>
+        <div class="tip warn"><h3>⚠️ 주의</h3><p>17:30 예약, 17:50 전 도착 필수. 일몰 10분 전에는 자리에 앉아 있기. 저녁 강수 12–18% — 얇은 겉옷 한 겹이면 든든하다.</p></div>
+      </div>
+    </div>
+  </article>
+
+  <!-- checklist -->
+  <section class="check" id="check">
+    <span class="kick">Before you go</span>
+    <h2>오늘의 컬러 &amp; 준비물 체크</h2>
+    <p class="csub">절벽의 베이지와 바다의 청록 위에서, 화이트·베이지·포인트 원색이 가장 선명하게 산다.</p>
+    <div class="swatches" aria-label="추천 컬러">
+      <div class="sw"><i style="background:#ffffff"></i>화이트</div>
+      <div class="sw"><i style="background:#ecdfc6"></i>베이지</div>
+      <div class="sw"><i style="background:#f7eedb"></i>크림</div>
+      <div class="sw"><i style="background:#d94f3a"></i>포인트 레드</div>
+      <div class="sw"><i style="background:#e88a3c"></i>포인트 오렌지</div>
+      <div class="sw"><i style="background:#eac04a"></i>포인트 옐로</div>
+    </div>
+    <div class="clhead">준비물 · 탭해서 체크</div>
+    <ul class="cl">
+      <li><button type="button" class="ci"><span class="ib"></span><span class="tx"><b>선글라스 · 양산 · 모자 · 생수</b></span></button></li>
+      <li><button type="button" class="ci"><span class="ib"></span><span class="tx"><b>자외선 차단제</b> — 그늘 적은 해변과 절벽 산책로</span></button></li>
+      <li><button type="button" class="ci imp"><span class="ib"></span><span class="tx"><b>원숭이 대비</b> — 선글라스·모자·휴대폰 스트랩·액세서리 고정, 음식물은 가방에</span></button></li>
+      <li><button type="button" class="ci"><span class="ib"></span><span class="tx"><b>울루와뚜 사롱·새시</b> — 입구에서 제공</span></button></li>
+      <li><button type="button" class="ci"><span class="ib"></span><span class="tx"><b>판란두 픽업 준비</b> — 수리 맡긴 목걸이·팔찌, 영수증 사진</span></button></li>
+      <li><button type="button" class="ci imp"><span class="ib"></span><span class="tx"><b>바왕 메라 17:50 전 도착</b> — 17:30 예약 · 해변 앞 테이블</span></button></li>
+      <li><button type="button" class="ci"><span class="ib"></span><span class="tx"><b>얇은 겉옷</b> — 해 진 뒤 바람과 저녁 비 가능성 12–18%</span></button></li>
+    </ul>
+  </section>
+
+  <p class="foot">
+    <b>사진</b> 각 장소의 Google Maps 공개 사진 · <b>지도</b> © OpenStreetMap contributors · <b>날씨</b> Apple Weather (2026-12-31 확인) · 모든 시각은 현지 시각(WITA)입니다.
+  </p>
+</div>
+
+<!-- lightbox -->
+<div class="lb" id="lb" hidden role="dialog" aria-modal="true" aria-label="사진 크게 보기">
+  <button class="lbx" id="lbx" type="button" aria-label="닫기">✕</button>
+  <button class="lbp" id="lbp" type="button" aria-label="이전 사진">‹</button>
+  <img id="lbimg" src="" alt="">
+  <button class="lbn" id="lbn" type="button" aria-label="다음 사진">›</button>
+  <div class="lbc" id="lbc"></div>
+</div>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script>
+(function(){
+  var STOPS=[
+    {n:1,name:'타나 바락 비치',time:'10:40–11:20',lat:-8.8450051,lng:115.1742899,color:'#a8802f',url:'https://maps.google.com/?cid=2988853851043606647&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA'},
+    {n:2,name:'멜라스티 비치',time:'11:35–13:00',lat:-8.8477387,lng:115.1606705,color:'#1f7a8c',url:'https://maps.google.com/?cid=15563386870082894763&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA'},
+    {n:3,name:'울루와뚜 사원',time:'14:00–15:50',lat:-8.8291432,lng:115.0849069,color:'#6f5aa8',url:'https://maps.google.com/?cid=916919149066388629&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA'},
+    {n:4,name:'판란두 사이드워크 짐바란',time:'16:30–16:50',lat:-8.7960354,lng:115.1612754,color:'#b5821f',url:'https://maps.google.com/?cid=11257472767780739539&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA'},
+    {n:5,name:'바왕 메라 비치프론트',time:'17:30–19:20',lat:-8.7556218,lng:115.1669882,color:'#c8573d',url:'https://maps.google.com/?cid=18321951426252336776&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA'}
+  ];
+  var ROUTE=[[-8.84501, 115.17428], [-8.84385, 115.17443], [-8.84122, 115.17405], [-8.84034, 115.17363], [-8.83943, 115.17432], [-8.83719, 115.17423], [-8.83712, 115.17251], [-8.8376, 115.17038], [-8.83891, 115.16895], [-8.83963, 115.1675], [-8.84003, 115.16723], [-8.84097, 115.16718], [-8.84103, 115.167], [-8.83847, 115.16676], [-8.83671, 115.16723], [-8.83504, 115.16697], [-8.83249, 115.16706], [-8.83128, 115.16644], [-8.83095, 115.16555], [-8.83051, 115.16518], [-8.83077, 115.16413], [-8.83234, 115.16361], [-8.83421, 115.16383], [-8.83822, 115.16347], [-8.84064, 115.16383], [-8.84135, 115.16367], [-8.84308, 115.16382], [-8.8442, 115.16301], [-8.84351, 115.16067], [-8.84381, 115.16025], [-8.84428, 115.16012], [-8.84525, 115.16042], [-8.84714, 115.16044], [-8.84778, 115.1616], [-8.84759, 115.16347], [-8.84782, 115.16358], [-8.84808, 115.16136], [-8.84771, 115.16077], [-8.84773, 115.16023], [-8.84768, 115.16069], [-8.84808, 115.16136], [-8.84782, 115.16358], [-8.84759, 115.16347], [-8.84778, 115.1616], [-8.84714, 115.16044], [-8.84525, 115.16042], [-8.84428, 115.16012], [-8.84381, 115.16025], [-8.84351, 115.16067], [-8.8442, 115.16301], [-8.84283, 115.1639], [-8.83822, 115.16347], [-8.83421, 115.16383], [-8.83234, 115.16361], [-8.83077, 115.16413], [-8.83051, 115.16518], [-8.82607, 115.16597], [-8.825, 115.16534], [-8.8232, 115.16335], [-8.81972, 115.16086], [-8.81679, 115.15696], [-8.81575, 115.15609], [-8.81731, 115.15457], [-8.81941, 115.15331], [-8.82038, 115.15033], [-8.82112, 115.14579], [-8.82175, 115.14405], [-8.8251, 115.14103], [-8.82806, 115.13895], [-8.82906, 115.13739], [-8.83048, 115.13382], [-8.83095, 115.13171], [-8.83072, 115.12673], [-8.83405, 115.12611], [-8.83447, 115.12519], [-8.83445, 115.12396], [-8.83533, 115.12326], [-8.83634, 115.11992], [-8.83656, 115.11761], [-8.83654, 115.11286], [-8.83761, 115.10949], [-8.83726, 115.10759], [-8.83661, 115.10583], [-8.83662, 115.10323], [-8.83542, 115.09921], [-8.83392, 115.09585], [-8.83239, 115.09422], [-8.8306, 115.09395], [-8.82923, 115.0923], [-8.82855, 115.09202], [-8.82853, 115.0905], [-8.8288, 115.08995], [-8.82813, 115.08721], [-8.82957, 115.08671], [-8.82928, 115.08639], [-8.8283, 115.08644], [-8.82806, 115.08668], [-8.8288, 115.08995], [-8.82853, 115.0905], [-8.82855, 115.09202], [-8.82923, 115.0923], [-8.8306, 115.09395], [-8.83239, 115.09422], [-8.83392, 115.09585], [-8.83542, 115.09921], [-8.83662, 115.10323], [-8.83661, 115.10583], [-8.83726, 115.10759], [-8.83761, 115.10949], [-8.83654, 115.11286], [-8.83643, 115.11941], [-8.83533, 115.12326], [-8.83445, 115.12396], [-8.83447, 115.12519], [-8.83405, 115.12611], [-8.83072, 115.12673], [-8.83095, 115.13171], [-8.83048, 115.13382], [-8.82906, 115.13739], [-8.82806, 115.13895], [-8.8251, 115.14103], [-8.82175, 115.14405], [-8.82112, 115.14579], [-8.82038, 115.15033], [-8.81933, 115.15344], [-8.81731, 115.15457], [-8.81468, 115.15677], [-8.81215, 115.15747], [-8.80987, 115.15771], [-8.80084, 115.16049], [-8.79773, 115.1609], [-8.79538, 115.16231], [-8.79275, 115.16339], [-8.78936, 115.16421], [-8.78734, 115.16529], [-8.7864, 115.16521], [-8.7864, 115.16648], [-8.78592, 115.16633], [-8.78556, 115.16586], [-8.78534, 115.16602], [-8.78638, 115.16897], [-8.78638, 115.16981], [-8.78588, 115.17035], [-8.78405, 115.17142], [-8.7833, 115.17285], [-8.78195, 115.17448], [-8.78128, 115.17616], [-8.78134, 115.17808], [-8.78117, 115.17827], [-8.77943, 115.17764], [-8.77103, 115.17783], [-8.76106, 115.17883], [-8.76088, 115.17597], [-8.7573, 115.17687], [-8.75623, 115.17184], [-8.756, 115.16971], [-8.75617, 115.16801], [-8.75551, 115.16706]];
+
+  /* map */
+  if(window.L){
+    var map=L.map('map',{scrollWheelZoom:false,zoomControl:true,attributionControl:true}).setView([-8.81,115.13],11);
+    L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'© OpenStreetMap'}).addTo(map);
+    var line=L.polyline(ROUTE,{color:'#ffffff',weight:8,opacity:.75,lineCap:'round',lineJoin:'round'}).addTo(map);
+    L.polyline(ROUTE,{color:'#d2653f',weight:4,opacity:.9,lineCap:'round',lineJoin:'round'}).addTo(map);
+    function pin(stop){
+      return L.divIcon({className:'',html:'<div class="pin" style="background:'+stop.color+'">'+stop.n+'</div>',iconSize:[30,30],iconAnchor:[15,15],popupAnchor:[0,-17]});
+    }
+    STOPS.forEach(function(s){
+      L.marker([s.lat,s.lng],{icon:pin(s),title:s.n+' '+s.name}).addTo(map)
+        .bindPopup('<div class="mpop"><b>'+s.n+' · '+s.name+'</b><span>'+s.time+'</span><br><a href="'+s.url+'" target="_blank" rel="noopener">Google 지도에서 보기 ↗</a></div>');
+    });
+    map.fitBounds(L.latLngBounds(ROUTE),{padding:[28,28]});
+    setTimeout(function(){map.invalidateSize();map.fitBounds(L.latLngBounds(ROUTE),{padding:[28,28]});},350);
+  }
+
+  /* galleries */
+  document.querySelectorAll('[data-gallery]').forEach(function(g){
+    var track=g.querySelector('.gtrack');
+    var items=[].slice.call(track.querySelectorAll('.gitem'));
+    var count=g.querySelector('.gcount');
+    var dots=[].slice.call(g.querySelectorAll('.gdots i'));
+    var prev=g.querySelector('.gprev'), next=g.querySelector('.gnext');
+    function idx(){return Math.round(track.scrollLeft/Math.max(1,track.clientWidth));}
+    function sync(){
+      var i=Math.max(0,Math.min(items.length-1,idx()));
+      if(count) count.textContent=(i+1)+' / '+items.length;
+      dots.forEach(function(d,k){d.classList.toggle('on',k===i);});
+    }
+    track.addEventListener('scroll',function(){window.requestAnimationFrame(sync);},{passive:true});
+    window.addEventListener('resize',sync);
+    if(prev) prev.addEventListener('click',function(){var i=idx();track.scrollTo({left:Math.max(0,i-1)*track.clientWidth,behavior:'smooth'});});
+    if(next) next.addEventListener('click',function(){var i=idx();track.scrollTo({left:Math.min(items.length-1,i+1)*track.clientWidth,behavior:'smooth'});});
+    items.forEach(function(it){
+      var img=it.querySelector('img');
+      if(img) img.addEventListener('click',function(){openLb(g,items.indexOf(it));});
+    });
+    sync();
+    g._sync=sync;
+    g._items=items;
+  });
+
+  /* lightbox */
+  var lb=document.getElementById('lb'),lbimg=document.getElementById('lbimg'),lbc=document.getElementById('lbc');
+  var curG=null,curI=0;
+  function showLb(){
+    var items=curG._items;var it=items[curI];var img=it.querySelector('img');var cap=it.querySelector('.gcap');
+    lbimg.src=img.getAttribute('src');lbimg.alt=img.getAttribute('alt')||'';
+    lbc.textContent=(cap?cap.textContent+' · ':'')+(curI+1)+' / '+items.length;
+  }
+  function openLb(g,i){curG=g;curI=i;lb.hidden=false;document.body.style.overflow='hidden';showLb();}
+  function closeLb(){lb.hidden=true;curG=null;document.body.style.overflow='';lbimg.src='';}
+  function step(d){if(!curG)return;var n=curG._items.length;curI=(curI+d+n)%n;showLb();}
+  document.getElementById('lbx').addEventListener('click',closeLb);
+  document.getElementById('lbp').addEventListener('click',function(e){e.stopPropagation();step(-1);});
+  document.getElementById('lbn').addEventListener('click',function(e){e.stopPropagation();step(1);});
+  lb.addEventListener('click',function(e){if(e.target===lb)closeLb();});
+  document.addEventListener('keydown',function(e){
+    if(lb.hidden)return;
+    if(e.key==='Escape')closeLb();
+    else if(e.key==='ArrowLeft')step(-1);
+    else if(e.key==='ArrowRight')step(1);
+  });
+  var tx=null;
+  lb.addEventListener('touchstart',function(e){tx=e.touches[0].clientX;},{passive:true});
+  lb.addEventListener('touchend',function(e){
+    if(tx===null)return;var dx=e.changedTouches[0].clientX-tx;tx=null;
+    if(Math.abs(dx)>50)step(dx<0?1:-1);
+  },{passive:true});
+
+  /* checklist toggle */
+  document.querySelectorAll('.ci').forEach(function(b){
+    b.addEventListener('click',function(){b.classList.toggle('on');});
+  });
+})();
+</script>
+</body>
+</html>
